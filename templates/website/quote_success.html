@@ -1,0 +1,246 @@
+
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+Enquiry Received | Jet &amp; Rinse
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/quote-success.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="jr-success">
+
+    <div class="container">
+
+        <div class="jr-success-panel">
+
+            <!-- SUCCESS HEADER -->
+
+            <div class="jr-success-header">
+
+                <div class="jr-success-icon">
+
+                    <svg viewBox="0 0 48 48"
+                         fill="none"
+                         aria-hidden="true">
+
+                        <circle
+                            cx="24"
+                            cy="24"
+                            r="21"
+                            class="jr-success-circle"
+                        />
+
+                        <path
+                            d="M14 24L21 31L34 17"
+                            class="jr-success-check"
+                        />
+
+                    </svg>
+
+                </div>
+
+                <span class="jr-success-eyebrow">
+                    Successfully received
+                </span>
+
+                <h1>
+                    One step closer to a
+                    <span>cleaner property.</span>
+                </h1>
+
+                <p>
+                    Thank you for getting in touch.
+                    Your enquiry is with us,
+                    and we'll take it from here.
+                </p>
+
+            </div>
+
+
+            <!-- ENQUIRY REFERENCE -->
+
+            <div class="jr-reference">
+
+                <span class="jr-reference-label">
+                    Your enquiry reference
+                </span>
+
+                <div class="jr-reference-row">
+
+                    <strong id="jr-reference-value">
+                        {{ reference }}
+                    </strong>
+
+                    <button
+                        type="button"
+                        class="jr-copy-button"
+                        id="jr-copy-reference"
+                        aria-label="Copy enquiry reference"
+                        title="Copy reference"
+                        hidden
+                    >
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <rect x="8" y="8"
+                                  width="12" height="12"
+                                  rx="2"/>
+
+                            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                <p id="jr-copy-status"
+                   aria-live="polite">
+
+                    Keep this reference for future conversations.
+
+                </p>
+
+            </div>
+
+
+            <!-- WHAT HAPPENS NEXT -->
+
+            <div class="jr-next">
+
+                <h2>What happens next?</h2>
+
+                <ol class="jr-next-list">
+
+                    <li>
+
+                        <span class="jr-next-number">
+                            01
+                        </span>
+
+                        <div>
+                            <h3>
+                                We'll review your enquiry.
+                            </h3>
+
+                            <p>
+                                We'll look through your
+                                requirements and any photos
+                                you've provided.
+                            </p>
+                        </div>
+
+                    </li>
+
+                    <li>
+
+                        <span class="jr-next-number">
+                            02
+                        </span>
+
+                        <div>
+                            <h3>
+                                We'll get in touch.
+                            </h3>
+
+                            <p>
+                                We'll contact you to discuss
+                                your property and your quote.
+                            </p>
+                        </div>
+
+                    </li>
+
+                    <li>
+
+                        <span class="jr-next-number">
+                            03
+                        </span>
+
+                        <div>
+                            <h3>
+                                Your fresh start.
+                            </h3>
+
+                            <p>
+                                Once you're happy with your
+                                quote, we'll arrange your clean.
+                            </p>
+                        </div>
+
+                    </li>
+
+                </ol>
+
+            </div>
+
+
+            <!-- CUSTOMER ACTIONS -->
+
+            <div class="jr-success-actions">
+
+                <a
+                    href="{% url 'core:home' %}"
+                    class="jr-success-primary"
+                >
+                    Back to homepage
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                    href="https://wa.me/447949562102"
+                    class="jr-success-secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Chat on WhatsApp
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+
+            <div class="jr-success-contact">
+
+                Need to speak to us?
+
+                <a href="tel:+447949562102">
+                    07949 562102
+                </a>
+
+            </div>
+
+        </div>
+
+        <p class="jr-success-brand">
+            JET &amp; RINSE · EXTERIOR CLEANING
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+{{ block.super }}
+
+<script
+    src="{% static 'js/quote-success.js' %}"
+    defer
+></script>
+
+{% endblock %}

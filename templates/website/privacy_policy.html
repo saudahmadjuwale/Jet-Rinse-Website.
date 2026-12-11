@@ -1,0 +1,204 @@
+
+{% extends "layouts/base.html" %}
+{% load static %}
+
+
+{% block title %}
+    Privacy Policy | Jet &amp; Rinse Ltd
+{% endblock %}
+
+
+{% block meta_description %}
+    Learn how Jet &amp; Rinse Ltd collects,
+    uses and protects your personal information.
+{% endblock %}
+
+
+{% block extra_css %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/legal.css' %}"
+    >
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="section section-dark legal-hero">
+
+    <div class="container">
+
+        <span class="eyebrow">
+            Your information matters
+        </span>
+
+        <h1 class="heading-display">
+            Privacy
+            <span class="text-gradient-light">
+                Policy.
+            </span>
+        </h1>
+
+        <p class="section-description">
+            How Jet &amp; Rinse Ltd handles your
+            personal information.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="section section-light">
+
+    <div class="container">
+
+        <article class="legal-document">
+
+            <h2>Who we are</h2>
+
+            <p>
+                {{ business.legal_name }}
+                (company number {{ business.company_number }}),
+                registered office:
+                {{ business.registered_office }}.
+            </p>
+
+            <p>
+                Contact:
+                <a href="mailto:{{ business.email }}">
+                    {{ business.email }}
+                </a>
+                /
+                <a href="tel:{{ business.phone_link }}">
+                    {{ business.phone }}
+                </a>.
+            </p>
+
+
+            <h2>What we collect</h2>
+
+            <p>
+                When you request a quote or book a job,
+                we collect your name, phone number,
+                email, address or postcode, details
+                of the work and any photos you send us.
+            </p>
+
+
+            <h2>Why we use it</h2>
+
+            <ul>
+
+                <li>
+                    To give you a quote and arrange
+                    and carry out your job.
+                </li>
+
+                <li>
+                    To contact you about your booking,
+                    invoices and payments.
+                </li>
+
+                <li>
+                    To keep business and tax records.
+                </li>
+
+            </ul>
+
+            <p>
+                We only use your details for these reasons.
+                We do not sell your information or use it
+                for marketing without your permission.
+            </p>
+
+
+            <h2>Who we share it with</h2>
+
+            <p>
+                Only trusted services we need to run
+                the business, such as our website host,
+                email provider and payment provider.
+                They only use your data to provide
+                their service to us.
+            </p>
+
+
+            <h2>How long we keep it</h2>
+
+            <ul>
+
+                <li>
+                    Quote requests that don't go ahead:
+                    up to 12 months.
+                </li>
+
+                <li>
+                    Customer and job records:
+                    up to 6 years
+                    (required for tax and accounts).
+                </li>
+
+            </ul>
+
+
+            <h2>Photos</h2>
+
+            <p>
+                We take before and after photos of our work.
+                We will only post them online if they
+                don't show your house number or anything
+                that identifies you, or if you've agreed.
+            </p>
+
+
+            <h2>Your rights</h2>
+
+            <p>
+                You can ask to see, correct or delete
+                the information we hold about you,
+                or object to how we use it.
+            </p>
+
+            <p>
+                Email
+                <a href="mailto:{{ business.email }}">
+                    {{ business.email }}
+                </a>.
+                If you're unhappy, you can complain to
+                the Information Commissioner's Office
+                at
+                <a
+                    href="https://ico.org.uk/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    ico.org.uk
+                </a>.
+            </p>
+
+
+            <h2>Cookies</h2>
+
+            <p>
+                Our website uses basic cookies to
+                work properly. We may introduce
+                optional analytics cookies to understand
+                how visitors use the site.
+            </p>
+
+            <p>
+                Optional analytics will only be activated
+                after the appropriate consent controls
+                have been implemented.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}

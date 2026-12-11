@@ -1,0 +1,240 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+
+{% block title %}{{ service.meta_title }}{% endblock %}
+
+
+{% block meta_description %}{{ service.meta_description }}{% endblock %}
+
+
+{% block extra_css %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/services.css' %}"
+    >
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- SERVICE HERO -->
+
+<section class="section-dark service-detail-hero">
+
+    <div class="container">
+
+        <nav
+            class="service-breadcrumb"
+            aria-label="Breadcrumb"
+        >
+
+            <a href="{% url 'core:home' %}">
+                Home
+            </a>
+
+            <span aria-hidden="true">/</span>
+
+            <a href="{% url 'core:home' %}#services">
+                Services
+            </a>
+
+            <span aria-hidden="true">/</span>
+
+            <span aria-current="page">
+                {{ service.name }}
+            </span>
+
+        </nav>
+
+
+        <div class="grid grid-2 service-detail-grid">
+
+            <div>
+
+                <span class="eyebrow">
+
+                    {{ business.tagline }}
+
+                </span>
+
+                <h1 class="service-detail-title">
+
+                    {{ service.name }}
+
+                </h1>
+
+                <p class="section-description">
+
+                    {{ service.description }}
+
+                    Available across Hertfordshire,
+                    Essex and London.
+
+                </p>
+
+                <div class="button-group">
+
+                    <a
+                        href="{% url 'core:home' %}?service={{ service.slug }}#quote"
+                        class="btn btn-primary"
+                    >
+
+                        Get a free quote
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                    <a
+                        href="tel:{{ business.phone_link }}"
+                        class="btn btn-outline"
+                    >
+
+                        {{ business.phone }}
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="service-detail-image">
+
+                {% with image_path="images/services/"|add:service.image %}
+
+                    <img
+                        src="{% static image_path|add:'-large.webp' %}"
+
+                        srcset="
+                            {% static image_path|add:'-small.webp' %} 480w,
+                            {% static image_path|add:'-large.webp' %} 960w
+                        "
+
+                        sizes="(max-width: 768px) 100vw, 550px"
+
+                        alt="{{ service.alt }}"
+                        width="960"
+                        height="640"
+                        fetchpriority="high"
+                    >
+
+                {% endwith %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICE INTRODUCTION -->
+
+<section class="section section-light">
+
+    <div class="container">
+
+        <div class="service-intro">
+
+            <span class="eyebrow">
+
+                A fresh approach
+
+            </span>
+
+            <h2 class="heading-section">
+
+                {{ service.headline }}
+
+            </h2>
+
+            <p>
+
+                {{ service.detail }}
+
+            </p>
+
+            <p>
+
+                Getting started is simple. Send us
+                a few photos of your property and
+                tell us what needs attention.
+                We'll review your requirements
+                and provide a tailored quote.
+
+            </p>
+
+            <div class="button-group">
+
+                <a
+                    href="{{ business.whatsapp }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary"
+                >
+
+                    Send us your photos
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RELATED SERVICES -->
+
+<section class="section section-white">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="eyebrow">
+
+                More ways to refresh your property
+
+            </span>
+
+            <h2 class="heading-section">
+
+                Explore our
+
+                <span class="text-gradient">
+
+                    other services.
+
+                </span>
+
+            </h2>
+
+        </div>
+
+        <div class="grid grid-3 services-grid">
+
+            {% for service in related_services %}
+
+                {% include "components/service_card.html" with service=service only %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

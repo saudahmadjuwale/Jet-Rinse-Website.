@@ -1,0 +1,288 @@
+
+<section
+    class="section areas-section"
+    id="areas"
+    aria-labelledby="areas-title"
+    data-jr-kind="areas"
+>
+
+    <div class="container">
+
+        <div class="areas-layout">
+
+
+            <!-- LEFT COLUMN -->
+
+            <div class="areas-content">
+
+                <span class="eyebrow">
+
+                    Local to your doorstep
+
+                </span>
+
+                <h2
+                    class="heading-section"
+                    id="areas-title"
+                >
+
+                    Your neighbourhood.
+
+                    <span class="text-gradient">
+
+                        Our expertise.
+
+                    </span>
+
+                </h2>
+
+                <p class="section-description">
+
+                    From quiet residential streets
+                    to busy neighbourhoods, we bring
+                    professional exterior cleaning
+                    closer to home.
+
+                </p>
+
+
+                <!-- SERVICE AREAS -->
+
+                <ul class="areas-list">
+
+                    {% for area in business.service_areas %}
+
+                        <li class="area-item">
+
+                            <span
+                                class="area-number"
+                                aria-hidden="true"
+                            >
+
+                                0{{ forloop.counter }}
+
+                            </span>
+
+                            <div class="area-icon">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+
+                                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/>
+
+                                    <circle
+                                        cx="12"
+                                        cy="10"
+                                        r="2.5"
+                                    />
+
+                                </svg>
+
+                            </div>
+
+                            <h3>
+                                {{ area }}
+                            </h3>
+
+                            <svg
+                                class="area-arrow"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+
+                                <path d="M5 12h14m-6-6 6 6-6 6"/>
+
+                            </svg>
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+
+            <div class="coverage-panel">
+
+
+                <!-- DECORATIVE LOCATION GRAPHIC -->
+
+                <div
+                    class="coverage-visual"
+                    aria-hidden="true"
+                >
+
+                    <svg
+                        viewBox="0 0 360 230"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+
+                        <g
+                            stroke="#35A0FB"
+                            stroke-opacity=".15"
+                        >
+
+                            <circle cx="180" cy="115" r="42"/>
+
+                            <circle cx="180" cy="115" r="76"/>
+
+                            <circle cx="180" cy="115" r="110"/>
+
+                            <circle cx="180" cy="115" r="144"/>
+
+                            <circle cx="180" cy="115" r="178"/>
+
+                        </g>
+
+
+                        <g
+                            stroke="#8BD2FF"
+                            stroke-opacity=".15"
+                            stroke-dasharray="5 8"
+                        >
+
+                            <path d="M0 115H360"/>
+
+                            <path d="M180 0V230"/>
+
+                            <path d="M45 0L315 230"/>
+
+                            <path d="M315 0L45 230"/>
+
+                        </g>
+
+
+                        <circle
+                            cx="180"
+                            cy="115"
+                            r="52"
+                            fill="#35A0FB"
+                            fill-opacity=".08"
+                            stroke="#35A0FB"
+                            stroke-opacity=".3"
+                        />
+
+
+                        <g transform="translate(147 73)">
+
+                            <path
+                                d="M33 0C14 0 0 15 0 33
+                                C0 57 33 83 33 83
+                                S66 57 66 33
+                                C66 15 52 0 33 0Z"
+
+                                fill="#153F5B"
+
+                                stroke="#79CAFF"
+
+                                stroke-width="2"
+                            />
+
+                            <circle
+                                cx="33"
+                                cy="32"
+                                r="12"
+
+                                stroke="#9DD6FB"
+
+                                stroke-width="2"
+                            />
+
+                        </g>
+
+
+                        <g fill="#79CAFF">
+
+                            <circle cx="83" cy="62" r="4"/>
+
+                            <circle cx="279" cy="77" r="4"/>
+
+                            <circle cx="252" cy="181" r="4"/>
+
+                            <circle cx="104" cy="191" r="4"/>
+
+                        </g>
+
+                    </svg>
+
+                </div>
+
+
+                <!-- COVERAGE MESSAGE -->
+
+                <div class="coverage-content">
+
+                    <span class="coverage-label">
+
+                        LET'S FIND OUT
+
+                    </span>
+
+                    <h3>
+
+                        Not sure if we cover
+                        your postcode?
+
+                    </h3>
+
+                    <p>
+
+                        Simply send us your postcode
+                        and the service you're interested
+                        in. We'll be happy to help.
+
+                    </p>
+
+
+                    <div class="coverage-actions">
+
+                        <a
+                            href="{{ business.whatsapp }}?text=Hi%20Jet%20%26%20Rinse%2C%20do%20you%20cover%20my%20postcode%3F"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary"
+                        >
+
+                            Check your area
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+
+                        <a
+                            href="tel:{{ business.phone_link }}"
+                            class="coverage-phone"
+                        >
+
+                            Or call {{ business.phone }}
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

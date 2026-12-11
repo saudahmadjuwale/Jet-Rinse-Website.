@@ -1,0 +1,49 @@
+<svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+>
+
+    {% if service == "roof-cleaning" %}
+
+        <path d="M3 11L12 3l9 8"/>
+        <path d="M5 10v10h14V10"/>
+        <path d="M9 20v-6h6v6"/>
+
+    {% elif service == "driveway-patio-cleaning" %}
+
+        <rect x="3" y="3" width="8" height="8" rx="1"/>
+        <rect x="13" y="3" width="8" height="8" rx="1"/>
+        <rect x="3" y="13" width="8" height="8" rx="1"/>
+        <rect x="13" y="13" width="8" height="8" rx="1"/>
+
+    {% elif service == "render-cleaning" %}
+
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <path d="M3 9h18M3 15h18"/>
+        <path d="M9 4v5M15 9v6M9 15v5"/>
+
+    {% elif service == "gutter-cleaning" %}
+
+        <path d="M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12z"/>
+        <path d="M9 16a3 3 0 0 0 3 3"/>
+
+    {% elif service == "multiple-services" %}
+
+        <path d="M12 3l9 5-9 5-9-5 9-5z"/>
+        <path d="M3 12l9 5 9-5"/>
+        <path d="M3 16l9 5 9-5"/>
+
+    {% else %}
+
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3"/>
+        <path d="M12 17h.01"/>
+
+    {% endif %}
+
+</svg>

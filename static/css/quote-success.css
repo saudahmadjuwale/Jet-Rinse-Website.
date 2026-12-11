@@ -1,0 +1,558 @@
+
+/* ==================================================
+   JET & RINSE
+   PREMIUM ENQUIRY CONFIRMATION
+   ================================================== */
+
+.jr-success {
+    position: relative;
+    isolation: isolate;
+
+    padding: clamp(35px, 5vw, 70px) 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(53, 160, 251, 0.18),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            #071c2c,
+            #102c3d 55%,
+            #17445f
+        );
+}
+
+.jr-success *,
+.jr-success *::before,
+.jr-success *::after {
+    box-sizing: border-box;
+}
+
+.jr-success [hidden] {
+    display: none !important;
+}
+
+
+/* 01. MAIN PANEL */
+
+.jr-success-panel {
+    width: 100%;
+    max-width: 690px;
+
+    margin-inline: auto;
+
+    padding: clamp(24px, 4vw, 42px);
+
+    background: #ffffff;
+    color: #102c3d;
+
+    border: 1px solid #dce8f2;
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 75px rgba(0, 0, 0, 0.18);
+
+    animation: jr-panel-enter 450ms ease both;
+}
+
+@keyframes jr-panel-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* 02. SUCCESS HEADER */
+
+.jr-success-header {
+    text-align: center;
+}
+
+.jr-success-icon {
+    display: grid;
+    place-items: center;
+
+    width: 76px;
+    height: 76px;
+
+    margin: 0 auto 20px;
+
+    background: #eaf5ff;
+
+    border: 1px solid #d0e9fb;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 7px rgba(53, 160, 251, 0.07);
+}
+
+.jr-success-icon svg {
+    width: 46px;
+    height: 46px;
+}
+
+.jr-success-circle {
+    stroke: #35a0fb;
+    stroke-width: 1.5;
+}
+
+.jr-success-check {
+    stroke: #126cad;
+    stroke-width: 3;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 40;
+    stroke-dashoffset: 0;
+
+    animation:
+        jr-draw-check 650ms 150ms ease both;
+}
+
+@keyframes jr-draw-check {
+
+    from {
+        stroke-dashoffset: 40;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+.jr-success-eyebrow {
+    display: block;
+
+    color: #126cad;
+
+    font-size: 11px;
+    font-weight: 750;
+
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.jr-success-header h1 {
+    margin: 14px 0;
+
+    color: #102c3d;
+
+    font-size: clamp(29px, 3.6vw, 45px);
+    font-weight: 800;
+
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+}
+
+.jr-success-header h1 span {
+    display: block;
+
+    color: #126cad;
+
+    background: linear-gradient(
+        100deg,
+        #105b91,
+        #1688de
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.jr-success-header p {
+    max-width: 460px;
+
+    margin: 0 auto;
+
+    color: #526c80;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* 03. ENQUIRY REFERENCE */
+
+.jr-reference {
+    margin-top: 24px;
+    padding: 17px;
+
+    background: linear-gradient(
+        135deg,
+        #f8fbff,
+        #eaf5ff
+    );
+
+    border: 1px solid #d5e5f2;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.jr-reference-label {
+    display: block;
+
+    color: #526c80;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.jr-reference-row {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 8px;
+}
+
+.jr-reference-row strong {
+    min-width: 0;
+
+    color: #102c3d;
+
+    font-size: clamp(13px, 2vw, 18px);
+    font-weight: 750;
+
+    letter-spacing: 0.025em;
+
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.jr-copy-button {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #cfe0ee;
+    border-radius: 8px;
+
+    color: #126cad;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease;
+}
+
+.jr-copy-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.jr-copy-button:hover {
+    background: #e1f1ff;
+    border-color: #35a0fb;
+}
+
+.jr-reference p {
+    margin: 8px 0 0;
+
+    color: #526c80;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* 04. NEXT STEPS */
+
+.jr-next {
+    margin-top: 25px;
+    padding-top: 22px;
+
+    border-top: 1px solid #e0e9f1;
+}
+
+.jr-next h2 {
+    margin: 0;
+
+    color: #102c3d;
+
+    font-size: 20px;
+    font-weight: 750;
+
+    letter-spacing: -0.025em;
+}
+
+.jr-next-list {
+    display: grid;
+
+    gap: 18px;
+
+    margin: 19px 0 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.jr-next-list li {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+}
+
+.jr-next-list li:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    left: 20px;
+    top: 43px;
+    bottom: -15px;
+
+    border-left: 1px dashed #a8cce7;
+}
+
+.jr-next-number {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    background: #edf6ff;
+
+    border: 1px solid #d3e7f7;
+    border-radius: 11px;
+
+    color: #126cad;
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.jr-next-list h3 {
+    margin: 0;
+
+    color: #102c3d;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+.jr-next-list p {
+    margin: 4px 0 0;
+
+    color: #526c80;
+
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+
+/* 05. CUSTOMER ACTIONS */
+
+.jr-success-actions {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 11px;
+
+    margin-top: 26px;
+}
+
+.jr-success-primary,
+.jr-success-secondary {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    min-height: 47px;
+
+    padding: 12px 15px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background 180ms ease;
+}
+
+.jr-success-primary {
+    background: linear-gradient(
+        110deg,
+        #126cad,
+        #147fca
+    );
+
+    color: #ffffff;
+}
+
+.jr-success-primary:hover {
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(18, 108, 173, 0.2);
+}
+
+.jr-success-secondary {
+    background: #ffffff;
+
+    border-color: #d5e5f2;
+
+    color: #126cad;
+}
+
+.jr-success-secondary:hover {
+    background: #edf6ff;
+}
+
+.jr-success button:focus-visible,
+.jr-success a:focus-visible {
+    outline: 2px solid #126cad;
+    outline-offset: 4px;
+}
+
+
+/* 06. CONTACT AND BRAND */
+
+.jr-success-contact {
+    margin-top: 18px;
+
+    color: #526c80;
+
+    font-size: 12px;
+    text-align: center;
+}
+
+.jr-success-contact a {
+    margin-left: 4px;
+
+    color: #126cad;
+
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.jr-success-brand {
+    margin: 25px 0 0;
+
+    color: #9dd6fb;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 0.15em;
+    text-align: center;
+}
+
+
+/* 07. MOBILE */
+
+@media (max-width: 600px) {
+
+    .jr-success {
+        padding-block: 30px;
+    }
+
+    .jr-success-panel {
+        padding: 25px 18px;
+
+        border-radius: 18px;
+    }
+
+    .jr-success-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .jr-success-header h1 {
+        font-size: clamp(27px, 7vw, 35px);
+    }
+
+    .jr-reference {
+        padding: 13px 10px;
+    }
+
+    .jr-copy-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .jr-next-list {
+        gap: 16px;
+    }
+
+    .jr-success-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .jr-success-primary,
+    .jr-success-secondary {
+        min-height: 48px;
+    }
+
+    .jr-success-brand {
+        font-size: 9px;
+    }
+
+}
+
+
+/* 08. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .jr-success *,
+    .jr-success *::before,
+    .jr-success *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .jr-success-primary:hover {
+        transform: none;
+    }
+
+}

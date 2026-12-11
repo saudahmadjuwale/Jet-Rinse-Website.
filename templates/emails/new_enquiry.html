@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>New Jet &amp; Rinse Enquiry</title>
+</head>
+
+<body style="margin:0;padding:24px;background:#f1f5f9;font-family:Arial,sans-serif;color:#102c3d;">
+
+    <table role="presentation"
+           width="100%"
+           cellspacing="0"
+           cellpadding="0">
+
+        <tr>
+            <td align="center">
+
+                <table role="presentation"
+                       width="100%"
+                       cellspacing="0"
+                       cellpadding="0"
+                       style="max-width:620px;background:#ffffff;border-radius:12px;">
+
+                    <!-- HEADER -->
+
+                    <tr>
+                        <td style="background:#102c3d;padding:30px;color:#ffffff;">
+
+                            <p style="font-size:23px;font-weight:bold;margin:0 0 20px;">
+
+                                JET <span style="color:#35a0fb;">&amp;</span> RINSE
+
+                            </p>
+
+                            <p style="font-size:11px;letter-spacing:2px;color:#9dd6fb;">
+
+                                WEBSITE ENQUIRY NOTIFICATION
+
+                            </p>
+
+                            <h1 style="font-size:28px;line-height:1.3;margin:12px 0;">
+
+                                You've got a new enquiry.
+
+                            </h1>
+
+                            <p style="color:#bfd5e4;font-size:14px;line-height:1.6;">
+
+                                A potential customer is ready
+                                for a fresh start.
+
+                            </p>
+
+                        </td>
+                    </tr>
+
+
+                    <!-- CUSTOMER DETAILS -->
+
+                    <tr>
+                        <td style="padding:30px;">
+
+                            <p style="font-size:11px;letter-spacing:1px;color:#526c80;">
+
+                                ENQUIRY REFERENCE
+
+                            </p>
+
+                            <h2 style="font-size:20px;margin:8px 0 24px;">
+
+                                {{ enquiry.reference }}
+
+                            </h2>
+
+                            <h3 style="font-size:17px;">
+
+                                Customer information
+
+                            </h3>
+
+                            <table role="presentation"
+                                   width="100%"
+                                   cellspacing="0"
+                                   cellpadding="9"
+                                   style="font-size:14px;line-height:1.6;">
+
+                                <tr>
+                                    <td style="color:#526c80;">Name</td>
+                                    <td>{{ enquiry.full_name }}</td>
+                                </tr>
+
+                                <tr style="background:#f6f9fc;">
+                                    <td style="color:#526c80;">Phone</td>
+                                    <td>{{ enquiry.phone }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td style="color:#526c80;">Email</td>
+                                    <td>{{ enquiry.email }}</td>
+                                </tr>
+
+                                <tr style="background:#f6f9fc;">
+                                    <td style="color:#526c80;">Postcode</td>
+                                    <td>{{ enquiry.postcode }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td style="color:#526c80;">Service</td>
+                                    <td>{{ enquiry.get_service_display }}</td>
+                                </tr>
+
+                                <tr style="background:#f6f9fc;">
+                                    <td style="color:#526c80;">Photos</td>
+                                    <td>{{ photo_count }} uploaded</td>
+                                </tr>
+
+                                <tr>
+                                    <td style="color:#526c80;">Received</td>
+                                    <td>{{ enquiry.created_at|date:"d M Y, H:i" }}</td>
+                                </tr>
+
+                            </table>
+
+
+                            <!-- MESSAGE -->
+
+                            <h3 style="font-size:17px;margin-top:28px;">
+
+                                Customer message
+
+                            </h3>
+
+                            <div style="background:#f6f9fc;padding:16px;border-radius:8px;font-size:14px;line-height:1.7;">
+
+                                {% if enquiry.message %}
+
+                                    {{ enquiry.message|linebreaksbr }}
+
+                                {% else %}
+
+                                    No additional message provided.
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- MANAGEMENT -->
+
+                            <p style="font-size:13px;line-height:1.7;color:#526c80;margin-top:26px;">
+
+                                This enquiry has been saved in
+                                your website's database.
+
+                                Log in to your management
+                                dashboard to review it.
+
+                                Customer photographs are stored
+                                privately and are not attached
+                                to this email.
+
+                            </p>
+
+                        </td>
+                    </tr>
+
+
+                    <!-- FOOTER -->
+
+                    <tr>
+                        <td style="background:#f6f9fc;padding:22px;text-align:center;font-size:12px;color:#526c80;line-height:1.7;">
+
+                            Jet &amp; Rinse Ltd
+
+                            <br>
+
+                            Automated website notification
+
+                            <br>
+
+                            Company number: 17596630
+
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+
+    </table>
+
+</body>
+
+</html>

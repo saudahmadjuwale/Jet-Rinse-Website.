@@ -1,0 +1,31 @@
+<div class="quote-field">
+
+    <label for="{{ field.id_for_label }}">
+
+        {{ label|default:field.label }}
+
+        {% if field.field.required %}
+            <span class="required-marker">*</span>
+        {% endif %}
+
+    </label>
+
+    {{ field }}
+
+    {% if field.help_text %}
+
+        <small class="quote-help">
+            {{ field.help_text }}
+        </small>
+
+    {% endif %}
+
+    {% for error in field.errors %}
+
+        <span class="quote-field-error">
+            {{ error }}
+        </span>
+
+    {% endfor %}
+
+</div>

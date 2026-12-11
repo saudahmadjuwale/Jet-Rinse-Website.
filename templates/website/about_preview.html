@@ -1,0 +1,21 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+About Section Preview
+{% endblock %}
+
+{% block extra_css %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/home.css' %}"
+    >
+
+{% endblock %}
+
+{% block content %}
+
+    {% include "components/home/about.html" %}
+
+{% endblock %}

@@ -1,0 +1,47 @@
+<footer class="jr-footer" id="site-footer">
+  <div class="container">
+    <div class="jr-footer-grid">
+      <div>
+        <a class="jr-footer-brand" href="{% url 'core:home' %}" aria-label="Jet and Rinse home">JET <span>&amp;</span> RINSE</a>
+        <span class="jr-footer-tag">EXTERIOR CLEANING</span>
+        <p>Bringing your property back to its best. Professional exterior cleaning across Hertfordshire, Essex and London.</p>
+        <a class="jr-footer-cta" href="{% url 'core:home' %}#quote">Get a free quote <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="{% url 'core:home' %}">Home</a></li>
+          <li><a href="{% url 'core:home' %}#services">Services</a></li>
+          <li><a href="{% url 'core:home' %}#our-work">Our Work</a></li>
+          <li><a href="{% url 'core:home' %}#about">About Us</a></li>
+          <li><a href="{% url 'core:home' %}#faqs">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Our services</h2>
+        <ul>
+          <li>Roof cleaning</li><li>Driveways &amp; patios</li><li>Render cleaning</li><li>Gutter cleaning</li>
+        </ul>
+        <p>Hertfordshire · Essex · London</p>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="tel:+447949562102">07949 562102</a></li>
+          <li><a href="mailto:info@jetandrinse.co.uk">info@jetandrinse.co.uk</a></li>
+          <li><a href="https://wa.me/447949562102" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></li>
+        </ul>
+        <address>Registered office:<br>71–75 Shelton Street, Covent Garden,<br>London, WC2H 9JQ, United Kingdom</address>
+        <div class="jr-footer-social">
+          <a href="https://www.facebook.com/jetandrinse" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.instagram.com/jetandrinse/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.tiktok.com/@jetandrinse" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="jr-footer-bottom">
+      <span>© {% now "Y" %} Jet &amp; Rinse Ltd · Company no. 17596630 · Registered in the UK</span>
+      <a href="{% url 'core:privacy_policy' %}">Privacy policy</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,462 @@
+
+/* ==================================================
+   JET & RINSE
+   Header and Navigation
+   ================================================== */
+
+
+/* 01. HEADER
+   ================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+}
+
+
+/* 02. TOP INFORMATION BAR
+   ================================================== */
+
+.top-bar {
+
+    background: linear-gradient(
+        110deg,
+        var(--navy-deep),
+        var(--navy)
+    );
+
+    color: var(--text-light);
+
+    font-size: 0.75rem;
+    font-weight: 500;
+
+}
+
+.top-bar-inner {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 36px;
+
+    gap: 20px;
+
+}
+
+.top-bar-message,
+.top-bar-phone {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.status-dot {
+
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--blue);
+
+    box-shadow:
+        0 0 10px rgba(53, 160, 251, 0.5);
+
+}
+
+.top-bar-phone {
+
+    color: var(--white);
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: color var(--transition-fast);
+
+}
+
+.top-bar-phone:hover {
+    color: var(--blue);
+}
+
+
+/* 03. MAIN NAVIGATION
+   ================================================== */
+
+.navigation-wrapper {
+
+    background: var(--white);
+
+    border-bottom: 1px solid var(--border);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.navigation-inner {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    min-height: 88px;
+
+}
+
+
+/* 04. BRAND LOGO
+   ================================================== */
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand-logo-image {
+    display: block;
+
+    width: 190px;
+    height: 65px;
+
+    object-fit: contain;
+    object-position: left center;
+}
+
+
+/* 05. DESKTOP NAVIGATION
+   ================================================== */
+
+.main-navigation {
+
+    display: flex;
+    align-items: center;
+
+    gap: clamp(18px, 2.2vw, 30px);
+
+}
+
+.nav-link {
+
+    position: relative;
+
+    padding-block: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: color var(--transition-fast);
+
+}
+
+.nav-link::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 4px;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    border-radius: var(--radius-full);
+
+    background: var(--gradient-button);
+
+    transform: scaleX(0);
+
+    transform-origin: left;
+
+    transition: transform var(--transition-normal);
+
+}
+
+.nav-link:hover,
+.nav-link.active {
+
+    color: var(--blue-dark);
+
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+
+    transform: scaleX(1);
+
+}
+
+.nav-quote {
+
+    white-space: nowrap;
+
+    margin-left: 4px;
+
+}
+
+
+/* 06. MOBILE MENU BUTTON
+   ================================================== */
+
+.mobile-menu-toggle {
+
+    display: none;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 10px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    background: var(--background);
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+.mobile-menu-toggle span {
+
+    display: block;
+
+    width: 22px;
+    height: 2px;
+
+    border-radius: 4px;
+
+    background: var(--navy);
+
+    transition:
+        transform var(--transition-normal),
+        opacity var(--transition-normal);
+
+}
+
+.mobile-menu-toggle.is-active span:nth-child(1) {
+
+    transform: translateY(7px) rotate(45deg);
+
+}
+
+.mobile-menu-toggle.is-active span:nth-child(2) {
+
+    opacity: 0;
+
+}
+
+.mobile-menu-toggle.is-active span:nth-child(3) {
+
+    transform: translateY(-7px) rotate(-45deg);
+
+}
+
+
+/* 07. RESPONSIVE NAVIGATION
+   ================================================== */
+
+@media (max-width: 1000px) {
+
+    .navigation-inner {
+
+        min-height: 76px;
+        flex-wrap: wrap;
+
+    }
+
+    .main-navigation {
+
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        padding-bottom: 20px;
+
+    }
+
+    .js-enabled .mobile-menu-toggle {
+
+        display: flex;
+
+    }
+
+    .js-enabled .main-navigation {
+
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        width: 100%;
+
+        padding: 12px var(--container-padding) 24px;
+
+        background: var(--white);
+
+        border-bottom: 1px solid var(--border);
+
+        box-shadow: var(--shadow-md);
+
+        max-height: calc(100dvh - 120px);
+
+        overflow-y: auto;
+
+    }
+
+    .js-enabled .main-navigation.is-open {
+
+        display: flex;
+
+        animation: menu-reveal 220ms ease both;
+
+    }
+
+    .nav-link {
+
+        padding: 15px 0;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-quote {
+
+        margin-top: 18px;
+        margin-left: 0;
+
+    }
+    .brand-logo-image {
+        width: 170px;
+        height: 58px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .top-bar-location {
+        display: none;
+    }
+
+    .top-bar-inner {
+        gap: 12px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .top-bar-message {
+
+        font-size: 0.625rem;
+
+    }
+    .brand-logo-image {
+        width: 145px;
+        height: 48px;
+    }
+    .top-bar-phone {
+
+        font-size: 0.6875rem;
+
+    }
+
+    .top-bar-phone svg {
+        display: none;
+    }
+
+    .brand-symbol {
+
+        width: 40px;
+        height: 40px;
+
+    }
+
+    .brand-name {
+
+        font-size: 1.45rem;
+
+    }
+
+    .brand-subtitle {
+
+        font-size: 0.48rem;
+
+    }
+
+    .navigation-inner {
+
+        gap: 12px;
+
+        min-height: 70px;
+
+    }
+
+}
+
+
+/* 08. ANIMATION
+   ================================================== */
+
+@keyframes menu-reveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* 09. ANCHOR POSITIONING
+   ================================================== */
+
+main section[id] {
+
+    scroll-margin-top: 135px;
+
+}

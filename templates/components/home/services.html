@@ -1,0 +1,83 @@
+<section
+    class="section services-section"
+    id="services"
+    aria-labelledby="services-title"
+    data-jr-kind="services"
+>
+
+    <div class="container">
+
+        <div class="services-heading text-center">
+
+            <span class="eyebrow">
+                Our services
+            </span>
+
+            <h2
+                class="heading-section"
+                id="services-title"
+            >
+
+                A cleaner exterior.
+
+                <br>
+
+                <span class="text-gradient">
+
+                    A lasting impression.
+
+                </span>
+
+            </h2>
+
+            <p class="section-description">
+
+                From the roof above you to the driveway
+                beneath your feet, we've got your
+                exterior covered.
+
+            </p>
+
+        </div>
+
+
+        <div class="grid grid-4 services-grid">
+
+            {% for service in services %}
+
+                {% include "components/service_card.html" with service=service only %}
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="services-contact">
+
+            <div>
+
+                <h3>Not sure where to start?</h3>
+
+                <p>
+                    Tell us a little about your property.
+                    We'll help you find the right service.
+                </p>
+
+            </div>
+
+            <a
+                href="tel:{{ business.phone_link }}"
+                class="btn btn-outline"
+            >
+
+                Talk to us
+
+                <span aria-hidden="true">↗</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

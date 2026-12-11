@@ -1,0 +1,22 @@
+{% load static %}
+
+<a
+    href="{{ business.whatsapp }}"
+    class="floating-whatsapp"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Jet and Rinse on WhatsApp"
+>
+
+    <span class="whatsapp-tooltip">
+        Chat with us
+    </span>
+
+    <img
+        src="{% static 'icons/whatsapp.svg' %}"
+        alt=""
+        width="28"
+        height="28"
+    >
+
+</a>

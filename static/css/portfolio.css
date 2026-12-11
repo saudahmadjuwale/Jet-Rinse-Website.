@@ -1,0 +1,613 @@
+
+/* ==================================================
+   JET & RINSE
+   Our Work / Portfolio
+   ================================================== */
+
+
+/* 01. HOMEPAGE SECTION */
+
+.work-section {
+
+    background: linear-gradient(
+        180deg,
+        #eaf5ff 0%,
+        #f2f8fd 45%,
+        #ffffff 100%
+    );
+
+}
+
+.work-section-heading {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 0.8fr);
+
+    align-items: end;
+
+    gap: 35px;
+
+    margin-bottom: 40px;
+
+}
+
+.work-heading-description p {
+
+    max-width: 450px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.9375rem;
+
+    line-height: 1.9;
+
+}
+
+
+/* 02. GALLERY GRID */
+
+.work-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: clamp(18px, 3vw, 28px);
+
+    align-items: stretch;
+
+}
+
+.work-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+
+}
+
+.work-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+
+/* 03. CARD IMAGE */
+
+.work-card-image {
+
+    position: relative;
+
+    aspect-ratio: 3 / 2;
+
+    overflow: hidden;
+
+    background: var(--ice);
+
+}
+
+.work-card-image img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 600ms ease;
+
+}
+
+.work-card:hover .work-card-image img {
+
+    transform: scale(1.055);
+
+}
+
+.work-card-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(7, 28, 44, 0.36),
+        transparent 55%
+    );
+
+    pointer-events: none;
+
+}
+
+.work-service-label {
+
+    position: absolute;
+
+    top: 16px;
+    left: 16px;
+
+    z-index: 1;
+
+    padding: 7px 12px;
+
+    border-radius: var(--radius-sm);
+
+    background: rgba(7, 28, 44, 0.9);
+
+    color: var(--white);
+
+    font-size: 0.6875rem;
+
+    font-weight: 600;
+
+}
+
+
+/* 04. CARD CONTENT */
+
+.work-card-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: clamp(20px, 3vw, 27px);
+
+}
+
+.work-card-meta {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-bottom: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.6875rem;
+
+    font-weight: 500;
+
+}
+
+.work-meta-dot {
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--blue-dark);
+
+}
+
+.work-card-content h3 {
+
+    color: var(--navy);
+
+    font-size: clamp(19px, 2vw, 23px);
+
+    line-height: 1.35;
+
+}
+
+.work-caption {
+
+    margin-top: 12px;
+    margin-bottom: 24px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.875rem;
+
+    line-height: 1.85;
+
+}
+
+
+/* 05. CARD FOOTER */
+
+.work-card-footer {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: auto;
+
+    padding-top: 17px;
+
+    border-top: 1px solid var(--border);
+
+}
+
+.work-media-type {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.75rem;
+
+}
+
+.work-media-type svg {
+
+    color: var(--blue-dark);
+
+    flex-shrink: 0;
+
+}
+
+.work-card-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    min-height: 44px;
+
+    color: var(--blue-dark);
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+}
+
+.work-card-link:hover {
+
+    color: var(--blue-hover);
+
+    text-decoration: underline;
+
+    text-underline-offset: 4px;
+
+}
+
+
+/* 06. SECTION ACTION */
+
+.work-section-action {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: clamp(30px, 5vw, 50px);
+
+}
+
+
+/* 07. DEDICATED PAGE HERO */
+
+.work-page-hero {
+
+    padding-block: clamp(55px, 8vw, 95px);
+
+}
+
+.work-breadcrumb {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 30px;
+
+    color: var(--text-light);
+
+    font-size: 0.8125rem;
+
+}
+
+.work-breadcrumb a:hover {
+
+    color: var(--white);
+
+    text-decoration: underline;
+
+}
+
+.work-gallery-section {
+
+    background: linear-gradient(
+        180deg,
+        #eaf5ff,
+        #ffffff 65%
+    );
+
+}
+
+
+/* 08. FILTERS */
+
+.work-filters {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 32px;
+
+}
+
+.work-filter {
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-height: 44px;
+
+    padding: 10px 20px;
+
+    background: var(--white);
+
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.8125rem;
+
+    font-weight: 600;
+
+    transition:
+        color var(--transition-fast),
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+
+}
+
+.work-filter:hover {
+
+    color: var(--blue-dark);
+
+    border-color: var(--blue);
+
+}
+
+.work-filter.is-active {
+
+    background: var(--navy);
+
+    color: var(--white);
+
+    border-color: var(--navy);
+
+}
+
+.work-results {
+
+    margin-bottom: 18px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.8125rem;
+
+}
+
+
+/* 09. TEMPORARY DEVELOPMENT NOTICE */
+
+.work-demo-notice {
+
+    margin-bottom: 20px;
+
+    padding: 12px 16px;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-sm);
+
+    background: var(--white);
+
+    color: var(--text-secondary);
+
+    font-size: 0.75rem;
+
+}
+
+
+/* 10. EMPTY STATE */
+
+.work-empty-state {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: clamp(35px, 7vw, 80px);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--white);
+
+}
+
+.work-empty-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin-bottom: 24px;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--ice);
+
+    color: var(--blue-dark);
+
+}
+
+.work-empty-state h2,
+.work-empty-state h3 {
+
+    font-size: clamp(23px, 3vw, 30px);
+
+    color: var(--navy);
+
+}
+
+.work-empty-state p {
+
+    max-width: 450px;
+
+    margin-top: 15px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.875rem;
+
+}
+
+.work-empty-state .btn {
+
+    margin-top: 25px;
+
+}
+
+
+/* 11. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .work-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .work-section-heading {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+
+        margin-bottom: 30px;
+
+    }
+
+    .work-heading-description p {
+
+        max-width: none;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .work-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .work-filters {
+
+        gap: 8px;
+
+    }
+
+    .work-filter {
+
+        padding-inline: 15px;
+
+        font-size: 0.75rem;
+
+    }
+
+    .work-card-content {
+
+        padding: 22px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .work-section-action .btn {
+
+        width: 100%;
+
+    }
+
+    .work-service-label {
+
+        top: 12px;
+        left: 12px;
+
+    }
+
+}

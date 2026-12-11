@@ -1,0 +1,25 @@
+# ==================================================
+# CUSTOMER ENQUIRY IMAGE CONFIGURATION
+# ==================================================
+
+ALLOWED_IMAGE_FORMATS = {
+    "JPEG",
+    "PNG",
+    "WEBP",
+}
+
+MAX_IMAGE_SIZE = 10 * 1024 * 1024
+
+MAX_ENQUIRY_PHOTOS = 5
+
+MAX_TOTAL_UPLOAD_SIZE = 30 * 1024 * 1024
+
+MAX_IMAGE_PIXELS = 25_000_000
+
+MAX_IMAGE_DIMENSIONS = (1600, 1600)
+
+IMAGE_QUALITY_LEVELS = (85, 82, 79, 75)
+
+TARGET_IMAGE_SIZE = 350 * 1024
+
+MAX_OPTIMISED_IMAGE_SIZE = 1024 * 1024

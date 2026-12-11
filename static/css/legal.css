@@ -1,0 +1,87 @@
+/* ==================================================
+   Legal Pages
+   ================================================== */
+
+.legal-hero {
+
+    padding-block: clamp(48px, 7vw, 85px);
+
+}
+
+.legal-document {
+
+    max-width: 860px;
+
+    margin-inline: auto;
+
+    padding: clamp(24px, 5vw, 55px);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--white);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.legal-document h2 {
+
+    margin-top: 32px;
+    margin-bottom: 14px;
+
+    font-size: clamp(20px, 3vw, 26px);
+
+    letter-spacing: -0.025em;
+
+    color: var(--navy);
+
+}
+
+.legal-document h2:first-child {
+
+    margin-top: 0;
+
+}
+
+.legal-document p,
+.legal-document li {
+
+    color: var(--text-secondary);
+
+    font-size: 0.9375rem;
+
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+
+}
+
+.legal-document p + p {
+
+    margin-top: 14px;
+
+}
+
+.legal-document ul {
+
+    padding-left: 22px;
+
+}
+
+.legal-document li + li {
+
+    margin-top: 8px;
+
+}
+
+.legal-document a {
+
+    color: var(--blue-dark);
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+
+}

@@ -1,0 +1,118 @@
+
+{% load static %}
+
+<article class="work-card">
+
+    <div class="work-card-image">
+
+        {% with image_path="images/our-work/"|add:post.image %}
+
+            <img
+                src="{% static image_path|add:'-small.webp' %}"
+
+                srcset="
+                    {% static image_path|add:'-small.webp' %} 480w,
+                    {% static image_path|add:'-large.webp' %} 960w
+                "
+
+                sizes="
+                    (max-width: 600px) 100vw,
+                    (max-width: 900px) 50vw,
+                    370px
+                "
+
+                alt="{{ post.alt }}"
+
+                width="960"
+                height="640"
+
+                loading="lazy"
+                decoding="async"
+            >
+
+        {% endwith %}
+
+
+        <span class="work-service-label">
+
+            {{ post.service }}
+
+        </span>
+
+    </div>
+
+
+    <div class="work-card-content">
+
+        <div class="work-card-meta">
+
+            <span class="work-meta-dot"></span>
+
+            Illustrative preview
+
+        </div>
+
+
+        <h3 class="heading-card">
+
+            {{ post.title }}
+
+        </h3>
+
+
+        <p class="work-caption">
+
+            {{ post.caption }}
+
+        </p>
+
+
+        <div class="work-card-footer">
+
+            <div class="work-media-type">
+
+                <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <rect
+                        x="3"
+                        y="3"
+                        width="18"
+                        height="18"
+                        rx="3"
+                    />
+
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+
+                    <path d="m21 15-5-5L5 21"/>
+
+                </svg>
+
+                Photo preview
+
+            </div>
+
+            <a
+                class="work-card-link"
+                href="{% url 'core:service_detail' post.category %}"
+            >
+
+                View service
+
+                <span aria-hidden="true">↗</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</article>

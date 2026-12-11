@@ -1,0 +1,88 @@
+{% load static %}
+
+<article class="service-card card card-interactive">
+
+    <a
+        class="service-image"
+        href="{% url 'core:service_detail' service.slug %}"
+        tabindex="-1"
+        aria-hidden="true"
+    >
+
+        {% with image_path="images/services/"|add:service.image %}
+
+            <img
+                src="{% static image_path|add:'-small.webp' %}"
+
+                srcset="
+                    {% static image_path|add:'-small.webp' %} 480w,
+                    {% static image_path|add:'-large.webp' %} 960w
+                "
+
+                sizes="
+                    (max-width: 480px) 100vw,
+                    (max-width: 1024px) 50vw,
+                    300px
+                "
+
+                alt="{{ service.alt }}"
+                width="960"
+                height="640"
+                loading="lazy"
+                decoding="async"
+            >
+
+        {% endwith %}
+
+        <span class="service-image-label">
+
+            {{ service.number }} / {{ service.category }}
+
+        </span>
+
+    </a>
+
+
+    <div class="service-body">
+
+        <h3 class="heading-card">
+
+            {{ service.name }}
+
+        </h3>
+
+        <p class="service-description">
+
+            {{ service.description }}
+
+        </p>
+
+        <a
+            href="{% url 'core:service_detail' service.slug %}"
+            class="service-link"
+            aria-label="Explore {{ service.name }}"
+        >
+
+            Explore service
+
+            <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+
+                <path d="M7 17L17 7M7 7h10v10"/>
+
+            </svg>
+
+        </a>
+
+    </div>
+
+</article>

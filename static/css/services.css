@@ -1,0 +1,395 @@
+/* ==================================================
+   JET & RINSE
+   Service Components
+   ================================================== */
+
+
+/* 01. SERVICES SECTION */
+
+.services-section {
+
+    background: linear-gradient(
+        180deg,
+        #e7f2fa 0%,
+        #f8fbff 30%,
+        #ffffff 100%
+    );
+
+}
+
+.services-heading {
+
+    max-width: 750px;
+
+    margin-inline: auto;
+
+}
+
+.services-grid {
+
+    margin-top: clamp(32px, 5vw, 55px);
+
+    align-items: stretch;
+
+}
+
+
+/* 02. SERVICE CARD */
+
+.service-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    height: 100%;
+
+    border-radius: 16px;
+
+    background: var(--white);
+
+}
+
+.service-image {
+
+    position: relative;
+
+    display: block;
+
+    aspect-ratio: 3 / 2;
+
+    overflow: hidden;
+
+    background: var(--ice);
+
+}
+
+.service-image img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 600ms ease;
+
+}
+
+.service-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(7, 28, 44, 0.48),
+        transparent 55%
+    );
+
+    pointer-events: none;
+
+}
+
+.service-card:hover .service-image img {
+
+    transform: scale(1.06);
+
+}
+
+.service-image-label {
+
+    position: absolute;
+
+    bottom: 12px;
+    left: 12px;
+
+    z-index: 1;
+
+    padding: 6px 10px;
+
+    border-radius: var(--radius-sm);
+
+    background: rgba(7, 28, 44, 0.88);
+
+    color: var(--white);
+
+    font-size: 0.625rem;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+}
+
+
+/* 03. CARD CONTENT */
+
+.service-body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    flex: 1;
+
+    padding: clamp(20px, 2vw, 25px);
+
+}
+
+.service-body h3 {
+
+    font-size: clamp(18px, 1.7vw, 21px);
+
+    color: var(--navy);
+
+    line-height: 1.35;
+
+}
+
+.service-description {
+
+    margin-top: 12px;
+    margin-bottom: 24px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.875rem;
+
+    line-height: 1.8;
+
+}
+
+.service-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    margin-top: auto;
+
+    color: var(--blue-dark);
+
+    font-size: 0.8125rem;
+
+    font-weight: 700;
+
+}
+
+.service-link svg {
+
+    transition: transform var(--transition-normal);
+
+}
+
+.service-link:hover svg {
+
+    transform: translate(3px, -3px);
+
+}
+
+.service-link:hover {
+
+    color: var(--blue-hover);
+
+}
+
+
+/* 04. SERVICE CONTACT STRIP */
+
+.services-contact {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-top: clamp(25px, 4vw, 45px);
+
+    padding: clamp(22px, 3vw, 35px);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    background: linear-gradient(
+        120deg,
+        #eaf5ff,
+        #f8fbff
+    );
+
+}
+
+.services-contact h3 {
+
+    font-size: 1.125rem;
+
+    color: var(--navy);
+
+}
+
+.services-contact p {
+
+    margin-top: 7px;
+
+    font-size: 0.875rem;
+
+    color: var(--text-secondary);
+
+}
+
+.services-contact .btn {
+
+    flex-shrink: 0;
+
+    background: var(--white);
+
+}
+
+
+/* 05. INDIVIDUAL SERVICE PAGE */
+
+.service-detail-hero {
+
+    padding-block: clamp(55px, 8vw, 105px);
+
+}
+
+.service-detail-grid {
+
+    align-items: center;
+
+    gap: clamp(28px, 6vw, 65px);
+
+}
+
+.service-breadcrumb {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 28px;
+
+    font-size: 0.8125rem;
+
+    color: var(--text-light);
+
+}
+
+.service-breadcrumb a:hover {
+
+    color: var(--white);
+
+    text-decoration: underline;
+
+}
+
+.service-detail-title {
+
+    font-size: clamp(38px, 5vw, 62px);
+
+    line-height: 1.12;
+
+    letter-spacing: -0.045em;
+
+}
+
+.service-detail-image {
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+.service-detail-image img {
+
+    width: 100%;
+
+    aspect-ratio: 3 / 2;
+
+    object-fit: cover;
+
+}
+
+.service-intro {
+
+    max-width: 780px;
+
+}
+
+.service-intro p {
+
+    margin-top: 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 1rem;
+
+    line-height: 1.9;
+
+}
+
+
+/* 06. RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .services-contact {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .service-image {
+
+        aspect-ratio: 16 / 10;
+
+    }
+
+    .service-body {
+
+        padding: 22px;
+
+    }
+
+    .services-contact .btn {
+
+        width: 100%;
+
+    }
+
+    .services-heading .heading-section {
+
+        font-size: clamp(27px, 7.8vw, 35px);
+
+    }
+
+}

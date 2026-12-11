@@ -1,0 +1,130 @@
+
+<section
+    class="section work-section"
+    id="our-work"
+    aria-labelledby="work-title"
+    data-jr-kind="work"
+>
+
+    <div class="container">
+
+
+        <!-- SECTION HEADING -->
+
+        <div class="work-section-heading">
+
+            <div>
+
+                <span class="eyebrow">
+
+                    The Jet &amp; Rinse collection
+
+                </span>
+
+
+                <h2
+                    class="heading-section"
+                    id="work-title"
+                >
+
+                    Real work.
+
+                    <br>
+
+                    <span class="text-gradient">
+
+                        Visible results.
+
+                    </span>
+
+                </h2>
+
+            </div>
+
+
+            <div class="work-heading-description">
+
+                <p>
+
+                    Every property deserves a fresh start.
+                    Explore our work and discover the
+                    difference exterior cleaning can make.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- WORK PREVIEW -->
+
+        {% if work_posts %}
+
+            <p class="work-demo-notice">
+
+                Development preview — illustrative
+                photographs, not completed client projects.
+
+            </p>
+
+            <div class="work-grid">
+
+                {% for post in work_posts %}
+
+                    {% include "components/work_card.html" with post=post only %}
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="work-empty-state">
+
+                <h3>Something fresh is on the way.</h3>
+
+                <p>
+
+                    Our latest projects will be
+                    available here soon.
+
+                </p>
+
+                <a
+                    href="{{ business.whatsapp }}"
+                    class="btn btn-outline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    Get in touch
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- SECTION ACTION -->
+
+        <div class="work-section-action">
+
+            <a
+                href="{% url 'portfolio:work_list' %}"
+                class="btn btn-primary"
+            >
+
+                Explore all our work
+
+                <span aria-hidden="true">↗</span>
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>

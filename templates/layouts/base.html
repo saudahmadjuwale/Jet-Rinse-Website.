@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="{% static 'images/favicon.svg' %}"
+    >
+    <title>{% block title %}Jet &amp; Rinse | Exterior Cleaning{% endblock %}</title>
+
+    <meta
+        name="description"
+        content="{% block meta_description %}Professional exterior cleaning across Hertfordshire, Essex and London. Get your free quote from Jet &amp; Rinse.{% endblock %}"
+    >
+
+    <meta
+        name="robots"
+        content="{% block robots %}noindex, nofollow{% endblock %}"
+    >
+
+    <meta
+        name="theme-color"
+        content="#102C3D"
+    >
+
+    {% block extra_meta %}{% endblock %}
+
+
+    <!-- FONT PRELOAD -->
+
+    <link
+        rel="preload"
+        href="{% static 'fonts/manrope.woff2' %}"
+        as="font"
+        type="font/woff2"
+        crossorigin
+    >
+
+
+    <!-- GLOBAL STYLESHEETS -->
+    
+    <link
+        rel="stylesheet"
+        href="{% static 'css/base.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/header.css' %}"
+    >
+    <link
+        rel="stylesheet"
+        href="{% static 'css/footer.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/floating.css' %}"
+    >
+    <!-- GLOBAL DESIGN REFINEMENTS -->
+
+    <link rel="stylesheet"
+        href="{% static 'css/site-polish.css' %}">
+
+
+    <!-- SIGNATURE MOTION -->
+
+    <link rel="stylesheet"
+        href="{% static 'css/motion.css' %}">
+    {% block extra_css %}{% endblock %}
+
+
+    <!-- GLOBAL SCRIPTS -->
+
+    <script
+        src="{% static 'js/main.js' %}"
+        defer
+    ></script>
+
+    <script
+        src="{% static 'js/navigation.js' %}"
+        defer
+    ></script>
+    <script
+        src="{% static 'js/site-polish.js' %}"
+        defer
+    ></script>
+</head>
+
+
+<body class="{% block body_class %}{% endblock %}">
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
+    {% block header %}
+
+        {% include "components/header.html" %}
+
+    {% endblock %}
+
+
+    <main id="main-content" tabindex="-1">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    {% block footer %}
+
+        {% include "components/footer.html" %}
+
+    {% endblock %}
+
+
+    {% block floating_elements %}
+
+        {% include "components/whatsapp.html" %}
+
+    {% endblock %}
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

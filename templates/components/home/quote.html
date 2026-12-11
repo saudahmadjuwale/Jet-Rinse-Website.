@@ -1,0 +1,882 @@
+
+<!-- ==================================================
+     JET & RINSE
+     Premium Multi-Step Quote Form
+     ================================================== -->
+
+<section
+    class="section quote-section"
+    id="quote"
+    aria-labelledby="quote-title"
+    data-jr-kind="quote"
+>
+
+    <div class="container quote-layout">
+
+        <!-- ==========================================
+             LEFT COLUMN
+             ========================================== -->
+
+        <div class="quote-intro">
+
+            <span class="eyebrow">
+                Your fresh start begins here
+            </span>
+
+            <h2 class="heading-section" id="quote-title">
+
+                Let's make your property
+
+                <span class="text-gradient-light">
+                    shine again.
+                </span>
+
+            </h2>
+
+            <p class="quote-description">
+
+                A few details. A few photos.
+                We'll take it from there.
+
+            </p>
+
+            <ul class="quote-benefits">
+
+                <li>
+                    <span class="quote-benefit-icon"
+                          aria-hidden="true">✓</span>
+
+                    Free, no-obligation quotes
+                </li>
+
+                <li>
+                    <span class="quote-benefit-icon"
+                          aria-hidden="true">✓</span>
+
+                    Straightforward communication
+                </li>
+
+                <li>
+                    <span class="quote-benefit-icon"
+                          aria-hidden="true">✓</span>
+
+                    A quote tailored to your property
+                </li>
+
+            </ul>
+
+            <div class="quote-contact">
+
+                <span class="quote-contact-label">
+                    Prefer a conversation?
+                </span>
+
+                <a href="tel:+447949562102"
+                   class="quote-phone">
+
+                    07949 562102
+
+                </a>
+
+                <p>
+
+                    Give us a call or send your photos
+                    directly on WhatsApp.
+
+                </p>
+
+                <a
+                    href="https://wa.me/447949562102"
+                    class="quote-whatsapp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    Message us on WhatsApp ↗
+
+                </a>
+
+                <a
+                    href="mailto:info@jetandrinse.co.uk"
+                    class="quote-email"
+                >
+
+                    info@jetandrinse.co.uk
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             RIGHT COLUMN — QUOTE WIZARD
+             ========================================== -->
+
+        <div class="quote-form-panel">
+
+
+            <!-- PROGRESS HEADER -->
+
+            <div class="quote-wizard-header">
+
+                <div class="quote-wizard-top">
+
+                    <span class="quote-form-label">
+                        REQUEST YOUR FREE QUOTE
+                    </span>
+
+                    <span id="quote-step-count">
+                        Step 1 of 3
+                    </span>
+
+                </div>
+
+                <div class="quote-progress-track">
+
+                    <div
+                        class="quote-progress-fill"
+                        id="quote-progress-fill"
+                        role="progressbar"
+                        aria-label="Quote form progress"
+                        aria-valuemin="1"
+                        aria-valuemax="3"
+                        aria-valuenow="1"
+                    ></div>
+
+                </div>
+
+                <ol class="quote-step-indicators">
+
+                    <li
+                        class="quote-step-indicator is-active"
+                        data-step-indicator="0"
+                        aria-current="step"
+                    >
+
+                        <span class="quote-step-circle">1</span>
+
+                        <span>Your details</span>
+
+                    </li>
+
+                    <li
+                        class="quote-step-indicator"
+                        data-step-indicator="1"
+                    >
+
+                        <span class="quote-step-circle">2</span>
+
+                        <span>Your property</span>
+
+                    </li>
+
+                    <li
+                        class="quote-step-indicator"
+                        data-step-indicator="2"
+                    >
+
+                        <span class="quote-step-circle">3</span>
+
+                        <span>Review &amp; send</span>
+
+                    </li>
+
+                </ol>
+
+            </div>
+
+
+            <!-- ======================================
+                 SINGLE DJANGO FORM
+                 ====================================== -->
+
+            <form
+                id="quote-form"
+                class="quote-form"
+                method="post"
+                action="{% url 'enquiries:submit' %}#quote"
+                enctype="multipart/form-data"
+                novalidate
+            >
+
+                {% csrf_token %}
+
+                {{ quote_form.submission_token }}
+
+
+                <!-- GENERAL SERVER ERRORS -->
+
+                {% if quote_form.errors %}
+
+                    <div class="quote-error-summary"
+                         role="alert">
+
+                        Please check your enquiry details.
+
+                        If you previously selected photographs,
+                        please select them again.
+
+                    </div>
+
+                {% endif %}
+
+
+                {% for error in quote_form.submission_token.errors %}
+
+                    <p class="quote-error-summary"
+                       role="alert">
+
+                        {{ error }}
+
+                    </p>
+
+                {% endfor %}
+
+
+                {% if quote_form.non_field_errors %}
+
+                    <div class="quote-error-summary"
+                         role="alert">
+
+                        {% for error in quote_form.non_field_errors %}
+
+                            <p>{{ error }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ==================================
+                     STEP 01 — CUSTOMER DETAILS
+                     ================================== -->
+
+                <div class="quote-step"
+                     data-quote-step="0">
+
+                    <div class="quote-step-heading">
+
+                        <h3 tabindex="-1">
+
+                            First, let's meet you.
+
+                        </h3>
+
+                        <p>
+
+                            Tell us how we can get in touch.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- CUSTOMER FIELDS -->
+
+                    <div class="quote-field-grid">
+
+                        {% include "components/form_field.html" with field=quote_form.full_name label="Full name" only %}
+
+                        {% include "components/form_field.html" with field=quote_form.phone label="Phone number" only %}
+
+                        {% include "components/form_field.html" with field=quote_form.email label="Email address" only %}
+
+                        {% include "components/form_field.html" with field=quote_form.postcode label="Postcode" only %}
+
+                    </div>
+
+
+                    <!-- REASSURANCE -->
+
+                    <div class="quote-step-reassurance">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+
+                            <rect
+                                x="5"
+                                y="10"
+                                width="14"
+                                height="11"
+                                rx="2"
+                            />
+
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                        </svg>
+
+                        We use your details to respond
+                        to and manage your enquiry.
+
+                    </div>
+
+
+                    <!-- STEP 01 BUTTON -->
+
+                    <div class="quote-step-actions">
+
+                        <button
+                            type="button"
+                            class="btn btn-primary quote-next"
+                            data-quote-next
+                        >
+
+                            Continue
+
+                            <span aria-hidden="true">→</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- END OF STEP 01 -->
+
+
+                <!-- ==================================
+                     STEP 02 — PROPERTY DETAILS
+                     ================================== -->
+
+                <div class="quote-step"
+                     data-quote-step="1"
+                     hidden>
+
+                    <div class="quote-step-heading">
+
+                        <h3 tabindex="-1">
+
+                            What needs a fresh start?
+
+                        </h3>
+
+                        <p>
+
+                            Choose your service and tell
+                            us a little about the work.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- SERVICE SELECTION -->
+
+                    <fieldset class="quote-service-fieldset">
+
+                        <legend>
+
+                            Select your service
+
+                            <span class="required-marker">
+                                *
+                            </span>
+
+                        </legend>
+
+                        <div class="quote-service-grid">
+
+                            {% for radio in quote_form.service %}
+
+                                <label class="quote-service-option">
+
+                                    {{ radio.tag }}
+
+                                    <span class="quote-service-inner">
+
+                                        <span class="quote-service-top">
+
+                                            <span class="quote-service-icon">
+
+                                                {% include "components/service_icon.html" with service=radio.data.value only %}
+
+                                            </span>
+
+                                            <span
+                                                class="quote-radio-indicator"
+                                                aria-hidden="true"
+                                            ></span>
+
+                                        </span>
+
+                                        <span class="quote-service-name">
+
+                                            {{ radio.choice_label }}
+
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+                            {% endfor %}
+
+                        </div>
+
+                        {% for error in quote_form.service.errors %}
+
+                            <span class="quote-field-error">
+
+                                {{ error }}
+
+                            </span>
+
+                        {% endfor %}
+
+                    </fieldset>
+
+
+                    <!-- CUSTOMER MESSAGE -->
+
+                    <div class="quote-field quote-message-field">
+
+                        <div class="quote-message-heading">
+
+                            <label for="{{ quote_form.message.id_for_label }}">
+
+                                Tell us about your property
+
+                            </label>
+
+                            <span
+                                class="quote-optional"
+                                id="quote-character-count"
+                            >
+
+                                0 / 2000
+
+                            </span>
+
+                        </div>
+
+                        {{ quote_form.message }}
+
+                        <small class="quote-help">
+
+                            Optional — any additional
+                            details are helpful.
+
+                        </small>
+
+                        {% for error in quote_form.message.errors %}
+
+                            <span class="quote-field-error">
+
+                                {{ error }}
+
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- STEP 02 BUTTONS -->
+
+                    <div class="quote-step-actions">
+
+                        <button
+                            type="button"
+                            class="quote-back"
+                            data-quote-back
+                        >
+
+                            ← Back
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary quote-next"
+                            data-quote-next
+                        >
+
+                            Continue
+
+                            <span aria-hidden="true">→</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- END OF STEP 02 -->
+
+
+                <!-- ==================================
+                     STEP 03 — REVIEW AND SUBMISSION
+                     ================================== -->
+
+                <div class="quote-step"
+                     data-quote-step="2"
+                     hidden>
+
+                    <div class="quote-step-heading">
+
+                        <h3 tabindex="-1">
+
+                            Almost there.
+
+                        </h3>
+
+                        <p>
+
+                            Add photos and review your details
+                            before sending your enquiry.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- PHOTO UPLOAD -->
+
+                    <div class="quote-upload-field">
+
+                        <label
+                            for="quote-photos"
+                            class="quote-upload-label"
+                        >
+
+                            Photos of your property
+
+                            <span class="quote-optional">
+
+                                Optional
+
+                            </span>
+
+                        </label>
+
+
+                        <div
+                            class="quote-dropzone"
+                            id="quote-dropzone"
+                        >
+
+                            {{ quote_form.photos }}
+
+                            <div class="quote-dropzone-content">
+
+                                <div class="quote-upload-icon">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.6"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+
+                                        <path d="M7 18H6a4 4 0 0 1-1-7.9A7 7 0 0 1 18 8a5 5 0 0 1 0 10h-1"/>
+
+                                        <path d="M12 20V10m-4 4 4-4 4 4"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <strong>
+
+                                    Add photos of your property
+
+                                </strong>
+
+                                <span>
+
+                                    Drag and drop or
+                                    <b>browse files</b>
+
+                                </span>
+
+                                <small>
+
+                                    Up to 5 photos · JPEG,
+                                    PNG or WebP · 10 MiB each
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PHOTO VALIDATION -->
+
+                        <p
+                            class="quote-upload-error"
+                            id="quote-upload-error"
+                            role="alert"
+                            hidden
+                        ></p>
+
+
+                        <!-- PHOTO PREVIEWS -->
+
+                        <div
+                            class="quote-photo-previews"
+                            id="quote-photo-previews"
+                        ></div>
+
+
+                        <!-- UPLOAD SIZE INDICATOR -->
+
+                        <div
+                            class="quote-upload-summary"
+                            id="quote-upload-summary"
+                            aria-live="polite"
+                            hidden
+                        >
+
+                            <div class="quote-upload-summary-top">
+
+                                <span id="quote-photo-count">
+
+                                    0 of 5 photos
+
+                                </span>
+
+                                <span id="quote-upload-size">
+
+                                    0 / 30 MiB
+
+                                </span>
+
+                            </div>
+
+                            <progress
+                                id="quote-upload-progress"
+                                value="0"
+                                max="30"
+                                aria-label="Selected upload size in MiB"
+                            ></progress>
+
+                        </div>
+
+
+                        {% for error in quote_form.photos.errors %}
+
+                            <span class="quote-field-error">
+
+                                {{ error }}
+
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ENQUIRY REVIEW -->
+
+                    <div class="quote-review">
+
+                        <div class="quote-review-heading">
+
+                            <span>
+
+                                Your enquiry summary
+
+                            </span>
+
+                            <button
+                                type="button"
+                                class="quote-edit"
+                                data-quote-edit="0"
+                            >
+
+                                Edit details
+
+                            </button>
+
+                        </div>
+
+                        <dl class="quote-review-details">
+
+                            <div>
+
+                                <dt>Name</dt>
+
+                                <dd id="quote-review-name">—</dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>Phone</dt>
+
+                                <dd id="quote-review-phone">—</dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>Email</dt>
+
+                                <dd id="quote-review-email">—</dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>Postcode</dt>
+
+                                <dd id="quote-review-postcode">—</dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>Service</dt>
+
+                                <dd id="quote-review-service">—</dd>
+
+                            </div>
+
+                        </dl>
+
+                    </div>
+
+
+                    <!-- PRIVACY ACKNOWLEDGEMENT -->
+
+                    <div class="quote-privacy">
+
+                        {{ quote_form.privacy_acknowledged }}
+
+                        <label for="{{ quote_form.privacy_acknowledged.id_for_label }}">
+
+                            I have read and understood the
+
+                            <a
+                                href="{% url 'core:privacy_policy' %}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+
+                                privacy policy.
+
+                            </a>
+
+                            <span class="required-marker">
+
+                                *
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    {% for error in quote_form.privacy_acknowledged.errors %}
+
+                        <span class="quote-field-error">
+
+                            {{ error }}
+
+                        </span>
+
+                    {% endfor %}
+
+
+                    <!-- FINAL SUBMISSION BUTTONS -->
+
+                    <div class="quote-step-actions">
+
+                        <button
+                            type="button"
+                            class="quote-back"
+                            data-quote-back
+                        >
+
+                            ← Back
+
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary quote-submit"
+                            id="quote-submit"
+                        >
+
+                            <span id="quote-submit-text">
+
+                                Request my free quote
+
+                            </span>
+
+                            <span aria-hidden="true">↗</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- END OF STEP 03 -->
+
+
+                <!-- SHARED JAVASCRIPT VALIDATION -->
+
+                <p
+                    id="quote-step-error"
+                    class="quote-error-summary"
+                    role="alert"
+                    hidden
+                ></p>
+
+
+                <!-- HONEYPOT SPAM PROTECTION -->
+
+                <div
+                    class="quote-honeypot"
+                    aria-hidden="true"
+                >
+
+                    {{ quote_form.website.label_tag }}
+
+                    {{ quote_form.website }}
+
+                </div>
+
+            </form>
+
+            <!-- END OF SINGLE FORM -->
+
+
+            <noscript>
+
+                <p class="quote-error-summary">
+
+                    Please enable JavaScript to use
+                    our online quote form.
+
+                    Alternatively, contact us by
+                    phone or WhatsApp.
+
+                </p>
+
+            </noscript>
+
+        </div>
+
+        <!-- END OF FORM PANEL -->
+
+    </div>
+
+</section>

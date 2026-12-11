@@ -1,0 +1,266 @@
+
+{% load static %}
+
+<section
+    class="section about-section"
+    id="about"
+    aria-labelledby="about-title"
+    data-jr-kind="about"
+>
+
+    <div class="container about-grid">
+
+
+        <!-- IMAGE COLUMN -->
+
+        <div class="about-visual">
+
+            <div class="about-image">
+
+                <img
+                    src="{% static 'images/about/about-large.png' %}"
+
+                    srcset="
+                        {% static 'images/about/about-small.png' %} 600w,
+                        {% static 'images/about/about-large.png' %} 1000w
+                    "
+
+                    sizes="
+                        (max-width: 768px) 100vw,
+                        550px
+                    "
+
+                    alt="Illustration of professional exterior cleaning"
+
+                    width="1000"
+                    height="1250"
+
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <div class="about-image-overlay"></div>
+
+
+                <div class="about-image-caption">
+
+                    <span>
+                        The Jet &amp; Rinse approach
+                    </span>
+
+                    <p>
+                        Your property.
+                        Our priority.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="about-image-decoration"
+                 aria-hidden="true">
+            </div>
+
+        </div>
+
+
+        <!-- CONTENT COLUMN -->
+
+        <div class="about-content">
+
+            <span class="eyebrow">
+                Why choose us
+            </span>
+
+            <h2
+                class="heading-section"
+                id="about-title"
+            >
+
+                It's more than
+
+                <span class="text-gradient">
+                    just a clean.
+                </span>
+
+            </h2>
+
+            <p class="section-description">
+
+                We know your property matters to you.
+                That's why we keep things simple,
+                communicate clearly and focus on
+                the details that make a difference.
+
+            </p>
+
+
+            <div class="about-features">
+
+
+                <!-- FEATURE 01 -->
+
+                <div class="about-feature">
+
+                    <div class="about-feature-icon">
+
+                        <svg
+                            width="25"
+                            height="25"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <rect
+                                x="5"
+                                y="3"
+                                width="14"
+                                height="18"
+                                rx="2"
+                            />
+                            <path d="M9 8h6M9 12h6M9 16h4"/>
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Straightforward pricing
+                        </h3>
+
+                        <p>
+                            No complicated process.
+                            Tell us what needs cleaning
+                            and receive a quote tailored
+                            to your property.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE 02 -->
+
+                <div class="about-feature">
+
+                    <div class="about-feature-icon">
+
+                        <svg
+                            width="25"
+                            height="25"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z"/>
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Care in every detail
+                        </h3>
+
+                        <p>
+                            Because the little things
+                            make a big difference.
+                            We focus on giving your
+                            exterior the attention
+                            it deserves.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE 03 -->
+
+                <div class="about-feature">
+
+                    <div class="about-feature-icon">
+
+                        <svg
+                            width="25"
+                            height="25"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Friendly local service
+                        </h3>
+
+                        <p>
+                            A personal approach to
+                            exterior cleaning across
+                            Hertfordshire, Essex
+                            and London.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- CALL TO ACTION -->
+
+            <div class="button-group about-actions">
+
+                <a
+                    href="#quote"
+                    class="btn btn-primary"
+                >
+
+                    Let's talk about your property
+
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 17L17 7M7 7h10v10"/>
+                    </svg>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

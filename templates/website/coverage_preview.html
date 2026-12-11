@@ -1,0 +1,24 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+Reviews & Coverage — Development Preview
+{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/reviews.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/areas.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+    {% include "components/home/reviews.html" %}
+
+    {% include "components/home/areas.html" %}
+
+{% endblock %}

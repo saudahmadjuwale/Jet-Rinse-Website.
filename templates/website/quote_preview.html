@@ -1,0 +1,30 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+Quote Form — Development Preview
+{% endblock %}
+
+{% block extra_css %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/quote.css' %}"
+    >
+
+{% endblock %}
+
+{% block content %}
+
+    {% include "components/home/quote.html" %}
+
+{% endblock %}
+
+{% block extra_js %}
+
+    <script
+        src="{% static 'js/quote.js' %}"
+        defer
+    ></script>
+
+{% endblock %}

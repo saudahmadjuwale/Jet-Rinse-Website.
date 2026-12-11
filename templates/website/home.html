@@ -1,0 +1,96 @@
+
+{% extends "layouts/base.html" %}
+{% load static %}
+
+
+{% block title %}
+Exterior Cleaning in Hertfordshire, Essex &amp; London | Jet &amp; Rinse
+{% endblock %}
+
+
+{% block meta_description %}
+Professional roof, driveway, patio, render and gutter cleaning across Hertfordshire, Essex and London. Get a free quote from Jet &amp; Rinse.
+{% endblock %}
+
+
+{% block body_class %}
+homepage
+{% endblock %}
+
+
+{% block extra_css %}
+
+    {{ block.super }}
+
+    <link rel="stylesheet"
+          href="{% static 'css/home.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/services.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/portfolio.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/process.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/reviews.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/areas.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/faq.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/quote.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+    {% include "components/home/hero.html" %}
+
+    {% include "components/home/trust.html" %}
+
+    {% include "components/home/services.html" %}
+
+    {% include "components/home/about.html" %}
+
+    {% include "components/home/our_work.html" %}
+
+    {% include "components/home/process.html" %}
+
+    {% include "components/home/reviews.html" %}
+
+    {% include "components/home/areas.html" %}
+
+    {% include "components/home/faq.html" %}
+
+    {% include "components/home/quote.html" %}
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+    {{ block.super }}
+
+    <script
+        src="{% static 'js/faq.js' %}"
+        defer>
+    </script>
+
+    <script
+        src="{% static 'js/quote.js' %}"
+        defer>
+    </script>
+
+    <script
+        src="{% static 'js/quote-wizard.js' %}"
+        defer>
+    </script>
+
+{% endblock %}

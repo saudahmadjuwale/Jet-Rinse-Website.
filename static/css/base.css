@@ -1,0 +1,666 @@
+
+/* ==================================================
+   JET & RINSE
+   Global Design System
+   Version 1.0
+   ================================================== */
+
+
+/* 01. DESIGN TOKENS
+   ================================================== */
+/* Locally hosted variable fonts */
+html{
+    scroll-behavior: smooth;
+}
+@font-face {
+    font-family: "Manrope";
+    src: url("../fonts/manrope.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+:root {
+
+    color-scheme: light;
+
+    /* Brand colours */
+
+    --navy-deep: #071c2c;
+    --navy: #102c3d;
+    --navy-light: #18577f;
+
+    --blue: #35a0fb;
+    --blue-dark: #126cad;
+    --blue-hover: #0e5b94;
+
+    --ice: #eaf5ff;
+    --background: #f8fbff;
+    --white: #ffffff;
+
+    /* Text colours */
+
+    --text-primary: #102c3d;
+    --text-secondary: #526c80;
+    --text-light: #c1d6e5;
+
+    --border: #dce8f2;
+
+    /* Functional colours */
+
+    --success: #16835c;
+    --warning: #ad7217;
+    --danger: #c43d3d;
+
+    /* Brand gradients */
+
+    --gradient-dark: linear-gradient(
+        135deg,
+        #071c2c 0%,
+        #102c3d 55%,
+        #18577f 100%
+    );
+
+    --gradient-light: linear-gradient(
+        180deg,
+        #eaf5ff 0%,
+        #f8fbff 55%,
+        #ffffff 100%
+    );
+
+    --gradient-button: linear-gradient(
+        120deg,
+        #126cad,
+        #147ac4
+    );
+
+    --gradient-text: linear-gradient(
+        110deg,
+        #126cad,
+        #1688de
+    );
+
+    --gradient-text-light: linear-gradient(
+        110deg,
+        #b4e4ff,
+        #35a0fb
+    );
+
+    /* Typography */
+
+    --font-heading:
+        "Manrope",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    --font-body:
+        "Inter",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    --font-size-small: 0.875rem;
+    --font-size-body: 1rem;
+    --font-size-large: 1.125rem;
+
+    /* Layout */
+
+    --container-width: 1200px;
+    --container-padding: clamp(20px, 5vw, 48px);
+
+    --section-spacing: clamp(56px, 8vw, 110px);
+
+    /* Border radius */
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-full: 999px;
+
+    /* Shadows */
+
+    --shadow-sm:
+        0 4px 16px rgba(16, 44, 61, 0.05);
+
+    --shadow-md:
+        0 12px 35px rgba(16, 44, 61, 0.09);
+
+    --shadow-lg:
+        0 24px 65px rgba(16, 44, 61, 0.14);
+
+    /* Transitions */
+
+    --transition-fast: 180ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+
+}
+
+
+/* 02. GLOBAL RESET
+   ================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text-primary);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    line-height: 1.75;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+svg {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+::selection {
+    background: var(--blue);
+    color: var(--navy-deep);
+}
+
+
+/* 03. ACCESSIBILITY
+   ================================================== */
+
+:focus-visible {
+    outline: 3px solid var(--blue-dark);
+    outline-offset: 4px;
+}
+
+.skip-link {
+
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 9999;
+
+    padding: 12px 20px;
+
+    background: var(--white);
+    color: var(--navy);
+
+    border-radius: var(--radius-sm);
+
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.sr-only {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+    border: 0;
+
+}
+
+
+/* 04. LAYOUT
+   ================================================== */
+
+.container {
+
+    width: 100%;
+    max-width: var(--container-width);
+
+    padding-inline: var(--container-padding);
+
+    margin-inline: auto;
+
+}
+
+.section {
+    padding-block: var(--section-spacing);
+}
+
+.section-white {
+    background: var(--white);
+}
+
+.section-light {
+    background: var(--gradient-light);
+}
+
+.section-dark {
+    background: var(--gradient-dark);
+    color: var(--white);
+}
+
+.section-dark :focus-visible {
+    outline-color: var(--blue);
+}
+
+.grid {
+    display: grid;
+    gap: clamp(16px, 3vw, 28px);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid > * {
+    min-width: 0;
+}
+
+
+/* 05. TYPOGRAPHY
+   ================================================== */
+
+.heading-display {
+
+    font-size: clamp(40px, 6vw, 78px);
+
+    font-weight: 750;
+
+    line-height: 1.06;
+
+    letter-spacing: -0.055em;
+
+}
+
+.heading-section {
+
+    font-size: clamp(30px, 4.3vw, 52px);
+
+    line-height: 1.15;
+
+    letter-spacing: -0.045em;
+
+}
+
+.heading-card {
+
+    font-size: clamp(18px, 2vw, 23px);
+
+    letter-spacing: -0.025em;
+
+}
+
+.eyebrow {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--blue-dark);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+
+    margin-bottom: 16px;
+
+}
+
+.eyebrow::before {
+
+    content: "";
+
+    width: 22px;
+    height: 2px;
+
+    background: currentColor;
+
+}
+
+.text-muted {
+    color: var(--text-secondary);
+}
+
+.text-gradient {
+
+    color: var(--blue-dark);
+
+    background: var(--gradient-text);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+}
+
+.text-gradient-light {
+
+    color: var(--blue);
+
+    background: var(--gradient-text-light);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+}
+
+.section-dark .eyebrow {
+    color: #9dd6fb;
+}
+
+.section-dark .text-muted {
+    color: var(--text-light);
+}
+
+.section-description {
+
+    max-width: 650px;
+
+    margin-top: 18px;
+
+    color: var(--text-secondary);
+
+    font-size: clamp(15px, 1.5vw, 17px);
+
+    line-height: 1.85;
+
+}
+
+.section-dark .section-description {
+    color: var(--text-light);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-center .section-description {
+    margin-inline: auto;
+}
+
+
+/* 06. BUTTONS
+   ================================================== */
+
+.btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 48px;
+
+    padding: 13px 24px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.875rem;
+    font-weight: 650;
+
+    text-align: center;
+    line-height: 1.4;
+
+    transition:
+        transform var(--transition-normal),
+        background-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+
+}
+
+.btn-primary {
+
+    background: var(--gradient-button);
+
+    color: var(--white);
+
+    box-shadow:
+        0 6px 20px rgba(18, 108, 173, 0.18);
+
+}
+
+.btn-primary:hover:not(:disabled) {
+
+    transform: translateY(-2px);
+
+    background: var(--blue-hover);
+
+    box-shadow:
+        0 10px 26px rgba(18, 108, 173, 0.24);
+
+}
+
+.btn-outline {
+
+    background: transparent;
+
+    color: var(--navy);
+
+    border-color: var(--border);
+
+}
+
+.btn-outline:hover {
+
+    background: var(--ice);
+
+}
+
+.section-dark .btn-outline {
+
+    color: var(--white);
+
+    border-color: rgba(255, 255, 255, 0.4);
+
+}
+
+.section-dark .btn-outline:hover {
+
+    background: rgba(255, 255, 255, 0.1);
+
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.button-group {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 28px;
+
+}
+
+
+/* 07. REUSABLE CARDS
+   ================================================== */
+
+.card {
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+
+}
+
+.card-interactive:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+.card-body {
+
+    padding: clamp(20px, 3vw, 30px);
+
+}
+
+.card-body p {
+
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.9375rem;
+
+}
+
+
+/* 08. RESPONSIVE LAYOUT
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+
+}
+
+
+/* 09. REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}

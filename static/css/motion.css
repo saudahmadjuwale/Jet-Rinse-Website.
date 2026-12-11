@@ -1,0 +1,1193 @@
+/* ==================================================
+   JET & RINSE LTD
+   SIGNATURE MOTION SYSTEM — V7.1
+
+   Compatible with site-polish.js V7.1
+
+   Entrance timings are controlled by JavaScript.
+   Interaction timings are controlled by this file.
+   ================================================== */
+
+
+/* ==================================================
+   01. CENTRAL MOTION SETTINGS
+   ================================================== */
+
+:root {
+
+    --jr-button-duration: 550ms;
+
+    --jr-line-duration: 350ms;
+
+    --jr-work-image-duration: 1200ms;
+
+    --jr-work-card-duration: 650ms;
+
+    --jr-work-link-duration: 450ms;
+
+    --jr-work-image-scale: 1.055;
+
+    --jr-cinematic-ease:
+        cubic-bezier(0.42, 0, 0.58, 1);
+
+    --jr-interaction-ease:
+        cubic-bezier(0.4, 0.14, 0.3, 1);
+
+}
+
+
+/* ==================================================
+   02. DISABLE PREVIOUS ANIMATION ENGINES
+   ================================================== */
+
+.jr-enter,
+.jr-signature-enter,
+.jr-reveal-active,
+.jr-box-active,
+.jr-inner-active,
+.jr-v6-content,
+.jr-v6-container,
+.jr-v6-media {
+
+    animation: none !important;
+
+}
+
+
+/* ==================================================
+   03. INITIAL INVISIBLE STATE
+
+   IMPORTANT:
+
+   These classes must match site-polish.js.
+
+   V7 uses jr-v7-pending, not jr-v6-pending.
+   ================================================== */
+
+html.jr-motion-ready .jr-v7-pending {
+
+    opacity: 0 !important;
+
+    visibility: hidden !important;
+
+    pointer-events: none !important;
+
+    animation: none !important;
+
+    transition: none !important;
+
+}
+
+
+/* ==================================================
+   04. ACTIVE ENTRANCE STATE
+
+   Prevent competing CSS transitions while
+   JavaScript controls opacity and movement.
+   ================================================== */
+
+html.jr-motion-ready .jr-v7-running {
+
+    animation: none !important;
+
+    transition: none !important;
+
+    pointer-events: none;
+
+}
+
+
+/* ==================================================
+   05. PREMIUM BUTTON FOUNDATION
+   ================================================== */
+
+:is(
+    .btn,
+    .quote-next,
+    .quote-back,
+    .quote-submit,
+    .jr-faq-chat,
+    .jr-success-primary,
+    .jr-success-secondary,
+    .jr-footer-cta
+) {
+
+    transition:
+
+        transform
+        var(--jr-button-duration)
+        var(--jr-interaction-ease),
+
+        box-shadow
+        var(--jr-button-duration)
+        var(--jr-interaction-ease),
+
+        background-position
+        900ms
+        var(--jr-cinematic-ease),
+
+        background-color
+        var(--jr-button-duration)
+        var(--jr-interaction-ease),
+
+        border-color
+        var(--jr-button-duration)
+        var(--jr-interaction-ease),
+
+        color
+        var(--jr-button-duration)
+        var(--jr-interaction-ease)
+
+        !important;
+
+}
+
+
+/* ==================================================
+   06. PRIMARY BUTTON GRADIENT
+   ================================================== */
+
+:is(
+    .btn-primary,
+    .quote-next,
+    .quote-submit,
+    .jr-faq-chat,
+    .jr-success-primary,
+    .jr-footer-cta
+) {
+
+    background-image: linear-gradient(
+
+        110deg,
+
+        #105b91 0%,
+
+        #126cad 35%,
+
+        #1688de 70%,
+
+        #35a0fb 100%
+
+    ) !important;
+
+    background-size: 240% 100% !important;
+
+    background-position: 0% 50% !important;
+
+}
+
+
+/* ==================================================
+   07. BUTTON ICON MOVEMENT
+   ================================================== */
+
+:is(
+    .btn,
+    .quote-next,
+    .quote-submit,
+    .jr-faq-chat,
+    .jr-success-primary,
+    .jr-success-secondary
+) > :is(
+    svg,
+    span[aria-hidden="true"]
+) {
+
+    display: inline-flex;
+
+    flex-shrink: 0;
+
+    transition:
+
+        transform
+        600ms
+        var(--jr-interaction-ease)
+
+        !important;
+
+}
+
+
+/* ==================================================
+   08. DESKTOP BUTTON HOVER
+   ================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    :is(
+        .btn,
+        .quote-next,
+        .quote-back,
+        .quote-submit,
+        .jr-faq-chat,
+        .jr-success-primary,
+        .jr-success-secondary,
+        .jr-footer-cta
+    ):not(:disabled):not(
+        [aria-disabled="true"]
+    ):hover {
+
+        transform: translateY(-3px) !important;
+
+        box-shadow:
+
+            0 10px 25px rgba(16, 44, 61, 0.16),
+
+            0 3px 8px rgba(16, 44, 61, 0.08);
+
+    }
+
+
+    :is(
+        .btn-primary,
+        .quote-next,
+        .quote-submit,
+        .jr-faq-chat,
+        .jr-success-primary,
+        .jr-footer-cta
+    ):not(:disabled):not(
+        [aria-disabled="true"]
+    ):hover {
+
+        background-position:
+
+            100% 50% !important;
+
+        border-color:
+
+            rgba(53, 160, 251, 0.65);
+
+    }
+
+
+    :is(
+        .btn,
+        .quote-next,
+        .quote-submit,
+        .jr-faq-chat,
+        .jr-success-primary,
+        .jr-success-secondary
+    ):not(:disabled):hover
+    > :is(
+        svg,
+        span[aria-hidden="true"]
+    ) {
+
+        transform: translateX(4px);
+
+    }
+
+}
+
+
+/* ==================================================
+   09. BUTTON PRESS INTERACTION
+   ================================================== */
+
+:is(
+    .btn,
+    .quote-next,
+    .quote-back,
+    .quote-submit,
+    .jr-faq-chat,
+    .jr-success-primary,
+    .jr-success-secondary,
+    .jr-footer-cta
+):not(:disabled):not(
+    [aria-disabled="true"]
+):active {
+
+    transform:
+
+        translateY(0) scale(0.98)
+
+        !important;
+
+    transition-duration:
+
+        180ms !important;
+
+}
+
+
+/* ==================================================
+   10. SERVICE AND PORTFOLIO CARD HOVER
+   ================================================== */
+
+:is(
+    .service-card,
+    .work-card,
+    .portfolio-card
+) {
+
+    transition:
+
+        transform
+        650ms
+        var(--jr-interaction-ease),
+
+        box-shadow
+        650ms
+        var(--jr-interaction-ease),
+
+        border-color
+        500ms
+        var(--jr-interaction-ease);
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    :is(
+        .service-card,
+        .work-card,
+        .portfolio-card
+    ):hover {
+
+        transform: translateY(-4px);
+
+        box-shadow:
+
+            0 16px 35px rgba(16, 44, 61, 0.10);
+
+        border-color:
+
+            rgba(53, 160, 251, 0.25);
+
+    }
+
+}
+
+
+/* ==================================================
+   11. PREMIUM NAVIGATION UNDERLINE
+   ================================================== */
+
+.site-header a[data-jr-nav] {
+
+    position: relative;
+
+    transition:
+
+        color
+        450ms
+        var(--jr-interaction-ease);
+
+}
+
+
+.site-header a.jr-motion-nav::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: -7px;
+
+    height: 2px;
+
+    border-radius: 3px;
+
+    background: linear-gradient(
+
+        90deg,
+
+        #126cad,
+
+        #35a0fb
+
+    );
+
+    transform: scaleX(0);
+
+    transform-origin: left center;
+
+    transition:
+
+        transform
+        500ms
+        var(--jr-cinematic-ease);
+
+}
+
+
+.site-header a.jr-motion-nav:is(
+    .active,
+    .is-active,
+    [aria-current]
+)::after {
+
+    transform: scaleX(1);
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    .site-header a.jr-motion-nav:hover::after {
+
+        transform: scaleX(1);
+
+    }
+
+}
+
+
+/* ==================================================
+   12. CONNECTED PROCESS STORY — DESKTOP
+
+   The complete line starts invisible.
+
+   JavaScript reveals one segment only after
+   the preceding process card has finished.
+   ================================================== */
+
+@media (min-width: 901px) {
+
+    html.jr-motion-ready
+    #how-it-works
+    .process-grid.jr-story-track::before {
+
+        opacity: 1 !important;
+
+        animation: none !important;
+
+        clip-path: inset(
+
+            0
+
+            var(--jr-line-hidden, 100%)
+
+            0
+
+            0
+
+        ) !important;
+
+        transition:
+
+            clip-path
+
+            var(--jr-line-duration)
+
+            var(--jr-cinematic-ease)
+
+            !important;
+
+    }
+
+}
+
+
+/* ==================================================
+   13. SMOOTH PROCESS ICON INTERACTIONS
+   ================================================== */
+
+.process-section .process-icon {
+
+    transition:
+
+        transform
+        550ms
+        var(--jr-interaction-ease),
+
+        box-shadow
+        650ms
+        var(--jr-interaction-ease),
+
+        border-color
+        550ms
+        var(--jr-interaction-ease);
+
+}
+
+
+/* ==================================================
+   14. MOBILE VERTICAL CONNECTOR
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    html.jr-motion-ready
+    .process-card:not(:last-child)::after {
+
+        clip-path: inset(0 0 100% 0);
+
+        transition:
+
+            clip-path
+
+            var(--jr-line-duration)
+
+            var(--jr-cinematic-ease);
+
+    }
+
+
+    /* Wait for the card and its nested content. */
+
+    html.jr-motion-ready
+    .process-card[data-jr-story-complete="true"]::after {
+
+        clip-path: inset(0 0 0 0);
+
+    }
+
+}
+
+
+/* ==================================================
+   15. PREMIUM PORTFOLIO PHOTOGRAPHY
+   ================================================== */
+
+.work-card-image img {
+
+    display: block;
+
+    transition:
+
+        transform
+
+        var(--jr-work-image-duration)
+
+        var(--jr-cinematic-ease)
+
+        !important;
+
+}
+
+
+.work-card-image::after {
+
+    opacity: 0.65;
+
+    transition:
+
+        opacity
+
+        800ms
+
+        var(--jr-cinematic-ease);
+
+}
+
+
+/* Hide the decorative overlay while
+   the photograph is waiting to appear. */
+
+html.jr-motion-ready
+.work-card-image:has(
+    img.jr-v7-pending,
+    picture.jr-v7-pending
+)::after {
+
+    opacity: 0;
+
+}
+
+
+.work-service-label {
+
+    transition:
+
+        background-color
+        550ms
+        var(--jr-cinematic-ease),
+
+        color
+        550ms
+        var(--jr-cinematic-ease),
+
+        box-shadow
+        550ms
+        var(--jr-cinematic-ease);
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    .work-card:hover .work-card-image img {
+
+        transform:
+
+            scale(var(--jr-work-image-scale));
+
+    }
+
+
+    .work-card:hover .work-card-image::after {
+
+        opacity: 1;
+
+    }
+
+
+    .work-card:hover .work-service-label {
+
+        background-color:
+
+            rgba(7, 28, 44, 0.98);
+
+    }
+
+}
+
+
+/* ==================================================
+   16. PORTFOLIO LINK INTERACTIONS
+   ================================================== */
+
+.work-card-link {
+
+    position: relative;
+
+    text-decoration: none !important;
+
+    transition:
+
+        color
+
+        var(--jr-work-link-duration)
+
+        var(--jr-cinematic-ease);
+
+}
+
+
+.work-card-link::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 7px;
+
+    height: 1px;
+
+    border-radius: 2px;
+
+    background: currentColor;
+
+    transform: scaleX(0);
+
+    transform-origin: left center;
+
+    transition:
+
+        transform
+
+        var(--jr-work-link-duration)
+
+        var(--jr-cinematic-ease);
+
+}
+
+
+.work-card-link
+:is(svg, span[aria-hidden="true"]) {
+
+    transition:
+
+        transform
+
+        550ms
+
+        var(--jr-cinematic-ease);
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    .work-card-link:hover::after {
+
+        transform: scaleX(1);
+
+    }
+
+
+    .work-card-link:hover
+    :is(svg, span[aria-hidden="true"]) {
+
+        transform: translateX(3px);
+
+    }
+
+}
+
+
+.work-card-link:focus-visible::after {
+
+    transform: scaleX(1);
+
+}
+
+
+/* ==================================================
+   17. PORTFOLIO FILTER INTERACTIONS
+   ================================================== */
+
+.work-filter {
+
+    transition:
+
+        color
+        450ms
+        var(--jr-cinematic-ease),
+
+        background-color
+        450ms
+        var(--jr-cinematic-ease),
+
+        border-color
+        450ms
+        var(--jr-cinematic-ease),
+
+        transform
+        450ms
+        var(--jr-cinematic-ease),
+
+        box-shadow
+        450ms
+        var(--jr-cinematic-ease)
+
+        !important;
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    .work-filter:hover {
+
+        transform: translateY(-2px);
+
+    }
+
+
+    .work-filter.is-active:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+.work-filter:active {
+
+    transform: scale(0.98);
+
+}
+
+
+/* ==================================================
+   18. QUOTE FORM STEP TRANSITIONS
+   ================================================== */
+
+.quote-section .quote-step:not([hidden]) {
+
+    animation:
+
+        jr-v7-form-step
+
+        600ms
+
+        var(--jr-cinematic-ease)
+
+        both;
+
+}
+
+
+@keyframes jr-v7-form-step {
+
+    from {
+
+        opacity: 0.75;
+
+        translate: 0 8px;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        translate: 0 0;
+
+    }
+
+}
+
+
+.quote-section .quote-progress-fill {
+
+    transition:
+
+        width
+
+        700ms
+
+        var(--jr-cinematic-ease);
+
+}
+
+
+.quote-submit.is-submitting {
+
+    transform: none !important;
+
+    cursor: wait;
+
+}
+
+
+.quote-section [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==================================================
+   19. FAQ INTERACTIONS
+   ================================================== */
+
+.jr-faq-toggle,
+.jr-faq-toggle-vertical,
+.jr-faq-question {
+
+    transition-duration: 450ms;
+
+    transition-timing-function:
+
+        var(--jr-cinematic-ease);
+
+}
+
+
+.jr-faq-item[open] .jr-faq-answer {
+
+    animation-duration: 500ms;
+
+}
+
+
+@supports selector(details::details-content) {
+
+    .jr-faq-item::details-content {
+
+        transition-duration: 500ms;
+
+        transition-timing-function:
+
+            var(--jr-cinematic-ease);
+
+    }
+
+}
+
+
+/* ==================================================
+   20. MOBILE HOVER PROTECTION
+   ================================================== */
+
+@media (hover: none), (pointer: coarse) {
+
+    :is(
+        .service-card,
+        .work-card,
+        .portfolio-card
+    ):hover {
+
+        transform: none;
+
+    }
+
+
+    .work-card:hover .work-card-image img {
+
+        transform: none;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .site-header a.jr-motion-nav::after {
+
+        bottom: -3px;
+
+    }
+
+}
+
+
+/* ==================================================
+   21. KEYBOARD ACCESSIBILITY
+   ================================================== */
+
+:is(
+    .btn,
+    .quote-next,
+    .quote-back,
+    .quote-submit,
+    .jr-faq-chat,
+    .work-card-link,
+    .work-filter
+):focus-visible {
+
+    outline: 2px solid #35a0fb;
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==================================================
+   22. REDUCED MOTION SUPPORT
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto !important;
+
+    }
+
+
+    html.jr-motion-ready .jr-v7-pending {
+
+        opacity: 1 !important;
+
+        visibility: visible !important;
+
+        pointer-events: auto !important;
+
+    }
+
+
+    html.jr-motion-ready .jr-v7-running {
+
+        pointer-events: auto !important;
+
+    }
+
+
+    #how-it-works .process-grid::before,
+
+    #how-it-works .process-card::after {
+
+        opacity: 1 !important;
+
+        animation: none !important;
+
+        transition: none !important;
+
+        clip-path: none !important;
+
+    }
+
+
+    :is(
+        .btn,
+        .quote-next,
+        .quote-back,
+        .quote-submit,
+        .service-card,
+        .work-card,
+        .portfolio-card,
+        .process-icon,
+        .work-service-label,
+        .work-card-link,
+        .work-filter,
+        .jr-faq-chat,
+        .jr-success-primary,
+        .jr-success-secondary,
+        .jr-footer-cta,
+        .quote-progress-fill,
+        .jr-faq-toggle,
+        .jr-faq-toggle-vertical,
+        .jr-motion-nav
+    ),
+
+    .work-card-image img,
+
+    .work-card-image::after,
+
+    .work-card-link::after,
+
+    .jr-motion-nav::after {
+
+        transition: none !important;
+
+    }
+
+
+    :is(
+        .btn,
+        .service-card,
+        .work-card,
+        .portfolio-card,
+        .quote-next,
+        .quote-back,
+        .quote-submit,
+        .work-filter
+    ):hover,
+
+    .work-filter:active,
+
+    .work-card:hover .work-card-image img,
+
+    .process-card:hover .process-icon {
+
+        transform: none !important;
+
+    }
+
+
+    .quote-section .quote-step,
+
+    .jr-faq-item[open] .jr-faq-answer {
+
+        animation: none !important;
+
+    }
+
+
+    .jr-faq-item::details-content {
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* ==================================================
+   23. OUR WORK — STORYTELLING GRADIENT
+   ================================================== */
+
+body.homepage [data-jr-kind="work"] {
+
+    background-color: #edf5fc;
+
+    background-image:
+
+        radial-gradient(
+
+            ellipse at 85% 20%,
+
+            rgba(53, 160, 251, 0.055),
+
+            transparent 55%
+
+        ),
+
+        linear-gradient(
+
+            180deg,
+
+            #edf5fc 0%,
+
+            #f4f9fd 45%,
+
+            #e4eff8 80%,
+
+            #dcebf6 100%
+
+        );
+
+}
+
+
+/* ==================================================
+   24. PRINT PROTECTION
+   ================================================== */
+
+@media print {
+
+    .jr-v7-pending,
+
+    .jr-v7-running {
+
+        opacity: 1 !important;
+
+        visibility: visible !important;
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+
+    .process-grid::before,
+
+    .process-card::after {
+
+        clip-path: none !important;
+
+    }
+
+}
+
+
+/* ==================================================
+   25. FINAL ANIMATION CONFLICT PROTECTION
+
+   Keep this block at the end of the stylesheet.
+   ================================================== */
+
+html.jr-motion-ready .jr-v7-pending {
+
+    opacity: 0 !important;
+
+    visibility: hidden !important;
+
+    animation: none !important;
+
+    transition: none !important;
+
+}
+
+
+html.jr-motion-ready .jr-v7-running {
+
+    animation: none !important;
+
+    transition: none !important;
+
+}
+
+
+@media (prefers-reduced-motion: reduce), print {
+
+    html.jr-motion-ready .jr-v7-pending {
+
+        opacity: 1 !important;
+
+        visibility: visible !important;
+
+    }
+
+}
+
+
+/* ==================================================
+   END — SIGNATURE MOTION SYSTEM V7.1
+   ================================================== */

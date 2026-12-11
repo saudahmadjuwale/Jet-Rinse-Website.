@@ -1,0 +1,1669 @@
+
+/* ==================================================
+   JET & RINSE LTD
+   GLOBAL WEBSITE POLISH — V4
+
+   RESPONSIBILITIES:
+   01. Design tokens
+   02. Global layout
+   03. Navigation
+   04. Typography
+   05. Section proportions
+   06. Component refinements
+   07. Responsive design
+   08. WhatsApp positioning
+   09. Premium footer
+   10. Accessibility
+
+   All entrance and interaction animations
+   are managed separately in motion.css.
+   ================================================== */
+
+
+/* ==================================================
+   01. GLOBAL DESIGN TOKENS
+   ================================================== */
+
+:root {
+
+    --jr-navy: #102c3d;
+    --jr-deep: #071c2c;
+
+    --jr-blue: #126cad;
+    --jr-bright: #35a0fb;
+    --jr-soft-blue: #9dd6fb;
+
+    --jr-white: #ffffff;
+    --jr-ice: #edf5fc;
+    --jr-ink: #526c80;
+
+    --jr-border: #dce8f2;
+
+    --jr-header-height: 100px;
+    --jr-anchor-gap: 16px;
+
+    --jr-section-space:
+        clamp(40px, 5vw, 76px);
+
+    --jr-heading-size:
+        clamp(32px, 3.5vw, 52px);
+
+    --jr-radius-small: 8px;
+    --jr-radius-medium: 14px;
+    --jr-radius-large: 20px;
+
+    --jr-ease:
+        cubic-bezier(0.4, 0.14, 0.3, 1);
+
+    --jr-shadow-soft:
+        0 8px 30px rgba(16, 44, 61, 0.07);
+
+}
+
+
+/* ==================================================
+   02. GLOBAL DOCUMENT BEHAVIOUR
+   ================================================== */
+
+html {
+
+    scroll-behavior: auto;
+
+    scroll-padding-top:
+        calc(
+            var(--jr-header-height) +
+            var(--jr-anchor-gap)
+        );
+
+}
+
+body.homepage section[id],
+body.homepage [data-jr-section][id],
+#quote,
+#faqs {
+
+    scroll-margin-top: 0;
+
+}
+
+
+/* Keep all content visible by default. */
+
+body.homepage [data-jr-section] {
+
+    padding-block: var(--jr-section-space);
+
+}
+
+body.homepage [data-jr-section] > .container {
+
+    min-width: 0;
+
+}
+
+
+/* ==================================================
+   03. NAVIGATION AND HEADER
+   ================================================== */
+
+.site-header {
+
+    box-shadow:
+        0 4px 22px rgba(7, 28, 44, 0.055);
+
+}
+
+.site-header a[data-jr-nav] {
+
+    position: relative;
+
+}
+
+
+/* Active navigation colour */
+
+.site-header a[data-jr-nav][aria-current="location"],
+.site-header a[data-jr-nav][aria-current="page"] {
+
+    color: var(--jr-blue);
+
+}
+
+
+/*
+   The animated navigation underline is
+   handled exclusively by motion.css.
+*/
+
+
+/* Desktop navigation refinements */
+
+@media (min-width: 1001px) {
+
+    .site-header .top-bar {
+
+        padding-block: 6px;
+
+    }
+
+    .site-header .top-bar .container {
+
+        min-height: 20px;
+
+    }
+
+    .site-header nav {
+
+        column-gap:
+            clamp(16px, 2vw, 30px);
+
+    }
+
+    .site-header .btn {
+
+        min-height: 44px;
+
+        padding-block: 11px;
+
+    }
+
+}
+
+
+/* ==================================================
+   04. GLOBAL TYPOGRAPHY
+   ================================================== */
+
+body.homepage
+[data-jr-section]:not([data-jr-kind="hero"])
+h2 {
+
+    font-size: var(--jr-heading-size);
+
+    line-height: 1.13;
+
+    letter-spacing: -0.038em;
+
+}
+
+body.homepage
+[data-jr-section]
+:where(
+    .heading-section,
+    .section-heading
+) {
+
+    line-height: 1.13;
+
+}
+
+body.homepage
+[data-jr-section]
+:where(h1, h2, h3) {
+
+    text-wrap: balance;
+
+}
+
+body.homepage
+[data-jr-section]
+:where(p) {
+
+    text-wrap: pretty;
+
+}
+
+
+/* ==================================================
+   05. HERO SECTION
+   ================================================== */
+
+body.homepage
+[data-jr-kind="hero"] {
+
+    min-height:
+        min(
+            680px,
+            max(
+                420px,
+                calc(
+                    100svh -
+                    var(--jr-header-height)
+                )
+            )
+        );
+
+    height: auto;
+
+}
+
+body.homepage
+[data-jr-kind="hero"]
+h1 {
+
+    font-size:
+        clamp(40px, 5.3vw, 78px);
+
+    line-height: 1.06;
+
+    letter-spacing: -0.045em;
+
+}
+
+body.homepage
+[data-jr-kind="hero"]
+:where(
+    .hero-content,
+    .hero-inner,
+    .hero-layout
+) {
+
+    min-height: 0;
+
+}
+
+
+/*
+   Hero backgrounds and image sizes remain
+   controlled by the original home.css.
+*/
+
+
+/* ==================================================
+   06. SERVICES SECTION
+   ================================================== */
+
+body.homepage
+[data-jr-kind="services"]
+.service-card {
+
+    min-width: 0;
+
+}
+
+
+/* Consistent card content spacing */
+
+body.homepage
+[data-jr-kind="services"]
+:where(
+    .service-card-body,
+    .service-card-content
+) {
+
+    padding:
+        clamp(18px, 2vw, 26px);
+
+}
+
+
+/* Service card typography */
+
+body.homepage
+[data-jr-kind="services"]
+.service-card h3 {
+
+    font-size:
+        clamp(19px, 1.7vw, 24px);
+
+    line-height: 1.2;
+
+}
+
+
+/*
+   No global image-height or aspect-ratio
+   overrides.
+
+   Service images retain their original
+   component styles.
+*/
+
+
+/* ==================================================
+   07. WHY CHOOSE US
+   ================================================== */
+
+body.homepage
+[data-jr-kind="about"]
+> .container {
+
+    min-width: 0;
+
+}
+
+
+/*
+   IMPORTANT:
+
+   Do not add height, max-height, width,
+   aspect-ratio or object-fit overrides
+   to the About section photograph.
+
+   Its image, frame and overlay are managed
+   together by the original component CSS.
+
+   This prevents the empty gradient area
+   and incorrect image cropping experienced
+   in previous versions.
+*/
+
+
+/* ==================================================
+   08. OUR WORK SECTION
+   ================================================== */
+
+body.homepage
+[data-jr-kind="work"]
+:where(
+    .work-card,
+    .portfolio-card
+) {
+
+    min-width: 0;
+
+}
+
+
+/*
+   Gallery image sizing, before-and-after
+   functionality and video layouts remain
+   controlled by portfolio.css.
+*/
+
+
+/* ==================================================
+   09. HOW IT WORKS
+   ================================================== */
+
+body.homepage
+[data-jr-kind="process"]
+:where(
+    .process-grid,
+    .process-steps,
+    .process-timeline
+) {
+
+    margin-block-start:
+        clamp(26px, 4vw, 52px);
+
+}
+
+body.homepage
+[data-jr-kind="process"]
+:where(
+    .process-cta,
+    .process-bottom
+) {
+
+    margin-block-start:
+        clamp(28px, 4vw, 52px);
+
+    padding-block-start:
+        clamp(20px, 3vw, 36px);
+
+}
+
+body.homepage
+[data-jr-kind="process"]
+:where(
+    .process-icon,
+    .process-step-icon
+) {
+
+    width:
+        clamp(66px, 7vw, 96px);
+
+    height:
+        clamp(66px, 7vw, 96px);
+
+}
+
+
+/* ==================================================
+   10. CUSTOMER REVIEWS
+   ================================================== */
+
+body.homepage
+[data-jr-kind="reviews"]
+:where(
+    .review-card,
+    .reviews-card,
+    .review-placeholder
+) {
+
+    padding:
+        clamp(24px, 3vw, 42px);
+
+}
+
+
+/* ==================================================
+   11. AREAS WE COVER
+   ================================================== */
+
+body.homepage
+[data-jr-kind="areas"]
+:where(
+    .area-row,
+    .area-item,
+    .coverage-row,
+    .coverage-item
+) {
+
+    padding-block:
+        clamp(12px, 2vw, 24px);
+
+}
+
+
+/* ==================================================
+   12. FAQ SECTION
+   ================================================== */
+
+body.homepage
+.jr-faq
+.jr-faq-layout {
+
+    gap:
+        clamp(24px, 4vw, 64px);
+
+}
+
+body.homepage
+.jr-faq-question {
+
+    min-height: 60px;
+
+    padding-block: 12px;
+
+}
+
+body.homepage
+.jr-faq-answer {
+
+    padding-bottom: 17px;
+
+}
+
+body.homepage
+.jr-faq-contact {
+
+    margin-top: 22px;
+
+    padding: 24px;
+
+}
+
+
+/*
+   Accordion interactions and transitions
+   remain controlled by faq.css,
+   faq.js and motion.css.
+*/
+
+
+/* ==================================================
+   13. QUOTE SECTION
+   ================================================== */
+
+body.homepage
+.quote-section
+.quote-layout {
+
+    gap:
+        clamp(24px, 4vw, 55px);
+
+}
+
+body.homepage
+.quote-section
+.quote-form-panel {
+
+    padding:
+        clamp(20px, 2.2vw, 30px);
+
+}
+
+body.homepage
+.quote-section
+.quote-step {
+
+    gap: 14px;
+
+}
+
+body.homepage
+.quote-section
+.quote-contact {
+
+    margin-top: 20px;
+
+    padding-top: 16px;
+
+}
+
+body.homepage
+.quote-section
+.quote-benefits {
+
+    margin-top: 18px;
+
+    gap: 10px;
+
+}
+
+body.homepage
+.quote-section
+.quote-description {
+
+    margin-top: 15px;
+
+}
+
+body.homepage
+.quote-section
+.quote-intro
+.heading-section {
+
+    font-size:
+        clamp(32px, 3.25vw, 48px);
+
+}
+
+
+/*
+   Never force the quote form to have
+   a fixed height.
+
+   The panel must expand naturally for:
+   - Form validation errors
+   - Uploaded photographs
+   - Review information
+   - Mobile screens
+*/
+
+.quote-section [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==================================================
+   14. COMPACT DESKTOP
+
+   Designed for laptops with limited
+   vertical screen space.
+   ================================================== */
+
+@media
+    (min-width: 1001px)
+    and (max-height: 850px) {
+
+    :root {
+
+        --jr-section-space:
+            clamp(28px, 4vh, 44px);
+
+        --jr-heading-size:
+            clamp(30px, 3.1vw, 44px);
+
+    }
+
+
+    /* Navigation */
+
+    .site-header .top-bar {
+
+        padding-block: 4px;
+
+    }
+
+    .site-header nav a {
+
+        font-size: 14px;
+
+    }
+
+
+    /* Hero */
+
+    body.homepage
+    [data-jr-kind="hero"]
+    h1 {
+
+        font-size:
+            clamp(38px, 4.5vw, 66px);
+
+    }
+
+
+    /* Process */
+
+    body.homepage
+    [data-jr-kind="process"]
+    :where(
+        .process-grid,
+        .process-steps,
+        .process-timeline
+    ) {
+
+        margin-block-start: 28px;
+
+    }
+
+    body.homepage
+    [data-jr-kind="process"]
+    :where(
+        .process-cta,
+        .process-bottom
+    ) {
+
+        margin-block-start: 30px;
+
+        padding-block-start: 24px;
+
+    }
+
+
+    /* FAQ */
+
+    body.homepage
+    .jr-faq-question {
+
+        min-height: 52px;
+
+        padding-block: 9px;
+
+    }
+
+    body.homepage
+    .jr-faq-contact {
+
+        padding: 20px;
+
+    }
+
+
+    /* Quote */
+
+    body.homepage
+    .quote-section
+    .quote-form-panel {
+
+        padding: 22px;
+
+    }
+
+    body.homepage
+    .quote-section
+    .quote-step {
+
+        gap: 12px;
+
+    }
+
+    body.homepage
+    .quote-section
+    .quote-contact {
+
+        margin-top: 16px;
+
+        padding-top: 12px;
+
+    }
+
+}
+
+
+/* ==================================================
+   15. TABLET AND SMALL LAPTOP
+   ================================================== */
+
+@media (max-width: 1000px) {
+
+    :root {
+
+        --jr-section-space:
+            clamp(34px, 5vw, 55px);
+
+        --jr-heading-size:
+            clamp(30px, 5vw, 44px);
+
+    }
+
+    body.homepage
+    [data-jr-kind="hero"] {
+
+        min-height: 0;
+
+    }
+
+    body.homepage
+    [data-jr-kind="hero"]
+    h1 {
+
+        font-size:
+            clamp(38px, 6vw, 58px);
+
+    }
+
+}
+
+
+/* ==================================================
+   16. MOBILE REFINEMENTS
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    :root {
+
+        --jr-section-space: 38px;
+
+        --jr-heading-size:
+            clamp(30px, 8vw, 38px);
+
+        --jr-anchor-gap: 10px;
+
+    }
+
+
+    /* Hero */
+
+    body.homepage
+    [data-jr-kind="hero"]
+    h1 {
+
+        font-size:
+            clamp(34px, 9vw, 46px);
+
+        line-height: 1.10;
+
+    }
+
+
+    /* Quote form */
+
+    body.homepage
+    .quote-section
+    .quote-form-panel {
+
+        padding: 18px 15px;
+
+    }
+
+    body.homepage
+    .quote-section
+    .quote-intro
+    .heading-section {
+
+        font-size:
+            clamp(30px, 8vw, 40px);
+
+    }
+
+    body.homepage
+    .quote-section
+    .quote-form
+    .form-control {
+
+        font-size: 16px;
+
+    }
+
+
+    /* FAQ */
+
+    body.homepage
+    .jr-faq-contact {
+
+        padding: 20px;
+
+    }
+
+    body.homepage
+    .jr-faq-question {
+
+        min-height: 60px;
+
+    }
+
+
+    /* Process */
+
+    body.homepage
+    [data-jr-kind="process"]
+    :where(
+        .process-icon,
+        .process-step-icon
+    ) {
+
+        width: 66px;
+
+        height: 66px;
+
+    }
+
+}
+
+
+/* ==================================================
+   17. FLOATING WHATSAPP BUTTON
+   ================================================== */
+
+[data-jr-whatsapp] {
+
+    position: fixed;
+
+    right:
+        max(
+            16px,
+            env(safe-area-inset-right)
+        );
+
+    bottom:
+        max(
+            16px,
+            env(safe-area-inset-bottom)
+        );
+
+}
+
+
+/* Compact positioning */
+
+[data-jr-whatsapp].jr-wa-docked {
+
+    right:
+        max(
+            8px,
+            env(safe-area-inset-right)
+        );
+
+    bottom:
+        max(
+            8px,
+            env(safe-area-inset-bottom)
+        );
+
+    width: 48px;
+    height: 48px;
+
+    min-width: 0;
+    min-height: 0;
+
+}
+
+
+/*
+   Hide the floating button only when it
+   would obstruct the quote form.
+*/
+
+[data-jr-whatsapp].jr-wa-over-form {
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+}
+
+
+/* ==================================================
+   18. PREMIUM FOOTER
+   ================================================== */
+
+.jr-footer {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background:
+
+        radial-gradient(
+            ellipse at 8% 0%,
+            rgba(53, 160, 251, 0.08),
+            transparent 50%
+        ),
+
+        linear-gradient(
+            145deg,
+            #102c3d,
+            #071c2c
+        );
+
+    color: #bfd5e4;
+
+    padding:
+        clamp(36px, 5vw, 64px) 0 0;
+
+}
+
+.jr-footer *,
+.jr-footer *::before,
+.jr-footer *::after {
+
+    box-sizing: border-box;
+
+}
+
+
+/* Footer layout */
+
+.jr-footer
+.jr-footer-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1.5fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1.25fr);
+
+    gap:
+        clamp(24px, 4vw, 52px);
+
+}
+
+.jr-footer
+.jr-footer-grid > div {
+
+    min-width: 0;
+
+}
+
+
+/* ==================================================
+   19. FOOTER BRAND
+   ================================================== */
+
+.jr-footer
+.jr-footer-brand {
+
+    display: inline-block;
+
+    color: #ffffff;
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.035em;
+
+    line-height: 1.1;
+
+    text-decoration: none;
+
+}
+
+.jr-footer
+.jr-footer-brand span {
+
+    color: #79caff;
+
+}
+
+.jr-footer
+.jr-footer-tag {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #9dd6fb;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.17em;
+
+}
+
+
+/* ==================================================
+   20. FOOTER TYPOGRAPHY
+   ================================================== */
+
+.jr-footer p,
+.jr-footer address {
+
+    margin: 14px 0;
+
+    color: #bfd5e4;
+
+    font-size: 14px;
+
+    font-style: normal;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+.jr-footer h2 {
+
+    margin: 0 0 14px;
+
+    color: #9dd6fb;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+
+}
+
+.jr-footer ul {
+
+    display: grid;
+
+    gap: 9px;
+
+    margin: 0;
+
+    padding: 0;
+
+    list-style: none;
+
+}
+
+.jr-footer li {
+
+    color: #bfd5e4;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==================================================
+   21. FOOTER LINKS
+   ================================================== */
+
+.jr-footer a {
+
+    color: #e0edf5;
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+}
+
+.jr-footer a:hover {
+
+    color: #9dd6fb;
+
+    text-decoration: underline;
+
+    text-underline-offset: 4px;
+
+}
+
+
+/* Footer social links */
+
+.jr-footer
+.jr-footer-social {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 18px;
+
+}
+
+.jr-footer
+.jr-footer-social a {
+
+    font-size: 12px;
+
+}
+
+
+/* ==================================================
+   22. FOOTER PRIMARY CTA
+   ================================================== */
+
+.jr-footer
+.jr-footer-cta {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 44px;
+
+    margin-top: 12px;
+
+    padding: 12px 16px;
+
+    background-color: #126cad;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+}
+
+.jr-footer
+.jr-footer-cta:hover {
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+}
+
+
+/*
+   Footer CTA gradient, lift, shadow
+   and interaction transitions are
+   controlled by motion.css.
+*/
+
+
+/* ==================================================
+   23. FOOTER LEGAL INFORMATION
+   ================================================== */
+
+.jr-footer
+.jr-footer-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 30px;
+
+    padding: 18px 0;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.15);
+
+    color: #bfd5e4;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+.jr-footer
+.jr-footer-bottom a {
+
+    font-size: 12px;
+
+}
+
+
+/* ==================================================
+   24. RESPONSIVE FOOTER
+   ================================================== */
+
+@media (max-width: 1000px) {
+
+    .jr-footer
+    .jr-footer-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 32px;
+
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .jr-footer {
+
+        padding-top: 38px;
+
+    }
+
+    .jr-footer
+    .jr-footer-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 28px;
+
+    }
+
+    .jr-footer
+    .jr-footer-bottom {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        padding-bottom:
+            calc(
+                72px +
+                env(safe-area-inset-bottom)
+            );
+
+    }
+
+    .jr-footer
+    .jr-footer-cta {
+
+        min-height: 46px;
+
+    }
+
+}
+
+
+/* ==================================================
+   25. KEYBOARD ACCESSIBILITY
+   ================================================== */
+
+.site-header a:focus-visible {
+
+    outline:
+        2px solid #126cad;
+
+    outline-offset: 5px;
+
+}
+
+.jr-footer a:focus-visible {
+
+    outline:
+        2px solid #9dd6fb;
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==================================================
+   26. REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+
+/* ==================================================
+   JET & RINSE
+   CONTINUOUS VISUAL STORY
+   ================================================== */
+
+
+/* 01. Story colour palette */
+
+:root {
+
+    --jr-story-white: #ffffff;
+
+    --jr-story-light: #f4f9fd;
+
+    --jr-story-ice: #edf5fc;
+
+    --jr-story-blue: #e4eff8;
+
+    --jr-story-blue-deep: #dcebf6;
+
+    --jr-story-navy: #102c3d;
+
+    --jr-story-dark: #071c2c;
+
+}
+
+
+/* 02. Page background */
+
+body.homepage {
+
+    background-color: var(--jr-story-light);
+
+}
+
+
+/* 03. Trust section */
+
+/* Trust — continuation of the hero */
+
+body.homepage [data-jr-kind="trust"] {
+
+    background-color: #102c3d;
+
+    background-image: linear-gradient(
+        180deg,
+        #102c3d 0%,
+        #14394f 100%
+    );
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+}
+
+/* 04. Services */
+
+body.homepage [data-jr-kind="services"] {
+
+    background-color: #ffffff;
+
+    background-image:
+
+        radial-gradient(
+
+            ellipse at 90% 15%,
+
+            rgba(53, 160, 251, 0.035),
+
+            transparent 50%
+
+        ),
+
+        linear-gradient(
+
+            180deg,
+
+            #f4f9fd 0%,
+
+            #ffffff 100%
+
+        );
+
+}
+
+
+/* 05. Why Choose Us */
+
+body.homepage [data-jr-kind="about"] {
+
+    background-color: #edf5fc;
+
+    background-image:
+
+        radial-gradient(
+
+            ellipse at 10% 40%,
+
+            rgba(53, 160, 251, 0.055),
+
+            transparent 55%
+
+        ),
+
+        linear-gradient(
+
+            180deg,
+
+            #ffffff 0%,
+
+            #f5f9fd 45%,
+
+            #edf5fc 100%
+
+        );
+
+}
+
+
+/* 06. Our Work */
+
+body.homepage [data-jr-kind="work"] {
+
+    background-color: #edf5fc;
+
+    background-image:
+
+        linear-gradient(
+
+            180deg,
+
+            #edf5fc 0%,
+
+            #f4f9fd 50%,
+
+            #dcebf6 100%
+
+        );
+
+}
+
+
+/* 07. How It Works — dark chapter */
+
+body.homepage [data-jr-kind="process"] {
+
+    background-color: #102c3d;
+
+    background-image:
+
+        radial-gradient(
+
+            ellipse at 15% 30%,
+
+            rgba(53, 160, 251, 0.055),
+
+            transparent 55%
+
+        ),
+
+        radial-gradient(
+
+            ellipse at 85% 70%,
+
+            rgba(53, 160, 251, 0.045),
+
+            transparent 55%
+
+        ),
+
+        linear-gradient(
+
+            145deg,
+
+            #0b2233 0%,
+
+            #102f43 50%,
+
+            #071c2c 100%
+
+        );
+
+}
+
+
+/* 08. Reviews */
+
+body.homepage [data-jr-kind="reviews"] {
+
+    background-color: #f4f9fd;
+
+    background-image:
+
+        linear-gradient(
+
+            180deg,
+
+            #e5f0f8 0%,
+
+            #f4f9fd 100%
+
+        );
+
+}
+
+
+/* 09. Areas covered */
+
+body.homepage [data-jr-kind="areas"] {
+
+    background-color: #ffffff;
+
+    background-image:
+
+        linear-gradient(
+
+            180deg,
+
+            #f4f9fd 0%,
+
+            #ffffff 100%
+
+        );
+
+}
+
+
+/* 10. FAQ section */
+
+body.homepage [data-jr-kind="faq"] {
+
+    background-color: #edf5fc;
+
+    background-image:
+
+        radial-gradient(
+
+            ellipse at 0% 60%,
+
+            rgba(53, 160, 251, 0.055),
+
+            transparent 55%
+
+        ),
+
+        linear-gradient(
+
+            180deg,
+
+            #ffffff 0%,
+
+            #edf5fc 100%
+
+        );
+
+}
+
+
+/* 11. Quote section — final conversion */
+
+/* Quote — final chapter before footer */
+
+body.homepage [data-jr-kind="quote"] {
+
+    background-color: #102c3d;
+
+    background-image:
+
+        radial-gradient(
+            ellipse at 10% 20%,
+            rgba(53, 160, 251, 0.09),
+            transparent 55%
+        ),
+
+        radial-gradient(
+            ellipse at 90% 80%,
+            rgba(53, 160, 251, 0.05),
+            transparent 50%
+        ),
+
+        linear-gradient(
+            160deg,
+            #14394f 0%,
+            #102c3d 55%,
+            #071c2c 100%
+        );
+
+}
+
+
+/* 12. Footer — closing chapter */
+
+.jr-footer {
+
+    background-color: #071c2c;
+
+    background-image:
+
+        radial-gradient(
+
+            ellipse at 10% 0%,
+
+            rgba(53, 160, 251, 0.07),
+
+            transparent 50%
+
+        ),
+
+        linear-gradient(
+
+            160deg,
+
+            #102c3d 0%,
+
+            #071c2c 100%
+
+        );
+
+}
+
+
+/* ==================================================
+   END — CONTINUOUS VISUAL STORY
+   ================================================== */
+
+/* ==================================================
+   END OF SITE POLISH — V4
+
+   Motion is managed exclusively by motion.css.
+
+   Do not add legacy jr-enter animations,
+   global image height overrides or competing
+   button hover transformations here.
+   ================================================== */

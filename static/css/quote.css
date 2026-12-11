@@ -1,0 +1,1557 @@
+
+/* ==================================================
+   JET & RINSE
+   Premium Multi-Step Quote — V4 Final
+   ================================================== */
+
+
+/* 01. SECTION FOUNDATION */
+
+.quote-section {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+
+    padding-block: clamp(40px, 5vw, 75px);
+
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(53, 160, 251, 0.14),
+            transparent 50%
+        ),
+        linear-gradient(
+            145deg,
+            #071c2c,
+            #102c3d 55%,
+            #17445f
+        );
+
+    color: #ffffff;
+}
+
+.quote-section *,
+.quote-section *::before,
+.quote-section *::after {
+    box-sizing: border-box;
+}
+
+.quote-section [hidden] {
+    display: none !important;
+}
+
+.quote-section .quote-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1.15fr);
+
+    align-items: center;
+
+    gap: clamp(30px, 5vw, 70px);
+}
+
+
+/* 02. LEFT COLUMN */
+
+.quote-intro {
+    min-width: 0;
+}
+
+.quote-intro .eyebrow {
+    color: #9dd6fb;
+}
+
+.quote-intro .heading-section {
+    max-width: 550px;
+
+    color: #ffffff;
+
+    font-size: clamp(34px, 3.7vw, 52px);
+    font-weight: 800;
+
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+}
+
+.quote-intro .text-gradient-light {
+    display: block;
+
+    color: #79caff;
+
+    background: linear-gradient(
+        100deg,
+        #b4e1ff,
+        #35a0fb
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.quote-description {
+    max-width: 450px;
+
+    margin-top: 18px;
+
+    color: #bfd5e4;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* 03. BENEFITS */
+
+.quote-benefits {
+    display: grid;
+
+    gap: 13px;
+
+    padding: 0;
+    margin: 24px 0 0;
+
+    list-style: none;
+}
+
+.quote-benefits li {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #e0edf5;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.quote-benefit-icon {
+    display: grid;
+    place-items: center;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    background: rgba(53, 160, 251, 0.12);
+    border: 1px solid rgba(53, 160, 251, 0.30);
+    border-radius: 50%;
+
+    color: #9dd6fb;
+
+    font-size: 12px;
+}
+
+
+/* 04. CONTACT DETAILS */
+
+.quote-contact {
+    margin-top: 28px;
+    padding-top: 22px;
+
+    border-top: 1px solid
+        rgba(255, 255, 255, 0.15);
+}
+
+.quote-contact-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #9dd6fb;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.quote-phone {
+    display: inline-block;
+
+    color: #ffffff;
+
+    font-size: clamp(25px, 3vw, 35px);
+    font-weight: 800;
+
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+}
+
+.quote-contact p {
+    max-width: 380px;
+
+    margin-top: 8px;
+
+    color: #bfd5e4;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.quote-whatsapp,
+.quote-email {
+    display: block;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin-top: 12px;
+
+    color: #9dd6fb;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.quote-phone:hover,
+.quote-whatsapp:hover,
+.quote-email:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+
+/* 05. WHITE FORM PANEL */
+
+.quote-section .quote-form-panel {
+    min-width: 0;
+    width: 100%;
+
+    padding: clamp(22px, 3vw, 34px);
+
+    background: #ffffff;
+
+    border: 1px solid #dce8f2;
+    border-radius: 20px;
+
+    color: #102c3d;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.16);
+}
+
+
+/* 06. PROGRESS HEADER */
+
+.quote-wizard-header {
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid #e0e9f1;
+}
+
+.quote-wizard-top {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.quote-form-label {
+    color: #126cad;
+
+    font-size: 11px;
+    font-weight: 750;
+
+    letter-spacing: 0.12em;
+}
+
+#quote-step-count {
+    color: #526c80;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.quote-progress-track {
+    height: 5px;
+
+    margin-top: 13px;
+
+    overflow: hidden;
+
+    background: #e1ebf3;
+    border-radius: 10px;
+}
+
+.quote-progress-fill {
+    height: 100%;
+    width: 33.333%;
+
+    background: linear-gradient(
+        90deg,
+        #126cad,
+        #35a0fb
+    );
+
+    border-radius: 10px;
+
+    transition: width 300ms ease;
+}
+
+
+/* 07. STEP INDICATORS */
+
+.quote-step-indicators {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin: 16px 0 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.quote-step-indicator {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #526c80;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+.quote-step-circle {
+    display: grid;
+    place-items: center;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    background: #edf3f8;
+    border: 1px solid #dce8f2;
+    border-radius: 50%;
+
+    color: #526c80;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.quote-step-indicator.is-active {
+    color: #126cad;
+    font-weight: 700;
+}
+
+.quote-step-indicator.is-active
+.quote-step-circle {
+    background: #126cad;
+
+    border-color: #126cad;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 0 0 4px rgba(53, 160, 251, 0.1);
+}
+
+.quote-step-indicator.is-complete
+.quote-step-circle {
+    background: #e1f1ff;
+    border-color: #c5e3fa;
+
+    color: #126cad;
+}
+
+
+/* 08. FORM STEPS */
+
+.quote-section .quote-form {
+    display: block;
+
+    margin: 20px 0 0;
+}
+
+.quote-step {
+    display: grid;
+
+    gap: 18px;
+
+    min-width: 0;
+
+    animation: quote-step-enter 250ms ease both;
+}
+
+@keyframes quote-step-enter {
+    from {
+        opacity: 0;
+        transform: translateX(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.quote-step-heading h3 {
+    margin: 0;
+
+    color: #102c3d;
+
+    font-size: clamp(24px, 2.5vw, 30px);
+    font-weight: 750;
+
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+}
+
+.quote-step-heading h3:focus {
+    outline: none;
+}
+
+.quote-step-heading p {
+    margin: 7px 0 0;
+
+    color: #526c80;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* 09. CONTACT FIELDS */
+
+.quote-section .quote-field-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.quote-section .quote-field {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.quote-field label,
+.quote-upload-label,
+.quote-service-fieldset legend {
+    color: #102c3d;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    line-height: 1.5;
+}
+
+.quote-section .required-marker {
+    color: #126cad;
+}
+
+.quote-section .quote-form .form-control {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    margin: 0;
+    padding: 11px 12px;
+
+    background: #f6f9fc;
+
+    border: 1px solid #d7e4ee;
+    border-radius: 8px;
+
+    color: #102c3d;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+
+    outline: none;
+
+    transition:
+        border-color 180ms ease,
+        background 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.quote-section .form-control::placeholder {
+    color: #647b8c;
+    opacity: 1;
+}
+
+.quote-section .quote-form .form-control:focus {
+    background: #ffffff;
+
+    border-color: #35a0fb;
+
+    box-shadow:
+        0 0 0 3px rgba(53, 160, 251, 0.12);
+}
+
+.quote-help {
+    display: block;
+
+    color: #526c80;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.quote-optional {
+    color: #526c80;
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+
+/* 10. REASSURANCE */
+
+.quote-step-reassurance {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 11px 12px;
+
+    background: #f1f7fc;
+    border-radius: 8px;
+
+    color: #526c80;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.quote-step-reassurance svg {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    color: #126cad;
+}
+
+
+/* 11. SERVICE SELECTION */
+
+.quote-service-fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+}
+
+.quote-service-fieldset legend {
+    padding: 0;
+}
+
+.quote-service-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+.quote-service-option {
+    position: relative;
+
+    display: block;
+
+    min-width: 0;
+
+    cursor: pointer;
+}
+
+.quote-service-option input[type="radio"] {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    margin: 0;
+
+    opacity: 0;
+}
+
+.quote-service-inner {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 54px;
+    height: 100%;
+
+    padding: 9px;
+
+    background: #ffffff;
+
+    border: 1px solid #d7e4ee;
+    border-radius: 8px;
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.quote-service-top {
+    display: flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+.quote-service-icon {
+    display: grid;
+    place-items: center;
+
+    width: 29px;
+    height: 29px;
+
+    flex-shrink: 0;
+
+    background: #edf6ff;
+    border-radius: 7px;
+
+    color: #126cad;
+}
+
+.quote-service-icon svg {
+    display: block;
+
+    width: 19px;
+    height: 19px;
+}
+
+.quote-radio-indicator {
+    display: none;
+}
+
+.quote-service-name {
+    min-width: 0;
+
+    color: #102c3d;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.quote-service-option:hover
+.quote-service-inner {
+    background: #f8fbff;
+
+    border-color: #35a0fb;
+}
+
+.quote-service-option input:checked
++ .quote-service-inner {
+    background: #eaf5ff;
+
+    border-color: #126cad;
+
+    box-shadow: 0 0 0 1px #126cad;
+}
+
+.quote-service-option input:checked
++ .quote-service-inner
+.quote-service-icon {
+    background: #126cad;
+    color: #ffffff;
+}
+
+.quote-service-option input:checked
++ .quote-service-inner
+.quote-service-name {
+    color: #125b90;
+
+    font-weight: 750;
+}
+
+.quote-service-option input:focus-visible
++ .quote-service-inner {
+    outline: 2px solid #126cad;
+    outline-offset: 3px;
+}
+
+
+/* 12. MESSAGE FIELD */
+
+.quote-message-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.quote-section .quote-form textarea.form-control {
+    min-height: 72px;
+    height: 72px;
+
+    resize: vertical;
+}
+
+
+/* 13. PHOTO UPLOAD */
+
+.quote-upload-field {
+    min-width: 0;
+}
+
+.quote-upload-label {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 7px;
+}
+
+.quote-dropzone {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    min-height: 78px;
+
+    padding: 11px 12px;
+
+    background: #f6faff;
+
+    border: 1.5px dashed #9abfda;
+    border-radius: 10px;
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease;
+}
+
+.quote-dropzone:hover,
+.quote-dropzone.is-dragging {
+    background: #eaf5ff;
+    border-color: #35a0fb;
+}
+
+.quote-dropzone:focus-within {
+    outline: 2px solid #126cad;
+    outline-offset: 3px;
+}
+
+.quote-dropzone input[type="file"] {
+    position: absolute;
+
+    inset: 0;
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+
+    cursor: pointer;
+}
+
+.quote-dropzone-content {
+    display: grid;
+
+    grid-template-columns:
+        40px minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 3px 11px;
+
+    max-width: 100%;
+
+    text-align: left;
+
+    pointer-events: none;
+}
+
+.quote-upload-icon {
+    display: grid;
+    place-items: center;
+
+    grid-column: 1;
+    grid-row: 1 / 4;
+
+    width: 40px;
+    height: 40px;
+
+    background: #e1effd;
+    border-radius: 9px;
+
+    color: #126cad;
+}
+
+.quote-upload-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.quote-dropzone-content strong,
+.quote-dropzone-content span,
+.quote-dropzone-content small {
+    grid-column: 2;
+}
+
+.quote-dropzone-content strong {
+    color: #102c3d;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.quote-dropzone-content span {
+    color: #526c80;
+
+    font-size: 12px;
+}
+
+.quote-dropzone-content b {
+    color: #126cad;
+}
+
+.quote-dropzone-content small {
+    color: #526c80;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* 14. PHOTO PREVIEWS */
+
+.quote-photo-previews {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 7px;
+}
+
+.quote-photo-previews:empty {
+    display: none;
+}
+
+.quote-photo-previews:not(:empty) {
+    margin-top: 10px;
+}
+
+.quote-photo-preview {
+    position: relative;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: #f6faff;
+
+    border: 1px solid #dce8f2;
+    border-radius: 8px;
+}
+
+.quote-photo-preview img {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    object-fit: cover;
+}
+
+.quote-photo-name {
+    display: block;
+
+    overflow: hidden;
+
+    padding: 5px;
+
+    color: #526c80;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.quote-photo-remove {
+    position: absolute;
+
+    top: 4px;
+    right: 4px;
+
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    margin: 0;
+    padding: 0;
+
+    background: rgba(7, 28, 44, 0.92);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    font-size: 18px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.quote-photo-remove:hover {
+    background: #a12c2c;
+}
+
+
+/* 15. UPLOAD SIZE */
+
+.quote-upload-summary {
+    margin-top: 10px;
+}
+
+.quote-upload-summary-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 6px;
+
+    color: #526c80;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.quote-upload-summary progress {
+    display: block;
+
+    width: 100%;
+    height: 5px;
+
+    overflow: hidden;
+
+    background: #e4edf5;
+
+    border: 0;
+    border-radius: 10px;
+
+    accent-color: #126cad;
+}
+
+.quote-upload-summary progress::-webkit-progress-bar {
+    background: #e4edf5;
+}
+
+.quote-upload-summary progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #126cad,
+        #35a0fb
+    );
+
+    border-radius: 10px;
+}
+
+.quote-upload-summary progress::-moz-progress-bar {
+    background: #126cad;
+}
+
+
+/* 16. REVIEW SUMMARY */
+
+.quote-review {
+    padding: 12px 14px;
+
+    background: #f6f9fc;
+
+    border: 1px solid #e0e9f1;
+    border-radius: 9px;
+}
+
+.quote-review-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid #e0e9f1;
+
+    color: #102c3d;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.quote-edit {
+    padding: 5px 0;
+
+    background: transparent;
+
+    border: 0;
+
+    color: #126cad;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.quote-edit:hover {
+    text-decoration: underline;
+}
+
+.quote-review-details {
+    display: grid;
+
+    gap: 5px;
+
+    margin: 9px 0 0;
+}
+
+.quote-review-details > div {
+    display: grid;
+
+    grid-template-columns:
+        70px minmax(0, 1fr);
+
+    gap: 10px;
+}
+
+.quote-review-details dt {
+    color: #526c80;
+
+    font-size: 12px;
+}
+
+.quote-review-details dd {
+    margin: 0;
+
+    color: #102c3d;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 17. PRIVACY */
+
+.quote-honeypot {
+    display: none;
+}
+
+.quote-privacy {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 9px;
+}
+
+.quote-privacy input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+
+    margin: 2px 0 0;
+
+    flex-shrink: 0;
+
+    accent-color: #126cad;
+
+    cursor: pointer;
+}
+
+.quote-privacy label {
+    color: #526c80;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    cursor: pointer;
+}
+
+.quote-privacy a {
+    color: #126cad;
+
+    font-weight: 650;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* 18. BUTTONS */
+
+.quote-step-actions {
+    display: flex;
+
+    align-items: stretch;
+
+    gap: 10px;
+}
+
+.quote-section .quote-next,
+.quote-section .quote-submit {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 1;
+
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 12px 18px;
+
+    background: linear-gradient(
+        110deg,
+        #126cad,
+        #147fca
+    );
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.quote-next:hover,
+.quote-submit:not(:disabled):hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 18px rgba(18, 108, 173, 0.18);
+}
+
+.quote-submit:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+    transform: none;
+}
+
+.quote-back {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+
+    padding: 12px 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #d7e4ee;
+    border-radius: 8px;
+
+    color: #102c3d;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.quote-back:hover {
+    background: #f6faff;
+
+    border-color: #35a0fb;
+}
+
+.quote-section button:focus-visible,
+.quote-section a:focus-visible {
+    outline: 2px solid #35a0fb;
+    outline-offset: 3px;
+}
+
+
+/* 19. VALIDATION */
+
+.quote-field-error,
+.quote-upload-error {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #a52d2d;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.quote-error-summary {
+    margin-bottom: 12px;
+    padding: 11px 13px;
+
+    background: #fff2f2;
+
+    border: 1px solid #efcaca;
+    border-radius: 8px;
+
+    color: #a52d2d;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#quote-step-error {
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+.quote-section .quote-form .form-control.is-invalid,
+.quote-section .quote-form .form-control[aria-invalid="true"] {
+    background: #fffafa;
+
+    border-color: #bd4545;
+}
+
+.quote-development-note {
+    margin: 0;
+
+    padding: 7px 10px;
+
+    background: #f0f6fb;
+    border-radius: 6px;
+
+    color: #526c80;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* 20. SHORT DESKTOP SCREENS */
+
+@media (min-width: 1001px) and (max-height: 900px) {
+
+    .quote-section {
+        padding-block: 32px;
+    }
+
+    .quote-section .quote-form-panel {
+        padding: 24px;
+    }
+
+    .quote-step {
+        gap: 14px;
+    }
+
+    .quote-wizard-header {
+        padding-bottom: 13px;
+    }
+
+    .quote-section .quote-form {
+        margin-top: 15px;
+    }
+
+    .quote-intro .heading-section {
+        font-size: clamp(32px, 3.5vw, 46px);
+    }
+
+}
+
+
+/* 21. TABLET */
+
+@media (max-width: 1000px) {
+
+    .quote-section .quote-layout {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .quote-section .quote-form-panel {
+        max-width: 740px;
+
+        margin-inline: auto;
+    }
+
+    .quote-intro .heading-section {
+        max-width: 680px;
+    }
+
+}
+
+
+/* 22. MOBILE */
+
+@media (max-width: 600px) {
+
+    .quote-section {
+        padding-block: 35px;
+    }
+
+    .quote-section .quote-layout {
+        gap: 25px;
+    }
+
+    .quote-intro .heading-section {
+        font-size: clamp(30px, 8vw, 40px);
+    }
+
+    .quote-description {
+        margin-top: 14px;
+
+        font-size: 14px;
+    }
+
+    .quote-benefits {
+        gap: 9px;
+
+        margin-top: 17px;
+    }
+
+    .quote-benefits li {
+        font-size: 13px;
+    }
+
+    .quote-contact {
+        margin-top: 20px;
+        padding-top: 17px;
+    }
+
+    .quote-section .quote-form-panel {
+        padding: 20px 16px;
+
+        border-radius: 15px;
+    }
+
+    .quote-form-label {
+        font-size: 10px;
+    }
+
+    .quote-step-indicators {
+        gap: 6px;
+    }
+
+    .quote-step-indicator {
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 6px;
+
+        text-align: center;
+
+        font-size: 10px;
+    }
+
+    .quote-step {
+        gap: 16px;
+    }
+
+    .quote-step-heading h3 {
+        font-size: 25px;
+    }
+
+    .quote-section .quote-field-grid {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .quote-section .quote-form .form-control {
+        min-height: 46px;
+
+        font-size: 16px;
+    }
+
+    .quote-service-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .quote-photo-previews {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .quote-photo-remove {
+        width: 44px;
+        height: 44px;
+    }
+
+    .quote-section .quote-next,
+    .quote-section .quote-submit,
+    .quote-back {
+        padding-inline: 13px;
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* 23. SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+    .quote-section .quote-form-panel {
+        padding-inline: 13px;
+    }
+
+    .quote-service-inner {
+        padding: 7px;
+        gap: 6px;
+    }
+
+    .quote-service-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .quote-service-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .quote-service-name {
+        font-size: 11px;
+    }
+
+}
+
+
+/* 24. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .quote-section *,
+    .quote-section *::before,
+    .quote-section *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .quote-next:hover,
+    .quote-submit:hover {
+        transform: none;
+    }
+
+}
+/* ==================================================
+   SUBMISSION LOADING STATE
+   ================================================== */
+
+.quote-submit.is-submitting {
+    opacity: 0.85;
+    cursor: wait;
+    pointer-events: none;
+}
+
+.quote-submit.is-submitting > span:last-child {
+    display: none;
+}
+
+.quote-submit.is-submitting::after {
+    content: "";
+
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+
+    border-radius: 50%;
+
+    animation: quote-spinner 700ms linear infinite;
+}
+
+@keyframes quote-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .quote-submit.is-submitting::after {
+        animation: none;
+    }
+
+}

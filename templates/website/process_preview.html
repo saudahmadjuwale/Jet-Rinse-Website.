@@ -1,0 +1,21 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+How It Works — Development Preview
+{% endblock %}
+
+{% block extra_css %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/process.css' %}"
+    >
+
+{% endblock %}
+
+{% block content %}
+
+    {% include "components/home/process.html" %}
+
+{% endblock %}
