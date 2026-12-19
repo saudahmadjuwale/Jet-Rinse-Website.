@@ -1,0 +1,429 @@
+/* ==================================================
+   JET & RINSE LTD
+   PROJECT MEDIA GALLERY
+   ================================================== */
+
+
+/* 01. GALLERY FOUNDATION */
+
+.jr-project-gallery {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    isolation: isolate;
+    background: #102c3d;
+    color: white;
+}
+
+.jr-gallery-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.jr-gallery-slide {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.jr-project-gallery [hidden] {
+    display: none !important;
+}
+
+
+/* 02. PHOTOGRAPHS AND VIDEO */
+
+.jr-gallery-photo,
+.jr-gallery-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.jr-gallery-video {
+    object-fit: contain;
+    background: #071c2c;
+}
+
+
+/* 03. BEFORE AND AFTER COMPARISON */
+
+.jr-compare {
+    --jr-compare-position: 50%;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.jr-compare-before,
+.jr-compare-after {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+    pointer-events: none;
+}
+
+.jr-compare-after {
+    z-index: 1;
+}
+
+.jr-compare-before {
+    z-index: 2;
+    clip-path: inset(
+        0
+        calc(100% - var(--jr-compare-position))
+        0
+        0
+    );
+}
+
+
+/* 04. COMPARISON LABELS */
+
+.jr-compare-label {
+    position: absolute;
+    top: 12px;
+    z-index: 4;
+    padding: 6px 10px;
+    border-radius: 5px;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.jr-label-before {
+    left: 12px;
+    background: rgba(7, 28, 44, .90);
+}
+
+.jr-label-after {
+    right: 12px;
+    background: #126cad;
+}
+
+
+/* 05. COMPARISON DIVIDER */
+
+.jr-compare-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--jr-compare-position);
+    width: 3px;
+    background: white;
+    z-index: 5;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.jr-compare-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    transform: translate(-50%, -50%);
+    border: 2px solid #126cad;
+    border-radius: 50%;
+    background: white;
+    color: #126cad;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+}
+
+
+/* 06. INTERACTIVE RANGE INPUT */
+
+.jr-compare-range {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+}
+
+.jr-compare-range::-webkit-slider-runnable-track {
+    height: 100%;
+    background: transparent;
+}
+
+.jr-compare-range::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1px;
+    height: 100%;
+    background: transparent;
+}
+
+.jr-compare-range::-moz-range-track {
+    height: 100%;
+    background: transparent;
+}
+
+.jr-compare-range::-moz-range-thumb {
+    width: 1px;
+    height: 100%;
+    border: 0;
+    background: transparent;
+}
+
+.jr-compare:focus-within {
+    outline: 3px solid #35a0fb;
+    outline-offset: -3px;
+}
+
+.jr-compare:focus-within .jr-compare-handle {
+    box-shadow: 0 0 0 4px rgba(53,160,251,.45);
+}
+
+
+/* 07. CAROUSEL CONTROLS */
+
+.jr-gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 3px 8px;
+    min-height: 36px;
+    background: #102c3d;
+}
+
+.jr-gallery-arrow {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 5px;
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.jr-gallery-arrow:hover:not(:disabled) {
+    background: #126cad;
+}
+
+.jr-gallery-arrow:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.jr-gallery-indicators {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 2px;
+}
+
+.jr-gallery-dot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 28px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.jr-gallery-dot::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: #8da9ba;
+    border-radius: 50%;
+}
+
+.jr-gallery-dot.is-active::after {
+    background: #79caff;
+    width: 9px;
+    height: 9px;
+}
+
+.jr-gallery-counter {
+    color: #bfd5e4;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.jr-gallery-arrow:focus-visible,
+.jr-gallery-dot:focus-visible {
+    outline: 2px solid #79caff;
+    outline-offset: 2px;
+}
+
+
+/* 08. INTEGRATION WITH EXISTING WORK CARDS */
+
+.work-card-image .jr-project-gallery {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.work-card-image:has(.jr-project-gallery)::after {
+    display: none !important;
+}
+
+/*
+   Do not apply the old portfolio image zoom
+   to images inside an interactive comparison.
+*/
+
+.work-card .work-card-image .jr-project-gallery img {
+    transform: none !important;
+    transition: none !important;
+}
+
+.jr-project-category {
+    display: inline-block;
+    margin-top: 12px;
+    color: #126cad;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* 09. DEDICATED PROJECT PAGE */
+
+.jr-project-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 54px);
+}
+
+.jr-project-detail-media {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #102c3d;
+}
+
+.jr-project-detail-media .jr-gallery-controls {
+    min-height: 48px;
+    padding: 7px 14px;
+}
+
+.jr-project-description {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.jr-project-description h2 {
+    margin-top: 13px;
+}
+
+.jr-project-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 18px 0 22px;
+    color: #526c80;
+    font-size: 12px;
+}
+
+.jr-project-caption {
+    color: #526c80;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.jr-project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+
+/* 10. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .jr-project-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .jr-compare-handle {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .jr-compare-label {
+        top: 8px;
+        padding: 5px 8px;
+        font-size: 9px;
+    }
+
+    .jr-label-before {
+        left: 8px;
+    }
+
+    .jr-label-after {
+        right: 8px;
+    }
+
+    .jr-gallery-dot {
+        width: 15px;
+    }
+
+    .jr-project-actions > a {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .jr-project-gallery * {
+        transition: none !important;
+    }
+
+}

@@ -1,0 +1,836 @@
+{% extends "layouts/cms_base.html" %}
+{% load static %}
+
+{% block title %}
+    {% if editing %}Edit project{% else %}Create project{% endif %}
+{% endblock %}
+
+{% block breadcrumb %}
+    Our Work / Project
+{% endblock %}
+
+{% block extra_css %}
+
+<link
+    rel="stylesheet"
+    href="{% static 'css/cms/portfolio.css' %}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="cms-page-heading">
+
+    <div>
+
+        <span class="cms-eyebrow">
+            PORTFOLIO MANAGEMENT
+        </span>
+
+        <h1>
+            {% if editing %}
+                Edit project
+            {% else %}
+                Create new project
+            {% endif %}
+        </h1>
+
+        <p>
+            Share the transformation and showcase
+            your completed work.
+        </p>
+
+    </div>
+
+    <a
+        href="{% url 'cms_portfolio:list' %}"
+        class="cms-btn cms-btn-secondary"
+    >
+
+        ← All projects
+
+    </a>
+
+</section>
+
+
+<form
+    method="post"
+    enctype="multipart/form-data"
+    class="pf-form"
+    id="portfolio-form"
+>
+
+    {% csrf_token %}
+
+
+    {% if form.errors %}
+
+        <div class="cms-message error" role="alert">
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                {% for error in field.errors %}
+
+                    <p>{{ field.label }}: {{ error }}</p>
+
+                {% endfor %}
+
+            {% endfor %}
+
+            <p>
+                Please select any new upload files
+                again before saving.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="pf-editor-grid">
+
+        <div class="pf-editor-main">
+
+
+            <!-- 01. PROJECT INFORMATION -->
+
+            <section class="cms-panel">
+
+                <header class="cms-panel-heading">
+
+                    <div>
+
+                        <span class="pf-section-number">
+                            SECTION 01
+                        </span>
+
+                        <h2>Project information</h2>
+
+                        <p>
+                            Give your completed work a title.
+                        </p>
+
+                    </div>
+
+                </header>
+
+                <div class="pf-panel-body">
+
+                    <div class="pf-field">
+
+                        {{ form.title.label_tag }}
+
+                        {{ form.title }}
+
+                    </div>
+
+                    <div class="pf-field">
+
+                        {{ form.category.label_tag }}
+
+                        {{ form.category }}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 02. BEFORE AND AFTER -->
+
+            <section class="cms-panel">
+
+                <header class="cms-panel-heading">
+
+                    <div>
+
+                        <span class="pf-section-number">
+                            SECTION 02
+                        </span>
+
+                        <h2>Before &amp; after</h2>
+
+                        <p>
+                            Show customers the difference
+                            your work makes.
+                        </p>
+
+                    </div>
+
+                    <span class="pf-limit">
+                        1 pair
+                    </span>
+
+                </header>
+
+                <div class="pf-panel-body">
+
+                    <div class="pf-comparison-grid">
+
+                        {% include "portfolio/media_slot.html" with items=before_items slot_title="Before photograph" slot_description="Original condition before cleaning." field_name="before_image" accepted_types=".jpg,.jpeg,.png,.webp" file_hint="JPG, PNG, WebP · 10 MB maximum" only %}
+
+                        {% include "portfolio/media_slot.html" with items=after_items slot_title="After photograph" slot_description="The completed cleaning result." field_name="after_image" accepted_types=".jpg,.jpeg,.png,.webp" file_hint="JPG, PNG, WebP · 10 MB maximum" only %}
+
+                    </div>
+
+                    <div class="pf-info-note">
+
+                        <strong>Photography tip</strong>
+
+                        <p>
+
+                            Take both photographs from
+                            the same position and angle
+                            for the best comparison.
+
+                            Both images are required
+                            if you publish a transformation.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 03. ADDITIONAL PHOTOGRAPHS -->
+
+            <section class="cms-panel">
+
+                <header class="cms-panel-heading">
+
+                    <div>
+
+                        <span class="pf-section-number">
+                            SECTION 03
+                        </span>
+
+                        <h2>Additional photographs</h2>
+
+                        <p>
+                            Add more angles and close-up
+                            photographs of the project.
+                        </p>
+
+                    </div>
+
+                    <span
+                        class="pf-limit"
+                        id="photo-counter"
+                        aria-live="polite"
+                    >
+
+                        {{ photo_count }} / 5
+
+                    </span>
+
+                </header>
+
+                <div class="pf-panel-body">
+
+                    {% if photos %}
+
+                        <div class="pf-existing-grid">
+
+                            {% for media in photos %}
+
+                                <article
+                                    class="pf-existing-item"
+                                    data-existing-photo
+                                >
+
+                                    <div class="pf-existing-preview">
+
+                                        <img
+                                            src="{% url 'portfolio:serve_media' media.pk %}"
+                                            alt="Additional photograph {{ forloop.counter }}"
+                                        >
+
+                                    </div>
+
+                                    <div class="pf-existing-controls">
+
+                                        <strong>
+                                            Photo {{ forloop.counter }}
+                                        </strong>
+
+                                        <small>
+                                            {{ media.original_filename }}
+                                        </small>
+
+                                        <label class="pf-remove">
+
+                                            <input
+                                                type="checkbox"
+                                                name="remove_media"
+                                                value="{{ media.pk }}"
+                                                data-remove-photo
+                                            >
+
+                                            Remove on save
+
+                                        </label>
+
+                                        <div data-upload>
+
+                                            <label
+                                                for="replace_photo_{{ media.pk }}"
+                                                class="pf-replace-label"
+                                            >
+
+                                                Replace photo
+
+                                            </label>
+
+                                            <input
+                                                type="file"
+                                                name="replace_photo_{{ media.pk }}"
+                                                id="replace_photo_{{ media.pk }}"
+                                                accept=".jpg,.jpeg,.png,.webp"
+                                                class="pf-file-input"
+                                                data-replacement
+                                            >
+
+                                            <div
+                                                class="pf-preview-grid"
+                                                data-upload-preview
+                                            ></div>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <div data-upload>
+
+                        <label
+                            class="pf-upload-zone"
+                            for="additional_photos"
+                        >
+
+                            <span class="pf-upload-icon">+</span>
+
+                            <strong>
+                                Select additional photographs
+                            </strong>
+
+                            <span>
+                                Upload up to five photographs
+                            </span>
+
+                            <small>
+                                JPG, PNG or WebP · 10 MB each
+                            </small>
+
+                        </label>
+
+                        <input
+                            type="file"
+                            name="additional_photos"
+                            id="additional_photos"
+                            multiple
+                            accept=".jpg,.jpeg,.png,.webp"
+                            class="pf-file-input"
+                        >
+
+                        <div
+                            class="pf-preview-grid"
+                            data-upload-preview
+                            aria-live="polite"
+                        ></div>
+
+                    </div>
+
+                    <p
+                        class="pf-limit-error"
+                        id="photo-limit-error"
+                        hidden
+                        role="alert"
+                    >
+
+                        You can keep a maximum of five
+                        additional photographs.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- 04. PROJECT VIDEO -->
+
+            <section class="cms-panel">
+
+                <header class="cms-panel-heading">
+
+                    <div>
+
+                        <span class="pf-section-number">
+                            SECTION 04
+                        </span>
+
+                        <h2>Project video</h2>
+
+                        <p>
+                            Add a short cleaning or
+                            transformation video.
+                        </p>
+
+                    </div>
+
+                    <span class="pf-limit">
+                        Maximum 1
+                    </span>
+
+                </header>
+
+                <div class="pf-panel-body">
+
+                    {% include "portfolio/media_slot.html" with items=videos slot_title="Project video" slot_description="Optional video of the project." field_name="project_video" accepted_types=".mp4,.webm" file_hint="MP4 or WebM · 25 MB maximum" only %}
+
+                </div>
+
+            </section>
+
+
+            <!-- 05. CAPTION -->
+
+            <section class="cms-panel">
+
+                <header class="cms-panel-heading">
+
+                    <div>
+
+                        <span class="pf-section-number">
+                            SECTION 05
+                        </span>
+
+                        <h2>Project caption</h2>
+
+                        <p>
+                            Tell customers about the work
+                            and the results achieved.
+                        </p>
+
+                    </div>
+
+                </header>
+
+                <div class="pf-panel-body">
+
+                    <div class="pf-field">
+
+                        {{ form.caption.label_tag }}
+
+                        {{ form.caption }}
+
+                        <small class="pf-help">
+
+                            Maximum 3,000 characters.
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- PUBLISHING SIDEBAR -->
+
+        <aside class="pf-editor-sidebar">
+
+            <section class="cms-panel">
+
+                <header class="cms-panel-heading">
+
+                    <h2>Publishing</h2>
+
+                </header>
+
+                <div class="pf-panel-body">
+
+                    <div class="pf-publishing-status">
+
+                        <span>Current status</span>
+
+                        {% if editing and post.status == 'published' %}
+
+                            <strong>Published</strong>
+
+                        {% else %}
+
+                            <strong>Draft</strong>
+
+                        {% endif %}
+
+                    </div>
+
+                    <p class="pf-help">
+
+                        Your after photograph will be
+                        selected automatically as the cover
+                        when available.
+
+                    </p>
+
+                    <label class="pf-permission">
+
+                        {{ form.permission_confirmed }}
+
+                        <span>
+
+                            {{ form.permission_confirmed.label }}
+
+                        </span>
+
+                    </label>
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="publish"
+                        class="cms-btn cms-btn-primary pf-full"
+                    >
+
+                        {% if editing and post.status == 'published' %}
+
+                            Update published project
+
+                        {% else %}
+
+                            Publish project ↗
+
+                        {% endif %}
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="draft"
+                        class="cms-btn cms-btn-secondary pf-full"
+                    >
+
+                        Save as draft
+
+                    </button>
+
+                    {% if editing and post.status == 'published' %}
+
+                        <p class="pf-help">
+
+                            Saving as a draft will remove
+                            this project from the website.
+
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+            <section class="cms-panel">
+
+                <header class="cms-panel-heading">
+
+                    <h2>Media allowance</h2>
+
+                </header>
+
+                <div class="pf-panel-body">
+
+                    <dl class="pf-allowance-list">
+
+                        <div>
+                            <dt>Before photo</dt>
+                            <dd>1</dd>
+                        </div>
+
+                        <div>
+                            <dt>After photo</dt>
+                            <dd>1</dd>
+                        </div>
+
+                        <div>
+                            <dt>Additional photos</dt>
+                            <dd>5</dd>
+                        </div>
+
+                        <div>
+                            <dt>Video</dt>
+                            <dd>1</dd>
+                        </div>
+
+                        <div>
+                            <dt>Total media</dt>
+                            <dd>8 files</dd>
+                        </div>
+
+                        <div>
+                            <dt>Storage per post</dt>
+                            <dd>100 MB</dd>
+                        </div>
+
+                    </dl>
+
+                    <p class="pf-help">
+
+                        Photographs are automatically
+                        optimised for the website.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <section class="cms-panel">
+
+                <header class="cms-panel-heading">
+
+                    <h2>Customer privacy</h2>
+
+                </header>
+
+                <div class="pf-panel-body">
+
+                    <p class="pf-help">
+
+                        Only publish content you have
+                        permission to share. Avoid exposing
+                        customer addresses, vehicle plates
+                        and identifiable people without
+                        appropriate permission.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</form>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+(() => {
+
+    const objectUrls = new Map();
+
+    const photoInput = document.getElementById(
+        "additional_photos"
+    );
+
+    const counter = document.getElementById(
+        "photo-counter"
+    );
+
+    const limitError = document.getElementById(
+        "photo-limit-error"
+    );
+
+    function clearPreview(input) {
+
+        const urls = objectUrls.get(input) || [];
+
+        urls.forEach(url => {
+
+            URL.revokeObjectURL(url);
+
+        });
+
+        objectUrls.delete(input);
+
+    }
+
+    function previewFiles(input) {
+
+        const wrapper = input.closest(
+            "[data-upload]"
+        );
+
+        if (!wrapper) return;
+
+        const preview = wrapper.querySelector(
+            "[data-upload-preview]"
+        );
+
+        if (!preview) return;
+
+        clearPreview(input);
+
+        preview.replaceChildren();
+
+        const urls = [];
+
+        for (const file of input.files) {
+
+            const card = document.createElement(
+                "div"
+            );
+
+            card.className = "pf-preview-item";
+
+            const url = URL.createObjectURL(file);
+
+            urls.push(url);
+
+            const video = (
+                file.type.startsWith("video/")
+                || /\.(mp4|webm)$/i.test(file.name)
+            );
+
+            const media = document.createElement(
+                video ? "video" : "img"
+            );
+
+            if (video) {
+
+                media.controls = true;
+
+                media.preload = "metadata";
+
+                media.playsInline = true;
+
+            } else {
+
+                media.alt = file.name;
+
+            }
+
+            media.src = url;
+
+            const name = document.createElement(
+                "small"
+            );
+
+            name.textContent = file.name;
+
+            card.append(media, name);
+
+            preview.append(card);
+
+        }
+
+        objectUrls.set(input, urls);
+
+    }
+
+    function updatePhotoCount() {
+
+        let total = photoInput.files.length;
+
+        document.querySelectorAll(
+            "[data-existing-photo]"
+        ).forEach(card => {
+
+            const remove = card.querySelector(
+                "[data-remove-photo]"
+            );
+
+            const replacement = card.querySelector(
+                "[data-replacement]"
+            );
+
+            if (
+                !remove.checked
+                || replacement.files.length
+            ) {
+
+                total += 1;
+
+            }
+
+        });
+
+        counter.textContent = `${total} / 5`;
+
+        counter.classList.toggle(
+            "is-over-limit",
+            total > 5
+        );
+
+        limitError.hidden = total <= 5;
+
+    }
+
+    document.querySelectorAll(
+        ".pf-form input[type='file']"
+    ).forEach(input => {
+
+        input.addEventListener("change", () => {
+
+            previewFiles(input);
+
+            updatePhotoCount();
+
+        });
+
+    });
+
+    document.querySelectorAll(
+        "[data-remove-photo]"
+    ).forEach(input => {
+
+        input.addEventListener(
+            "change",
+            updatePhotoCount
+        );
+
+    });
+
+    window.addEventListener("pagehide", () => {
+
+        objectUrls.forEach(urls => {
+
+            urls.forEach(url => {
+
+                URL.revokeObjectURL(url);
+
+            });
+
+        });
+
+        objectUrls.clear();
+
+    });
+
+    updatePhotoCount();
+
+})();
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,717 @@
+/* ==================================================
+   JET & RINSE LTD
+   MEDIA LIBRARY & STORAGE MANAGEMENT — V1
+   ================================================== */
+
+
+/* 01. STATISTICS */
+
+.ml-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.ml-stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+    min-width: 0;
+    padding: 21px;
+    background: white;
+    border: 1px solid var(--cms-border);
+    border-radius: var(--cms-radius-md);
+    box-shadow: var(--cms-shadow);
+}
+
+.ml-stat-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ml-stat-heading > span,
+.ml-stat-card > span {
+    color: var(--cms-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.ml-stat-card > strong {
+    color: var(--cms-navy);
+    font-size: clamp(24px, 2vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -.04em;
+    overflow-wrap: anywhere;
+}
+
+.ml-stat-card > small {
+    color: var(--cms-muted);
+    font-size: 11px;
+}
+
+.ml-stat-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    background: #e8f3fc;
+    color: var(--cms-blue);
+    border-radius: 9px;
+}
+
+.ml-icon-purple {
+    background: #f0ecfb;
+    color: #7858bd;
+}
+
+.ml-icon-amber {
+    background: #fff5df;
+    color: #a6771c;
+}
+
+
+/* 02. STORAGE BREAKDOWN */
+
+.ml-storage-panel {
+    margin-bottom: 24px;
+}
+
+.ml-storage-total {
+    color: var(--cms-blue);
+    font-size: 21px;
+    letter-spacing: -.025em;
+}
+
+.ml-storage-body {
+    padding: 24px;
+}
+
+.ml-storage-track {
+    display: flex;
+    width: 100%;
+    height: 13px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e7edf3;
+}
+
+.ml-storage-track > span {
+    display: block;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.ml-storage-photos {
+    background: #126cad;
+}
+
+.ml-storage-videos {
+    background: #35a0fb;
+}
+
+.ml-storage-enquiries {
+    background: #9db6c9;
+}
+
+.ml-storage-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 25px;
+    margin-top: 19px;
+}
+
+.ml-storage-legend > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    color: var(--cms-muted);
+    font-size: 11px;
+}
+
+.ml-storage-legend strong {
+    color: var(--cms-navy);
+    font-weight: 700;
+}
+
+.ml-legend-dot {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.ml-optimisation-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 12px 15px;
+    border: 1px solid #cde7d9;
+    border-radius: 8px;
+    background: #edf8f1;
+    color: #327050;
+    font-size: 12px;
+}
+
+.ml-optimisation-note svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* 03. FILTERS AND SEARCH */
+
+.ml-filter-panel {
+    margin-bottom: 25px;
+}
+
+.ml-filter-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 16px;
+    padding: 22px;
+}
+
+.ml-field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ml-field label {
+    color: var(--cms-navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ml-search-field {
+    grid-column: span 2;
+}
+
+.ml-field input,
+.ml-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    color: var(--cms-navy);
+    background: white;
+    border: 1px solid var(--cms-border);
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+}
+
+.ml-field input:focus,
+.ml-field select:focus {
+    border-color: var(--cms-bright);
+    box-shadow: 0 0 0 3px rgba(53, 160, 251, .10);
+}
+
+.ml-filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    grid-column: span 2;
+}
+
+
+/* 04. RESULTS HEADING */
+
+.ml-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 0 0 17px;
+}
+
+.ml-results-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: -.025em;
+}
+
+.ml-results-heading > span {
+    color: var(--cms-muted);
+    font-size: 12px;
+}
+
+
+/* 05. MEDIA CARDS */
+
+.ml-media-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ml-media-card {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--cms-border);
+    border-radius: var(--cms-radius-md);
+    box-shadow: var(--cms-shadow);
+}
+
+.ml-media-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #e8eff5;
+}
+
+.ml-media-preview > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ml-media-preview img,
+.ml-media-preview video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ml-media-preview video {
+    object-fit: contain;
+    background: #071c2c;
+}
+
+.ml-media-role {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    max-width: calc(100% - 20px);
+    padding: 5px 9px;
+    border-radius: 5px;
+    color: white;
+    background: rgba(7, 28, 44, .87);
+    font-size: 10px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.ml-media-content {
+    padding: 15px;
+}
+
+.ml-media-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.ml-visibility {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ml-visibility.published {
+    color: #23774e;
+    background: #e7f5ed;
+}
+
+.ml-visibility.draft {
+    color: #916312;
+    background: #fff2d7;
+}
+
+.ml-visibility.private {
+    color: #526c80;
+    background: #e8eff5;
+}
+
+.ml-file-size {
+    font-size: 11px;
+    color: var(--cms-navy);
+    font-variant-numeric: tabular-nums;
+}
+
+.ml-media-content h3 {
+    margin: 12px 0 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ml-linked-title {
+    margin: 0 0 10px;
+    color: var(--cms-blue);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ml-upload-date,
+.ml-file-dimensions {
+    display: block;
+    color: var(--cms-muted);
+    font-size: 10px;
+}
+
+.ml-file-dimensions {
+    margin-top: 4px;
+}
+
+.ml-card-footer {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cms-border);
+}
+
+.ml-card-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--cms-blue);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ml-card-link:hover {
+    text-decoration: underline;
+}
+
+.ml-empty-action {
+    margin-top: 20px;
+}
+
+
+/* 06. PAGINATION */
+
+.ml-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-top: 30px;
+}
+
+.ml-pagination > span {
+    color: var(--cms-muted);
+    font-size: 12px;
+}
+
+
+/* 07. PRIVACY NOTE */
+
+.ml-privacy-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 17px;
+    color: var(--cms-muted);
+    background: #edf3f8;
+    border: 1px solid #dce5ed;
+    border-radius: 8px;
+}
+
+.ml-privacy-note svg {
+    margin-top: 2px;
+    color: var(--cms-blue);
+}
+
+.ml-privacy-note p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ml-privacy-note strong {
+    color: var(--cms-navy);
+}
+
+
+/* 08. STORAGE HEALTH */
+
+.ml-heading-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ml-health-banner {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 24px;
+    padding: 23px;
+    border: 1px solid;
+    border-radius: var(--cms-radius-md);
+}
+
+.ml-health-success {
+    background: #edf8f1;
+    border-color: #c9e5d4;
+    color: #23774e;
+}
+
+.ml-health-warning {
+    background: #fff8e9;
+    border-color: #efdfb7;
+    color: #916312;
+}
+
+.ml-health-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .7);
+}
+
+.ml-health-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.ml-health-banner h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.ml-health-banner p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ml-health-panel {
+    margin-bottom: 22px;
+}
+
+.ml-count {
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding-inline: 8px;
+    border-radius: 7px;
+    background: #edf5fc;
+    color: var(--cms-blue);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.ml-health-empty {
+    margin: 0;
+    padding: 24px;
+    color: #23774e;
+    font-size: 13px;
+}
+
+
+/* 09. STORAGE INSPECTION TABLES */
+
+.ml-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ml-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+}
+
+.ml-table th {
+    padding: 13px 19px;
+    background: #f5f8fb;
+    color: var(--cms-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ml-table td {
+    padding: 16px 19px;
+    border-top: 1px solid var(--cms-border);
+    color: var(--cms-navy);
+    overflow-wrap: anywhere;
+}
+
+.ml-table td:first-child {
+    max-width: 360px;
+}
+
+.ml-table code {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.ml-issue-label {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #fff1f1;
+    color: #a12626;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.ml-maintenance-note {
+    padding: 18px 23px;
+    background: #fff8e9;
+    color: #916312;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ml-maintenance-note p {
+    margin: 6px 0 0;
+}
+
+
+/* 10. RESPONSIVE DESIGN */
+
+@media (max-width: 1350px) {
+
+    .ml-media-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .ml-stat-grid {
+        gap: 12px;
+    }
+
+    .ml-stat-card {
+        padding: 16px;
+    }
+
+}
+
+@media (max-width: 1150px) {
+
+    .ml-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ml-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .ml-media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .ml-stat-card {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .ml-stat-card > strong {
+        font-size: 24px;
+    }
+
+    .ml-stat-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .ml-stat-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .ml-storage-body {
+        padding: 17px;
+    }
+
+    .ml-storage-legend {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ml-filter-form {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .ml-field input,
+    .ml-field select {
+        font-size: 16px;
+    }
+
+    .ml-filter-actions > a,
+    .ml-filter-actions > button {
+        flex: 1;
+    }
+
+    .ml-media-content {
+        padding: 12px;
+    }
+
+    .ml-media-role {
+        font-size: 9px;
+    }
+
+    .ml-health-banner {
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .ml-health-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .ml-media-grid,
+    .ml-stat-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ml-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ml-search-field,
+    .ml-filter-actions {
+        grid-column: span 1;
+    }
+
+}

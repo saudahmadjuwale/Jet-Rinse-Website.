@@ -41,6 +41,10 @@ ALLOWED_HOSTS = [
     ).split(",")
     if host.strip()
 ]
+ALLOWED_HOSTS.extend([
+    "jetandrinse.co.uk",
+    "www.jetandrinse.co.uk",
+])
 
 
 RENDER_EXTERNAL_HOSTNAME = os.getenv(
@@ -61,7 +65,10 @@ CSRF_TRUSTED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
-
+CSRF_TRUSTED_ORIGINS.extend([
+    "https://jetandrinse.co.uk",
+    "https://www.jetandrinse.co.uk",
+])
 if RENDER_EXTERNAL_HOSTNAME:
 
     CSRF_TRUSTED_ORIGINS.append(
@@ -93,6 +100,7 @@ INSTALLED_APPS = [
     "media_manager.apps.MediaManagerConfig",
     "enquiries.apps.EnquiriesConfig",
     "dashboard.apps.DashboardConfig",
+    "business_settings",
 
 ]
 
@@ -166,6 +174,8 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
 
                 "core.context_processors.business_details",
+
+                "business_settings.context_processors.business_information",
 
             ],
 

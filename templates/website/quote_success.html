@@ -186,40 +186,63 @@ Enquiry Received | Jet &amp; Rinse
 
             </div>
 
-
             <!-- CUSTOMER ACTIONS -->
 
             <div class="jr-success-actions">
 
-                <a
-                    href="{% url 'core:home' %}"
-                    class="jr-success-primary"
-                >
+                <a href="{% url 'core:home' %}"
+                class="jr-success-primary">
+
                     Back to homepage
+
                     <span aria-hidden="true">↗</span>
+
                 </a>
 
-                <a
-                    href="https://wa.me/447949562102"
+                {% if business.whatsapp_url %}
+
+                    <a href="{{ business.whatsapp_url }}"
                     class="jr-success-secondary"
                     target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Chat on WhatsApp
-                    <span aria-hidden="true">↗</span>
-                </a>
+                    rel="noopener noreferrer">
+
+                        Chat on WhatsApp
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                {% elif business.email %}
+
+                    <a href="{{ business.email_url }}"
+                    class="jr-success-secondary">
+
+                        Send us an email
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                {% endif %}
 
             </div>
 
-            <div class="jr-success-contact">
 
-                Need to speak to us?
+            {% if business.phone_url %}
 
-                <a href="tel:+447949562102">
-                    07949 562102
-                </a>
+                <div class="jr-success-contact">
 
-            </div>
+                    Need to speak to us?
+
+                    <a href="{{ business.phone_url }}">
+
+                        {{ business.phone }}
+
+                    </a>
+
+                </div>
+
+            {% endif %}
 
         </div>
 

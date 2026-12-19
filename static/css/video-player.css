@@ -1,0 +1,1009 @@
+/* ==================================================
+   JET & RINSE LTD
+   SIGNATURE VIDEO PLAYER — V1
+   ================================================== */
+
+
+/* ==================================================
+   01. DESIGN TOKENS
+   ================================================== */
+
+.jr-video-player {
+
+    --player-navy: #102c3d;
+    --player-deep: #071c2c;
+    --player-blue: #126cad;
+    --player-bright: #35a0fb;
+    --player-light: #79caff;
+    --player-muted: #bfd5e4;
+
+    --player-border: rgba(255, 255, 255, .12);
+
+    --player-progress: 0%;
+
+}
+
+
+/* ==================================================
+   02. PLAYER FOUNDATION
+   ================================================== */
+
+.jr-video-player {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    height: 100%;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: var(--player-deep);
+
+    color: white;
+
+}
+
+
+.jr-video-player [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==================================================
+   03. VIDEO SCREEN
+   ================================================== */
+
+.jr-video-screen {
+
+    position: relative;
+
+    flex: 1;
+
+    min-height: 0;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: var(--player-deep);
+
+}
+
+
+.jr-video-element {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    background: var(--player-deep);
+
+}
+
+
+.jr-video-player.is-enhanced .jr-video-element {
+
+    cursor: pointer;
+
+}
+
+
+/* ==================================================
+   04. BRAND WATERMARK
+   ================================================== */
+
+.jr-video-brand {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    right: 0;
+
+    z-index: 3;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px 16px 24px;
+
+    background: linear-gradient(
+
+        180deg,
+
+        rgba(7, 28, 44, .85),
+
+        rgba(7, 28, 44, 0)
+
+    );
+
+    pointer-events: none;
+
+}
+
+
+.jr-video-brand-name {
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    font-style: italic;
+
+    letter-spacing: -.03em;
+
+    white-space: nowrap;
+
+    color: white;
+
+}
+
+
+.jr-video-brand-name > span {
+
+    color: var(--player-bright);
+
+}
+
+
+.jr-video-film-label {
+
+    color: var(--player-muted);
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: .13em;
+
+    white-space: nowrap;
+
+}
+
+
+.jr-video-player.is-playing .jr-video-brand {
+
+    opacity: 0;
+
+}
+
+
+/* ==================================================
+   05. CENTRAL PLAY BUTTON
+   ================================================== */
+
+.jr-video-big-play {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    z-index: 5;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 64px;
+
+    height: 64px;
+
+    padding: 0;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid rgba(121, 202, 255, .65);
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+
+        145deg,
+
+        #35a0fb,
+
+        #126cad
+
+    );
+
+    color: white;
+
+    cursor: pointer;
+
+    box-shadow:
+
+        0 0 0 8px rgba(53, 160, 251, .14),
+
+        0 8px 30px rgba(7, 28, 44, .35);
+
+    transition:
+
+        background-color 250ms ease,
+
+        box-shadow 250ms ease,
+
+        transform 250ms ease;
+
+}
+
+
+.jr-video-big-play svg {
+
+    display: block;
+
+    width: 29px;
+
+    height: 29px;
+
+    fill: currentColor;
+
+    stroke: none;
+
+    margin-left: 3px;
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    .jr-video-big-play:hover {
+
+        transform:
+
+            translate(-50%, -50%)
+
+            scale(1.07);
+
+        box-shadow:
+
+            0 0 0 12px rgba(53, 160, 251, .15),
+
+            0 8px 35px rgba(7, 28, 44, .4);
+
+    }
+
+}
+
+
+.jr-video-big-play:active {
+
+    transform:
+
+        translate(-50%, -50%)
+
+        scale(.96);
+
+}
+
+
+/* ==================================================
+   06. CONTROL BAR
+   ================================================== */
+
+.jr-video-controls {
+
+    position: relative;
+
+    z-index: 6;
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    gap: 5px;
+
+    padding: 8px 12px 7px;
+
+    border-top: 1px solid var(--player-border);
+
+    background: linear-gradient(
+
+        120deg,
+
+        #102c3d,
+
+        #0b2638,
+
+        #071c2c
+
+    );
+
+}
+
+
+.jr-video-control-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    min-width: 0;
+
+}
+
+
+.jr-video-spacer {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+/* ==================================================
+   07. CONTROL BUTTONS
+   ================================================== */
+
+.jr-video-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 29px;
+
+    height: 29px;
+
+    padding: 0;
+
+    border: 1px solid transparent;
+
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition:
+
+        background-color 200ms ease,
+
+        border-color 200ms ease,
+
+        color 200ms ease;
+
+}
+
+
+.jr-video-button svg {
+
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 17px;
+
+    height: 17px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+.jr-video-button .jr-video-play-icon,
+
+.jr-video-button .jr-video-pause-icon {
+
+    fill: currentColor;
+
+    stroke: none;
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    .jr-video-button:hover {
+
+        color: var(--player-light);
+
+        background: rgba(53, 160, 251, .12);
+
+        border-color: rgba(53, 160, 251, .15);
+
+    }
+
+}
+
+
+.jr-video-button:active {
+
+    background: rgba(53, 160, 251, .22);
+
+}
+
+
+/* ==================================================
+   08. PLAY AND PAUSE ICON STATES
+   ================================================== */
+
+.jr-video-player .jr-video-pause-icon {
+
+    display: none;
+
+}
+
+
+.jr-video-player.is-playing .jr-video-play-icon {
+
+    display: none;
+
+}
+
+
+.jr-video-player.is-playing .jr-video-pause-icon {
+
+    display: block;
+
+}
+
+
+/* ==================================================
+   09. VOLUME ICON STATES
+   ================================================== */
+
+.jr-video-player .jr-video-muted-icon {
+
+    display: none;
+
+}
+
+
+.jr-video-player.is-muted .jr-video-volume-icon {
+
+    display: none;
+
+}
+
+
+.jr-video-player.is-muted .jr-video-muted-icon {
+
+    display: block;
+
+}
+
+
+/* ==================================================
+   10. PLAYBACK TIME
+   ================================================== */
+
+.jr-video-time {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    flex-shrink: 0;
+
+    color: var(--player-muted);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+
+}
+
+
+.jr-video-time-divider {
+
+    opacity: .5;
+
+}
+
+
+/* ==================================================
+   11. PROGRESS / SEEK BAR
+   ================================================== */
+
+.jr-video-progress {
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+
+    height: 15px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+}
+
+
+.jr-video-progress::-webkit-slider-runnable-track {
+
+    height: 4px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+
+        to right,
+
+        var(--player-bright) 0%,
+
+        var(--player-bright)
+            var(--player-progress),
+
+        #385568 var(--player-progress),
+
+        #385568 100%
+
+    );
+
+}
+
+
+.jr-video-progress::-webkit-slider-thumb {
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    width: 11px;
+
+    height: 11px;
+
+    margin-top: -3.5px;
+
+    border: 2px solid white;
+
+    border-radius: 50%;
+
+    background: var(--player-bright);
+
+}
+
+
+.jr-video-progress::-moz-range-track {
+
+    height: 4px;
+
+    border-radius: 10px;
+
+    background: #385568;
+
+}
+
+
+.jr-video-progress::-moz-range-progress {
+
+    height: 4px;
+
+    border-radius: 10px;
+
+    background: var(--player-bright);
+
+}
+
+
+.jr-video-progress::-moz-range-thumb {
+
+    width: 9px;
+
+    height: 9px;
+
+    border: 2px solid white;
+
+    border-radius: 50%;
+
+    background: var(--player-bright);
+
+}
+
+
+.jr-video-progress:disabled {
+
+    opacity: .45;
+
+    cursor: default;
+
+}
+
+
+/* ==================================================
+   12. PLAYBACK SPEED
+   ================================================== */
+
+.jr-video-speed {
+
+    width: auto;
+
+    min-width: 30px;
+
+    padding-inline: 4px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* ==================================================
+   13. FULLSCREEN STATES
+   ================================================== */
+
+.jr-video-collapse-icon {
+
+    display: none !important;
+
+}
+
+
+.jr-video-player:fullscreen {
+
+    width: 100%;
+
+    height: 100%;
+
+    border-radius: 0;
+
+    background: #000;
+
+}
+
+
+.jr-video-player:fullscreen .jr-video-expand-icon {
+
+    display: none;
+
+}
+
+
+.jr-video-player:fullscreen .jr-video-collapse-icon {
+
+    display: block !important;
+
+}
+
+
+.jr-video-player:fullscreen .jr-video-controls {
+
+    padding: 14px 24px;
+
+}
+
+
+.jr-video-player:fullscreen .jr-video-button {
+
+    width: 40px;
+
+    height: 40px;
+
+}
+
+
+.jr-video-player:fullscreen .jr-video-button svg {
+
+    width: 22px;
+
+    height: 22px;
+
+}
+
+
+.jr-video-player:fullscreen .jr-video-time {
+
+    font-size: 13px;
+
+}
+
+
+.jr-video-player:fullscreen .jr-video-big-play {
+
+    width: 85px;
+
+    height: 85px;
+
+}
+
+
+/* ==================================================
+   14. PLAYBACK STATUS
+   ================================================== */
+
+.jr-video-status {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    z-index: 10;
+
+    width: max-content;
+
+    max-width: 85%;
+
+    margin: 0;
+
+    padding: 12px 16px;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid var(--player-border);
+
+    border-radius: 8px;
+
+    background: rgba(7, 28, 44, .95);
+
+    color: white;
+
+    font-size: 12px;
+
+    text-align: center;
+
+    pointer-events: none;
+
+}
+
+
+/* ==================================================
+   15. DEDICATED PROJECT PAGE
+   ================================================== */
+
+.jr-project-detail-media .jr-video-controls {
+
+    padding: 12px 18px;
+
+    gap: 8px;
+
+}
+
+
+.jr-project-detail-media .jr-video-button {
+
+    width: 36px;
+
+    height: 36px;
+
+}
+
+
+.jr-project-detail-media .jr-video-button svg {
+
+    width: 20px;
+
+    height: 20px;
+
+}
+
+
+.jr-project-detail-media .jr-video-time {
+
+    font-size: 12px;
+
+}
+
+
+.jr-project-detail-media .jr-video-big-play {
+
+    width: 80px;
+
+    height: 80px;
+
+}
+
+
+.jr-project-detail-media .jr-video-brand-name {
+
+    font-size: 16px;
+
+}
+
+
+.jr-project-detail-media .jr-video-film-label {
+
+    font-size: 10px;
+
+}
+
+
+/* ==================================================
+   16. KEYBOARD ACCESSIBILITY
+   ================================================== */
+
+.jr-video-button:focus-visible,
+
+.jr-video-big-play:focus-visible,
+
+.jr-video-progress:focus-visible {
+
+    outline: 2px solid var(--player-light);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==================================================
+   17. RESPONSIVE CONTROLS
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    .jr-video-controls {
+
+        padding: 6px 8px;
+
+    }
+
+    .jr-video-control-row {
+
+        gap: 4px;
+
+    }
+
+    .jr-video-button {
+
+        width: 32px;
+
+        height: 32px;
+
+    }
+
+    .jr-video-speed {
+
+        width: auto;
+
+        min-width: 30px;
+
+    }
+
+    .jr-video-big-play {
+
+        width: 54px;
+
+        height: 54px;
+
+    }
+
+    .jr-video-brand {
+
+        padding: 10px 12px 18px;
+
+    }
+
+    .jr-video-brand-name {
+
+        font-size: 10px;
+
+    }
+
+    .jr-video-film-label {
+
+        font-size: 7px;
+
+    }
+
+    .jr-project-detail-media .jr-video-controls {
+
+        padding: 8px 10px;
+
+    }
+
+    .jr-project-detail-media .jr-video-big-play {
+
+        width: 64px;
+
+        height: 64px;
+
+    }
+
+}
+
+
+@media (max-width: 350px) {
+
+    .jr-video-control-row {
+
+        gap: 2px;
+
+    }
+
+    .jr-video-time {
+
+        font-size: 9px;
+
+        gap: 2px;
+
+    }
+
+    .jr-video-film-label {
+
+        display: none;
+
+    }
+
+}
+
+
+/* ==================================================
+   18. REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .jr-video-player * {
+
+        transition: none !important;
+
+    }
+
+    .jr-video-big-play:hover {
+
+        transform: translate(-50%, -50%);
+
+    }
+
+}
+
+
+/* ==================================================
+   END — SIGNATURE VIDEO PLAYER
+   ================================================== */

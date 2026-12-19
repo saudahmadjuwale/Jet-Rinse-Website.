@@ -1,0 +1,98 @@
+<div class="pf-media-slot">
+
+    <h3>{{ slot_title }}</h3>
+
+    <p class="pf-help">{{ slot_description }}</p>
+
+    {% for media in items %}
+
+        <div class="pf-existing-item">
+
+            <div class="pf-existing-preview">
+
+                {% if media.media_type == 'image' %}
+
+                    <img
+                        src="{% url 'portfolio:serve_media' media.pk %}"
+                        alt="{{ slot_title }}"
+                    >
+
+                {% else %}
+
+                    <video
+                        src="{% url 'portfolio:serve_media' media.pk %}"
+                        controls
+                        preload="metadata"
+                        playsinline
+                    ></video>
+
+                {% endif %}
+
+            </div>
+
+            <div class="pf-existing-controls">
+
+                <small>{{ media.original_filename }}</small>
+
+                <label class="pf-remove">
+
+                    <input
+                        type="checkbox"
+                        name="remove_media"
+                        value="{{ media.pk }}"
+                    >
+
+                    Remove on save
+
+                </label>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+    <div class="pf-upload-wrapper" data-upload>
+
+        <label
+            for="{{ field_name }}"
+            class="pf-upload-zone pf-upload-compact"
+        >
+
+            <span class="pf-upload-icon">+</span>
+
+            <strong>
+
+                {% if items %}
+
+                    Replace {{ slot_title|lower }}
+
+                {% else %}
+
+                    Add {{ slot_title|lower }}
+
+                {% endif %}
+
+            </strong>
+
+            <small>{{ file_hint }}</small>
+
+        </label>
+
+        <input
+            type="file"
+            name="{{ field_name }}"
+            id="{{ field_name }}"
+            accept="{{ accepted_types }}"
+            class="pf-file-input"
+        >
+
+        <div
+            class="pf-preview-grid"
+            data-upload-preview
+            aria-live="polite"
+        ></div>
+
+    </div>
+
+</div>

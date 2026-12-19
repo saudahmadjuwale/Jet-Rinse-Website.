@@ -1,39 +1,23 @@
-
-<section
-    class="section work-section"
-    id="our-work"
-    aria-labelledby="work-title"
-    data-jr-kind="work"
->
+<section class="section work-section"
+         id="our-work"
+         data-jr-kind="work"
+         aria-labelledby="work-title">
 
     <div class="container">
-
-
-        <!-- SECTION HEADING -->
 
         <div class="work-section-heading">
 
             <div>
 
-                <span class="eyebrow">
+                <span class="eyebrow">Our work</span>
 
-                    The Jet &amp; Rinse collection
+                <h2 class="heading-section" id="work-title">
 
-                </span>
-
-
-                <h2
-                    class="heading-section"
-                    id="work-title"
-                >
-
-                    Real work.
-
-                    <br>
+                    Every clean.
 
                     <span class="text-gradient">
 
-                        Visible results.
+                        A fresh start.
 
                     </span>
 
@@ -41,32 +25,28 @@
 
             </div>
 
+            <p class="section-description">
 
-            <div class="work-heading-description">
+                Explore our exterior cleaning services
+                and the difference a fresh approach
+                can make.
 
-                <p>
-
-                    Every property deserves a fresh start.
-                    Explore our work and discover the
-                    difference exterior cleaning can make.
-
-                </p>
-
-            </div>
+            </p>
 
         </div>
 
-
-        <!-- WORK PREVIEW -->
-
         {% if work_posts %}
 
-            <p class="work-demo-notice">
+            {% if work_posts.0.is_demo %}
 
-                Development preview — illustrative
-                photographs, not completed client projects.
+                <p class="work-demo-notice">
 
-            </p>
+                    Development preview — illustrative
+                    photographs, not completed client projects.
+
+                </p>
+
+            {% endif %}
 
             <div class="work-grid">
 
@@ -82,48 +62,32 @@
 
             <div class="work-empty-state">
 
-                <h3>Something fresh is on the way.</h3>
+                <h3>More work coming soon.</h3>
 
                 <p>
 
-                    Our latest projects will be
-                    available here soon.
+                    Discover our exterior cleaning
+                    services while we build our
+                    project collection.
 
                 </p>
-
-                <a
-                    href="{{ business.whatsapp }}"
-                    class="btn btn-outline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-
-                    Get in touch
-
-                </a>
 
             </div>
 
         {% endif %}
 
-
-        <!-- SECTION ACTION -->
-
         <div class="work-section-action">
 
-            <a
-                href="{% url 'portfolio:work_list' %}"
-                class="btn btn-primary"
-            >
+            <a href="{% url 'portfolio:work_list' %}"
+               class="btn btn-primary">
 
-                Explore all our work
+                Explore our work
 
                 <span aria-hidden="true">↗</span>
 
             </a>
 
         </div>
-
 
     </div>
 

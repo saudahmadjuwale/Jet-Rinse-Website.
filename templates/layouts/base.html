@@ -1,21 +1,26 @@
 {% load static %}
+
 <!DOCTYPE html>
 
 <html lang="en-GB">
 
 <head>
-
+    <script>
+        document.documentElement.classList.add("js-enabled");
+    </script>
     <meta charset="UTF-8">
 
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
+
     <link
         rel="icon"
         type="image/svg+xml"
         href="{% static 'images/favicon.svg' %}"
     >
+
     <title>{% block title %}Jet &amp; Rinse | Exterior Cleaning{% endblock %}</title>
 
     <meta
@@ -47,40 +52,60 @@
     >
 
 
-    <!-- GLOBAL STYLESHEETS -->
-    
-    <link
-        rel="stylesheet"
-        href="{% static 'css/base.css' %}"
-    >
+    <!-- ==========================================
+         WEBSITE STYLESHEETS
+         ========================================== -->
 
-    <link
-        rel="stylesheet"
-        href="{% static 'css/header.css' %}"
-    >
-    <link
-        rel="stylesheet"
-        href="{% static 'css/footer.css' %}"
-    >
+    {% block stylesheets %}
 
-    <link
-        rel="stylesheet"
-        href="{% static 'css/floating.css' %}"
-    >
-    <!-- GLOBAL DESIGN REFINEMENTS -->
+        <link
+            rel="stylesheet"
+            href="{% static 'css/base.css' %}"
+        >
 
-    <link rel="stylesheet"
-        href="{% static 'css/site-polish.css' %}">
+        <link
+            rel="stylesheet"
+            href="{% static 'css/header.css' %}"
+        >
+
+        <link
+            rel="stylesheet"
+            href="{% static 'css/footer.css' %}"
+        >
+
+        <link
+            rel="stylesheet"
+            href="{% static 'css/floating.css' %}"
+        >
+
+        <link
+            rel="stylesheet"
+            href="{% static 'css/site-polish.css' %}"
+        >
+
+        <link
+            rel="stylesheet"
+            href="{% static 'css/motion.css' %}"
+        >
+
+        {% block extra_css %}{% endblock %}
+
+        <link
+            rel="stylesheet"
+            href="{% static 'css/project-gallery.css' %}"
+        >
+
+        <link
+            rel="stylesheet"
+            href="{% static 'css/video-player.css' %}"
+        >
+
+    {% endblock %}
 
 
-    <!-- SIGNATURE MOTION -->
-
-    <link rel="stylesheet"
-        href="{% static 'css/motion.css' %}">
-    {% block extra_css %}{% endblock %}
-
-
-    <!-- GLOBAL SCRIPTS -->
+    <!-- ==========================================
+         GLOBAL SCRIPTS
+         ========================================== -->
 
     <script
         src="{% static 'js/main.js' %}"
@@ -91,17 +116,31 @@
         src="{% static 'js/navigation.js' %}"
         defer
     ></script>
+
     <script
         src="{% static 'js/site-polish.js' %}"
         defer
     ></script>
+
+    <script
+        src="{% static 'js/project-gallery.js' %}"
+        defer
+    ></script>
+
+    <script
+        src="{% static 'js/video-player.js' %}"
+        defer
+    ></script>
+
 </head>
 
 
 <body class="{% block body_class %}{% endblock %}">
 
     <a class="skip-link" href="#main-content">
+
         Skip to main content
+
     </a>
 
 
@@ -131,6 +170,7 @@
         {% include "components/whatsapp.html" %}
 
     {% endblock %}
+
 
     {% block extra_js %}{% endblock %}
 

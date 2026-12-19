@@ -1,0 +1,527 @@
+{% extends "layouts/cms_base.html" %}
+{% load static %}
+
+{% block title %}Storage Health{% endblock %}
+
+{% block breadcrumb %}Media Library / Storage Health{% endblock %}
+
+{% block extra_css %}
+
+<link
+    rel="stylesheet"
+    href="{% static 'css/cms/media-library.css' %}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<section class="cms-page-heading">
+
+    <div>
+
+        <span class="cms-eyebrow">
+            STORAGE MAINTENANCE
+        </span>
+
+        <h1>Storage health</h1>
+
+        <p>
+            Inspect your uploaded files and identify
+            storage inconsistencies.
+        </p>
+
+    </div>
+
+    <div class="ml-heading-actions">
+
+        <a
+            href="{% url 'media_manager:library' %}"
+            class="cms-btn cms-btn-secondary"
+        >
+
+            ← Media Library
+
+        </a>
+
+        <a
+            href="{% url 'media_manager:storage_health' %}"
+            class="cms-btn cms-btn-primary"
+        >
+
+            Scan again
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- HEALTH STATUS -->
+
+{% if report.missing_count or report.orphaned_count or report.mismatched_count or report.errors %}
+
+    <div class="ml-health-banner ml-health-warning">
+
+        <div class="ml-health-icon">
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="m12 3 10 18H2z"/>
+
+                <path d="M12 9v5M12 17h.01"/>
+
+            </svg>
+
+        </div>
+
+        <div>
+
+            <h2>Storage requires attention</h2>
+
+            <p>
+
+                The inspection found potential
+                inconsistencies. Review the results
+                below before performing maintenance.
+
+            </p>
+
+        </div>
+
+    </div>
+
+{% else %}
+
+    <div class="ml-health-banner ml-health-success">
+
+        <div class="ml-health-icon">
+
+            <svg viewBox="0 0 24 24">
+
+                <circle cx="12" cy="12" r="9"/>
+
+                <path d="m8 12 3 3 5-6"/>
+
+            </svg>
+
+        </div>
+
+        <div>
+
+            <h2>Storage inspection passed</h2>
+
+            <p>
+
+                No missing files, unreferenced uploads
+                or file-size discrepancies were detected
+                in the inspected directories.
+
+            </p>
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+
+<!-- STORAGE STATISTICS -->
+
+<section class="ml-stat-grid">
+
+    <article class="ml-stat-card">
+
+        <span>Recorded storage</span>
+
+        <strong>{{ summary.total_size }}</strong>
+
+        <small>Database file-size records</small>
+
+    </article>
+
+
+    <article class="ml-stat-card">
+
+        <span>Physical storage</span>
+
+        <strong>{{ report.physical_size }}</strong>
+
+        <small>
+
+            {{ report.physical_count }} scanned files
+
+        </small>
+
+    </article>
+
+
+    <article class="ml-stat-card">
+
+        <span>Missing files</span>
+
+        <strong>{{ report.missing_count }}</strong>
+
+        <small>Database references without files</small>
+
+    </article>
+
+
+    <article class="ml-stat-card">
+
+        <span>Orphaned files</span>
+
+        <strong>{{ report.orphaned_count }}</strong>
+
+        <small>
+
+            {{ report.orphaned_size }} potentially recoverable
+
+        </small>
+
+    </article>
+
+</section>
+
+
+<!-- MISSING FILES -->
+
+<section class="cms-panel ml-health-panel">
+
+    <header class="cms-panel-heading">
+
+        <div>
+
+            <h2>Missing files</h2>
+
+            <p>
+
+                Media records whose physical files
+                could not be found.
+
+            </p>
+
+        </div>
+
+        <span class="ml-count">
+
+            {{ report.missing_count }}
+
+        </span>
+
+    </header>
+
+
+    {% if report.missing %}
+
+        <div class="ml-table-wrapper">
+
+            <table class="ml-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Filename</th>
+
+                        <th>Source</th>
+
+                        <th>Record ID</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in report.missing %}
+
+                        <tr>
+
+                            <td>{{ item.filename }}</td>
+
+                            <td>{{ item.source }}</td>
+
+                            <td>{{ item.id }}</td>
+
+                            <td>
+
+                                <span class="ml-issue-label">
+
+                                    Missing file
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p class="ml-health-empty">
+
+            ✓ No missing files detected.
+
+        </p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- ORPHANED FILES -->
+
+<section class="cms-panel ml-health-panel">
+
+    <header class="cms-panel-heading">
+
+        <div>
+
+            <h2>Potentially orphaned files</h2>
+
+            <p>
+
+                Stored files without a matching media
+                record at the time of inspection.
+
+            </p>
+
+        </div>
+
+        <span class="ml-count">
+
+            {{ report.orphaned_count }}
+
+        </span>
+
+    </header>
+
+
+    {% if report.orphaned %}
+
+        <div class="ml-table-wrapper">
+
+            <table class="ml-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Relative filename</th>
+
+                        <th>Storage source</th>
+
+                        <th>File size</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in report.orphaned %}
+
+                        <tr>
+
+                            <td>
+
+                                <code>{{ item.filename }}</code>
+
+                            </td>
+
+                            <td>{{ item.source }}</td>
+
+                            <td>{{ item.size_label }}</td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="ml-maintenance-note">
+
+            <strong>Maintenance required</strong>
+
+            <p>
+
+                These files may be unused, but an upload
+                could also be in progress. Do not delete
+                them while the website is accepting uploads.
+
+                Review and clean them during a controlled
+                maintenance session.
+
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <p class="ml-health-empty">
+
+            ✓ No orphaned files detected.
+
+        </p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- SIZE MISMATCHES -->
+
+<section class="cms-panel ml-health-panel">
+
+    <header class="cms-panel-heading">
+
+        <div>
+
+            <h2>File-size discrepancies</h2>
+
+            <p>
+
+                Differences between database values
+                and the actual stored file sizes.
+
+            </p>
+
+        </div>
+
+        <span class="ml-count">
+
+            {{ report.mismatched_count }}
+
+        </span>
+
+    </header>
+
+
+    {% if report.mismatched %}
+
+        <div class="ml-table-wrapper">
+
+            <table class="ml-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Filename</th>
+
+                        <th>Source</th>
+
+                        <th>Recorded size</th>
+
+                        <th>Actual size</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in report.mismatched %}
+
+                        <tr>
+
+                            <td>{{ item.filename }}</td>
+
+                            <td>{{ item.source }}</td>
+
+                            <td>{{ item.recorded_size }}</td>
+
+                            <td>{{ item.actual_size }}</td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p class="ml-health-empty">
+
+            ✓ No file-size discrepancies detected.
+
+        </p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- INSPECTION ERRORS -->
+
+{% if report.errors %}
+
+    <section class="cms-panel ml-health-panel">
+
+        <header class="cms-panel-heading">
+
+            <h2>Inspection warnings</h2>
+
+        </header>
+
+        <div class="ml-maintenance-note">
+
+            {% for error in report.errors %}
+
+                <p>{{ error }}</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+{% endif %}
+
+
+<div class="ml-privacy-note">
+
+    <svg viewBox="0 0 24 24">
+
+        <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/>
+
+        <path d="m8 12 3 3 5-6"/>
+
+    </svg>
+
+    <p>
+
+        <strong>Read-only inspection.</strong>
+
+        Storage scanning does not modify your database
+        or delete uploaded files. Static website assets,
+        database files and unrelated server storage
+        are excluded from this inspection.
+
+    </p>
+
+</div>
+
+
+{% endblock %}

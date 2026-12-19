@@ -68,42 +68,61 @@
             <div class="quote-contact">
 
                 <span class="quote-contact-label">
+
                     Prefer a conversation?
+
                 </span>
 
-                <a href="tel:+447949562102"
-                   class="quote-phone">
+                {% if business.phone_url %}
 
-                    07949 562102
+                    <a href="{{ business.phone_url }}"
+                    class="quote-phone">
 
-                </a>
+                        {{ business.phone }}
 
-                <p>
+                    </a>
 
-                    Give us a call or send your photos
-                    directly on WhatsApp.
+                {% endif %}
 
-                </p>
+                {% if business.whatsapp_url %}
 
-                <a
-                    href="https://wa.me/447949562102"
+                    <p>
+
+                        Give us a call or send your photos
+                        directly on WhatsApp.
+
+                    </p>
+
+                    <a href="{{ business.whatsapp_url }}"
                     class="quote-whatsapp"
                     target="_blank"
-                    rel="noopener noreferrer"
-                >
+                    rel="noopener noreferrer">
 
-                    Message us on WhatsApp ↗
+                        Message us on WhatsApp ↗
 
-                </a>
+                    </a>
 
-                <a
-                    href="mailto:info@jetandrinse.co.uk"
-                    class="quote-email"
-                >
+                {% else %}
 
-                    info@jetandrinse.co.uk
+                    <p>
 
-                </a>
+                        Give us a call or send us an email
+                        to discuss your requirements.
+
+                    </p>
+
+                {% endif %}
+
+                {% if business.email %}
+
+                    <a href="{{ business.email_url }}"
+                    class="quote-email">
+
+                        {{ business.email }}
+
+                    </a>
+
+                {% endif %}
 
             </div>
 
@@ -866,8 +885,17 @@
                     Please enable JavaScript to use
                     our online quote form.
 
-                    Alternatively, contact us by
-                    phone or WhatsApp.
+                    Alternatively, contact us by phone
+
+                    {% if business.whatsapp_url %}
+
+                        or WhatsApp.
+
+                    {% else %}
+
+                        or email.
+
+                    {% endif %}
 
                 </p>
 

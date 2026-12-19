@@ -1,0 +1,710 @@
+{% extends "layouts/cms_base.html" %}
+{% load static %}
+
+{% block title %}Media Library{% endblock %}
+
+{% block breadcrumb %}Media Library{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cms/media-library.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+
+<section class="cms-page-heading">
+
+    <div>
+        <span class="cms-eyebrow">CONTENT &amp; STORAGE</span>
+
+        <h1>Media Library</h1>
+
+        <p>
+            Manage your project media and private customer
+            attachments from one workspace.
+        </p>
+    </div>
+
+    <a href="{% url 'media_manager:storage_health' %}"
+       class="cms-btn cms-btn-secondary">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h4l3-7 4 14 3-7h4"/>
+        </svg>
+
+        Storage health
+
+    </a>
+
+</section>
+
+
+<!-- STORAGE STATISTICS -->
+
+<section class="ml-stat-grid">
+
+    <article class="ml-stat-card">
+
+        <div class="ml-stat-heading">
+
+            <span>Recorded storage</span>
+
+            <div class="ml-stat-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                    <path d="M4 5v14c0 4 16 4 16 0V5"/>
+                    <path d="M4 12c0 4 16 4 16 0"/>
+                </svg>
+
+            </div>
+
+        </div>
+
+        <strong>{{ summary.total_size }}</strong>
+
+        <small>
+            {{ summary.total_files }}
+            stored file{{ summary.total_files|pluralize }}
+        </small>
+
+    </article>
+
+
+    <article class="ml-stat-card">
+
+        <div class="ml-stat-heading">
+
+            <span>Project photographs</span>
+
+            <div class="ml-stat-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8" cy="8" r="2"/>
+                    <path d="m3 17 5-5 4 4 5-6 4 5"/>
+                </svg>
+
+            </div>
+
+        </div>
+
+        <strong>{{ summary.photo_count }}</strong>
+
+        <small>{{ summary.photo_size }} of storage</small>
+
+    </article>
+
+
+    <article class="ml-stat-card">
+
+        <div class="ml-stat-heading">
+
+            <span>Project videos</span>
+
+            <div class="ml-stat-icon ml-icon-purple">
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="13" height="14" rx="2"/>
+                    <path d="m16 10 5-4v12l-5-4"/>
+                </svg>
+
+            </div>
+
+        </div>
+
+        <strong>{{ summary.video_count }}</strong>
+
+        <small>{{ summary.video_size }} of storage</small>
+
+    </article>
+
+
+    <article class="ml-stat-card">
+
+        <div class="ml-stat-heading">
+
+            <span>Private attachments</span>
+
+            <div class="ml-stat-icon ml-icon-amber">
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="5" y="10" width="14" height="11" rx="2"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+
+            </div>
+
+        </div>
+
+        <strong>{{ summary.enquiry_count }}</strong>
+
+        <small>{{ summary.enquiry_size }} of storage</small>
+
+    </article>
+
+</section>
+
+
+<!-- STORAGE BREAKDOWN -->
+
+<section class="cms-panel ml-storage-panel">
+
+    <header class="cms-panel-heading">
+
+        <div>
+            <h2>Storage breakdown</h2>
+
+            <p>Distribution of recorded media storage.</p>
+        </div>
+
+        <strong class="ml-storage-total">
+            {{ summary.total_size }}
+        </strong>
+
+    </header>
+
+
+    <div class="ml-storage-body">
+
+        <div class="ml-storage-track">
+
+            {% if summary.total_bytes %}
+
+                <span
+                    class="ml-storage-photos"
+                    style="width:{{ summary.photo_percentage|floatformat:'2u' }}%"
+                    title="Portfolio photographs"
+                ></span>
+
+                <span
+                    class="ml-storage-videos"
+                    style="width:{{ summary.video_percentage|floatformat:'2u' }}%"
+                    title="Portfolio videos"
+                ></span>
+
+                <span
+                    class="ml-storage-enquiries"
+                    style="width:{{ summary.enquiry_percentage|floatformat:'2u' }}%"
+                    title="Private enquiry attachments"
+                ></span>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="ml-storage-legend">
+
+            <div>
+                <span class="ml-legend-dot ml-storage-photos"></span>
+
+                Project photographs
+
+                <strong>{{ summary.photo_size }}</strong>
+            </div>
+
+            <div>
+                <span class="ml-legend-dot ml-storage-videos"></span>
+
+                Project videos
+
+                <strong>{{ summary.video_size }}</strong>
+            </div>
+
+            <div>
+                <span class="ml-legend-dot ml-storage-enquiries"></span>
+
+                Private attachments
+
+                <strong>{{ summary.enquiry_size }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="ml-optimisation-note">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m13 2-9 12h7l-1 8 10-12h-7z"/>
+            </svg>
+
+            <span>
+                <strong>{{ summary.saved_size }} saved</strong>
+
+                through customer photograph optimisation.
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH AND FILTERS -->
+
+<section class="cms-panel ml-filter-panel">
+
+    <form method="get" class="ml-filter-form">
+
+        <div class="ml-field ml-search-field">
+
+            <label for="media-search">Search media</label>
+
+            <input
+                id="media-search"
+                type="search"
+                name="q"
+                value="{{ search }}"
+                placeholder="Filename, project or reference..."
+            >
+
+        </div>
+
+
+        <!-- FILE TYPE -->
+
+        <div class="ml-field">
+
+            <label for="media-type">File type</label>
+
+            <select id="media-type" name="type">
+
+                <option value="">All media</option>
+
+                <option value="image"
+                    {% if selected_type == 'image' %}selected{% endif %}>
+                    Photographs
+                </option>
+
+                <option value="video"
+                    {% if selected_type == 'video' %}selected{% endif %}>
+                    Videos
+                </option>
+
+                <option value="private"
+                    {% if selected_type == 'private' %}selected{% endif %}>
+                    Customer attachments
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- MEDIA ROLE -->
+
+        <div class="ml-field">
+
+            <label for="media-role">Media role</label>
+
+            <select id="media-role" name="role">
+
+                <option value="">All roles</option>
+
+                <option value="before"
+                    {% if selected_role == 'before' %}selected{% endif %}>
+                    Before photograph
+                </option>
+
+                <option value="after"
+                    {% if selected_role == 'after' %}selected{% endif %}>
+                    After photograph
+                </option>
+
+                <option value="photo"
+                    {% if selected_role == 'photo' %}selected{% endif %}>
+                    Additional photograph
+                </option>
+
+                <option value="video"
+                    {% if selected_role == 'video' %}selected{% endif %}>
+                    Project video
+                </option>
+
+                <option value="enquiry"
+                    {% if selected_role == 'enquiry' %}selected{% endif %}>
+                    Enquiry attachment
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- VISIBILITY -->
+
+        <div class="ml-field">
+
+            <label for="media-status">Visibility</label>
+
+            <select id="media-status" name="status">
+
+                <option value="">All statuses</option>
+
+                <option value="published"
+                    {% if selected_status == 'published' %}selected{% endif %}>
+                    Published
+                </option>
+
+                <option value="draft"
+                    {% if selected_status == 'draft' %}selected{% endif %}>
+                    Private draft
+                </option>
+
+                <option value="private"
+                    {% if selected_status == 'private' %}selected{% endif %}>
+                    Private enquiry
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SORTING -->
+
+        <div class="ml-field">
+
+            <label for="media-sort">Sort by</label>
+
+            <select id="media-sort" name="sort">
+
+                <option value="newest"
+                    {% if selected_sort == 'newest' %}selected{% endif %}>
+                    Newest first
+                </option>
+
+                <option value="oldest"
+                    {% if selected_sort == 'oldest' %}selected{% endif %}>
+                    Oldest first
+                </option>
+
+                <option value="largest"
+                    {% if selected_sort == 'largest' %}selected{% endif %}>
+                    Largest first
+                </option>
+
+                <option value="smallest"
+                    {% if selected_sort == 'smallest' %}selected{% endif %}>
+                    Smallest first
+                </option>
+
+                <option value="filename"
+                    {% if selected_sort == 'filename' %}selected{% endif %}>
+                    Filename
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="ml-filter-actions">
+
+            <button type="submit"
+                    class="cms-btn cms-btn-primary">
+
+                Apply filters
+
+            </button>
+
+            <a href="{% url 'media_manager:library' %}"
+               class="cms-btn cms-btn-secondary">
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- MEDIA RESULTS -->
+
+<div class="ml-results-heading">
+
+    <h2>Uploaded media</h2>
+
+    <span>
+        {{ result_count }} file{{ result_count|pluralize }} found
+    </span>
+
+</div>
+
+
+{% if page_obj.object_list %}
+
+    <div class="ml-media-grid">
+
+        {% for item in page_obj %}
+
+            <article class="ml-media-card">
+
+
+                <!-- MEDIA PREVIEW -->
+
+                <div class="ml-media-preview">
+
+                    {% if item.source == 'enquiry' %}
+
+                        <a
+                            href="{% url 'media_manager:enquiry_photo' item.id %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Open private customer attachment"
+                        >
+
+                            <img
+                                src="{% url 'media_manager:enquiry_photo' item.id %}"
+                                alt="Private customer attachment"
+                                loading="lazy"
+                            >
+
+                        </a>
+
+                    {% elif item.media_type == 'video' %}
+
+                        <video
+                            src="{% url 'portfolio:serve_media' item.id %}"
+                            preload="none"
+                            controls
+                            playsinline
+                            aria-label="{{ item.title }} project video"
+                        ></video>
+
+                    {% else %}
+
+                        <a
+                            href="{% url 'portfolio:serve_media' item.id %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Open project photograph"
+                        >
+
+                            <img
+                                src="{% url 'portfolio:serve_media' item.id %}"
+                                alt="{{ item.role_label }}"
+                                loading="lazy"
+                                decoding="async"
+                            >
+
+                        </a>
+
+                    {% endif %}
+
+
+                    <span class="ml-media-role">
+                        {{ item.role_label }}
+                    </span>
+
+                </div>
+
+
+                <!-- FILE INFORMATION -->
+
+                <div class="ml-media-content">
+
+                    <div class="ml-media-status-row">
+
+                        <span class="ml-visibility {{ item.status }}">
+                            {{ item.status_label }}
+                        </span>
+
+                        <strong class="ml-file-size">
+                            {{ item.size_label }}
+                        </strong>
+
+                    </div>
+
+
+                    <h3 title="{{ item.filename }}">
+                        {{ item.filename }}
+                    </h3>
+
+                    <p class="ml-linked-title">
+                        {{ item.title }}
+                    </p>
+
+                    <small class="ml-upload-date">
+
+                        Uploaded {{ item.uploaded_at|date:"d M Y" }}
+
+                    </small>
+
+
+                    {% if item.source == 'enquiry' %}
+
+                        <small class="ml-file-dimensions">
+
+                            {{ item.width }} × {{ item.height }} px
+
+                        </small>
+
+                    {% endif %}
+
+
+                    <!-- LINKED RECORD -->
+
+                    <div class="ml-card-footer">
+
+                        {% if item.source == 'portfolio' %}
+
+                            <a
+                                href="{% url 'cms_portfolio:edit' item.parent_id %}"
+                                class="ml-card-link"
+                            >
+
+                                Manage project
+
+                                <span aria-hidden="true">↗</span>
+
+                            </a>
+
+                        {% else %}
+
+                            <a
+                                href="{% url 'cms_enquiries:detail' item.parent_id %}"
+                                class="ml-card-link"
+                            >
+
+                                Manage enquiry
+
+                                <span aria-hidden="true">↗</span>
+
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- PAGINATION -->
+
+    {% if page_obj.paginator.num_pages > 1 %}
+
+        <nav class="ml-pagination"
+             aria-label="Media library pages">
+
+            {% if page_obj.has_previous %}
+
+                <a
+                    class="cms-btn cms-btn-secondary"
+                    href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+                >
+
+                    ← Previous
+
+                </a>
+
+            {% endif %}
+
+            <span>
+
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a
+                    class="cms-btn cms-btn-secondary"
+                    href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+                >
+
+                    Next →
+
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    {% endif %}
+
+
+{% else %}
+
+
+    <!-- EMPTY STATE -->
+
+    <section class="cms-panel">
+
+        <div class="cms-empty-state">
+
+            <div class="cms-empty-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8" cy="8" r="2"/>
+                    <path d="m3 17 5-5 4 4 5-6 4 5"/>
+                </svg>
+
+            </div>
+
+            <h3>No media found.</h3>
+
+            <p>
+
+                Uploaded project photographs, videos and
+                customer attachments will appear here.
+
+                Try changing your filters if necessary.
+
+            </p>
+
+            <a
+                href="{% url 'cms_portfolio:create' %}"
+                class="cms-btn cms-btn-primary ml-empty-action"
+            >
+
+                + Create project
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+{% endif %}
+
+
+<!-- PRIVACY NOTICE -->
+
+<div class="ml-privacy-note">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="10" width="14" height="11" rx="2"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+    </svg>
+
+    <p>
+
+        <strong>Protected media workspace.</strong>
+
+        Customer attachments are accessible only to
+        authorised owners. Manage files through their
+        associated projects or enquiries to preserve
+        data integrity.
+
+    </p>
+
+</div>
+
+
+{% endblock %}

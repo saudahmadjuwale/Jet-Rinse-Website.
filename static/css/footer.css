@@ -463,3 +463,29 @@
     }
 
 }
+/* Dynamic social media accounts */
+
+.jr-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.jr-footer-social a {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    max-width: 100%;
+}
+
+.jr-footer-social a span {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.75;
+    overflow-wrap: anywhere;
+}
+
+.jr-footer address {
+    overflow-wrap: anywhere;
+}

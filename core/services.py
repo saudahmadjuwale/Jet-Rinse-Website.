@@ -144,3 +144,131 @@ SERVICES = [
     },
 
 ]
+# ==================================================
+# SERVICE DETAIL BENEFITS
+# ==================================================
+
+SERVICE_BENEFITS = {
+
+    "roof-cleaning": [
+
+        {
+            "title": "Remove unwanted build-up",
+            "description": (
+                "Address moss and accumulated dirt "
+                "that can affect the appearance "
+                "of your roof."
+            ),
+        },
+
+        {
+            "title": "Refresh your property's appearance",
+            "description": (
+                "Give your roof a cleaner, fresher "
+                "look as part of your property's exterior."
+            ),
+        },
+
+        {
+            "title": "A property-focused approach",
+            "description": (
+                "Discuss your roof's condition and "
+                "requirements before arranging the work."
+            ),
+        },
+
+    ],
+
+    "driveway-patio-cleaning": [
+
+        {
+            "title": "Refresh outdoor surfaces",
+            "description": (
+                "Address accumulated dirt and unwanted "
+                "build-up across your driveway or patio."
+            ),
+        },
+
+        {
+            "title": "A more welcoming exterior",
+            "description": (
+                "Bring a cleaner appearance to the "
+                "outdoor spaces you use every day."
+            ),
+        },
+
+        {
+            "title": "Cleaning tailored to your surface",
+            "description": (
+                "Tell us about your paving, surface "
+                "condition and cleaning requirements."
+            ),
+        },
+
+    ],
+
+    "render-cleaning": [
+
+        {
+            "title": "Address exterior discolouration",
+            "description": (
+                "Refresh walls affected by unwanted "
+                "marks and accumulated build-up."
+            ),
+        },
+
+        {
+            "title": "Improve kerb appeal",
+            "description": (
+                "Give the exterior of your property "
+                "a brighter, cleaner appearance."
+            ),
+        },
+
+        {
+            "title": "Consider your wall finish",
+            "description": (
+                "Discuss the type and condition of "
+                "your render before arranging cleaning."
+            ),
+        },
+
+    ],
+
+    "gutter-cleaning": [
+
+        {
+            "title": "Remove leaves and debris",
+            "description": (
+                "Clear unwanted material that may "
+                "accumulate inside your gutters."
+            ),
+        },
+
+        {
+            "title": "Support rainwater drainage",
+            "description": (
+                "Help keep gutters clear so rainwater "
+                "can flow as intended."
+            ),
+        },
+
+        {
+            "title": "Discuss your property's needs",
+            "description": (
+                "Tell us about your guttering and "
+                "property access when requesting a quote."
+            ),
+        },
+
+    ],
+
+}
+
+
+for service in SERVICES:
+
+    service["benefits"] = SERVICE_BENEFITS.get(
+        service["slug"],
+        [],
+    )

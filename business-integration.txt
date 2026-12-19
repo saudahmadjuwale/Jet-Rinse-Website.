@@ -1,0 +1,3970 @@
+﻿
+==================================================
+core/business.py
+==================================================
+
+BUSINESS = {
+    "name": "Jet & Rinse",
+    "legal_name": "Jet & Rinse Ltd",
+    "company_number": "17596630",
+
+    "phone": "07949 562102",
+    "phone_link": "+447949562102",
+
+    "email": "info@jetandrinse.co.uk",
+    "website": "https://www.jetandrinse.co.uk",
+
+    "whatsapp": "https://wa.me/447949562102",
+
+    "registered_office": (
+        "71–75 Shelton Street, Covent Garden, "
+        "London, United Kingdom, WC2H 9JQ"
+    ),
+
+    "service_areas": [
+        "Hertfordshire",
+        "Essex",
+        "London",
+    ],
+
+    "tagline": "A fresh approach to exterior cleaning",
+
+    "socials": {
+        "facebook": "https://www.facebook.com/jetandrinse",
+        "instagram": "https://www.instagram.com/jetandrinse/",
+        "tiktok": "https://www.tiktok.com/@jetandrinse",
+    },
+    "google_reviews": {
+        "enabled": False,
+        "profile_url": "",
+        "write_review_url": "",
+    },
+}
+
+==================================================
+business_settings/context_processors.py
+==================================================
+
+import re
+
+from .services import get_business_settings
+
+
+def international_phone(value):
+
+    if not value:
+        return ""
+
+    number = re.sub(
+        r"[^\d+]",
+        "",
+        value,
+    )
+
+    if number.startswith("00"):
+        number = "+" + number[2:]
+
+    elif number.startswith("0"):
+        number = "+44" + number[1:]
+
+    if not re.fullmatch(
+        r"\+[1-9][0-9]{6,14}",
+        number,
+    ):
+        return ""
+
+    return number
+
+
+def business_information(request):
+
+    settings = get_business_settings()
+
+    telephone = international_phone(
+        settings.phone
+    )
+
+    whatsapp = international_phone(
+        settings.whatsapp_number
+    )
+
+    social_accounts = []
+
+    platforms = [
+
+        (
+            "instagram",
+            "Instagram",
+            settings.instagram_handle,
+            settings.instagram_url,
+        ),
+
+        (
+            "facebook",
+            "Facebook",
+            settings.facebook_handle,
+            settings.facebook_url,
+        ),
+
+        (
+            "tiktok",
+            "TikTok",
+            settings.tiktok_handle,
+            settings.tiktok_url,
+        ),
+
+    ]
+
+    for platform, label, handle, url in platforms:
+
+        if handle and url:
+
+            social_accounts.append({
+
+                "platform": platform,
+
+                "label": label,
+
+                "handle": handle,
+
+                "url": url,
+
+            })
+
+    return {
+
+        "business": {
+
+            "company_name": "Jet & Rinse Ltd",
+
+            "company_number": "17596630",
+
+            "phone": settings.phone,
+
+            "phone_url": (
+                f"tel:{telephone}"
+                if telephone
+                else ""
+            ),
+
+            "email": settings.email,
+
+            "email_url": (
+                f"mailto:{settings.email}"
+                if settings.email
+                else ""
+            ),
+
+            "address": settings.address,
+
+            "whatsapp_number":
+                settings.whatsapp_number,
+
+            "whatsapp_url": (
+                f"https://wa.me/{whatsapp.lstrip('+')}"
+                if whatsapp
+                else ""
+            ),
+
+            "instagram_handle":
+                settings.instagram_handle,
+
+            "instagram_url":
+                settings.instagram_url,
+
+            "facebook_handle":
+                settings.facebook_handle,
+
+            "facebook_url":
+                settings.facebook_url,
+
+            "tiktok_handle":
+                settings.tiktok_handle,
+
+            "tiktok_url":
+                settings.tiktok_url,
+
+            "social_accounts":
+                social_accounts,
+
+        },
+
+    }
+
+==================================================
+business_settings/services.py
+==================================================
+
+from .models import BusinessSettings
+
+
+def get_business_settings():
+
+    settings, created = (
+
+        BusinessSettings.objects.get_or_create(
+
+            pk=1,
+
+        )
+
+    )
+
+    return settings
+
+==================================================
+templates/components/footer.html
+==================================================
+
+<footer class="jr-footer" id="site-footer">
+  <div class="container">
+    <div class="jr-footer-grid">
+      <div>
+        <a class="jr-footer-brand" href="{% url 'core:home' %}" aria-label="Jet and Rinse home">JET <span>&amp;</span> RINSE</a>
+        <span class="jr-footer-tag">EXTERIOR CLEANING</span>
+        <p>Bringing your property back to its best. Professional exterior cleaning across Hertfordshire, Essex and London.</p>
+        <a class="jr-footer-cta" href="{% url 'core:home' %}#quote">Get a free quote <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="{% url 'core:home' %}">Home</a></li>
+          <li><a href="{% url 'core:home' %}#services">Services</a></li>
+          <li><a href="{% url 'core:home' %}#our-work">Our Work</a></li>
+          <li><a href="{% url 'core:home' %}#about">About Us</a></li>
+          <li><a href="{% url 'core:home' %}#faqs">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Our services</h2>
+        <ul>
+          <li>Roof cleaning</li><li>Driveways &amp; patios</li><li>Render cleaning</li><li>Gutter cleaning</li>
+        </ul>
+        <p>Hertfordshire · Essex · London</p>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="tel:+447949562102">07949 562102</a></li>
+          <li><a href="mailto:info@jetandrinse.co.uk">info@jetandrinse.co.uk</a></li>
+          <li><a href="https://wa.me/447949562102" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></li>
+        </ul>
+        <address>Registered office:<br>71–75 Shelton Street, Covent Garden,<br>London, WC2H 9JQ, United Kingdom</address>
+        <div class="jr-footer-social">
+          <a href="https://www.facebook.com/jetandrinse" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.instagram.com/jetandrinse/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.tiktok.com/@jetandrinse" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="jr-footer-bottom">
+      <span>© {% now "Y" %} Jet &amp; Rinse Ltd · Company no. 17596630 · Registered in the UK</span>
+      <a href="{% url 'core:privacy_policy' %}">Privacy policy</a>
+    </div>
+  </div>
+</footer>
+
+
+==================================================
+templates/components/home/faq.html
+==================================================
+
+
+<!-- ==================================================
+     JET & RINSE
+     PREMIUM FAQ SECTION
+     ================================================== -->
+
+<section
+    class="section jr-faq"
+    id="faqs"
+    aria-labelledby="jr-faq-title"
+    data-jr-kind="faq"
+>
+
+    <div class="container jr-faq-layout">
+
+
+        <!-- ==========================================
+             LEFT COLUMN
+             ========================================== -->
+
+        <div class="jr-faq-intro">
+
+            <span class="jr-faq-eyebrow">
+                A little more clarity
+            </span>
+
+            <h2 id="jr-faq-title">
+
+                Good to know.
+
+                <span>
+                    Better to ask.
+                </span>
+
+            </h2>
+
+            <p class="jr-faq-description">
+
+                Everything you might want to know
+                before giving your property
+                a fresh start.
+
+            </p>
+
+
+            <!-- CONTACT PANEL -->
+
+            <div class="jr-faq-contact">
+
+                <div class="jr-faq-contact-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+
+                        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                                 8.5 8.5 0 0 1-7.6 4.7
+                                 8.4 8.4 0 0 1-3.8-.9
+                                 L3 21l1.9-5.7a8.4 8.4
+                                 0 0 1-.9-3.8 8.5 8.5
+                                 0 0 1 4.7-7.6 8.4
+                                 8.4 0 0 1 3.8-.9h.5
+                                 a8.5 8.5 0 0 1 8 8z"/>
+
+                        <path d="M8 12h8M8 8h5"/>
+
+                    </svg>
+
+                </div>
+
+                <span class="jr-faq-contact-label">
+
+                    We're here to help
+
+                </span>
+
+                <h3>
+
+                    Still curious?
+
+                </h3>
+
+                <p>
+
+                    Every property is different.
+                    We're happy to talk through your
+                    requirements and answer your questions.
+
+                </p>
+
+                <a
+                    href="tel:+447949562102"
+                    class="jr-faq-phone"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+
+                        <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                                 19.8 19.8 0 0 1-8.6-3.1
+                                 19.5 19.5 0 0 1-6-6
+                                 19.8 19.8 0 0 1-3.1-8.7
+                                 A2 2 0 0 1 4.1 2h3
+                                 a2 2 0 0 1 2 1.7
+                                 c.1 1 .4 2 .7 2.9
+                                 a2 2 0 0 1-.5 2.1L8 10
+                                 a16 16 0 0 0 6 6l1.3-1.3
+                                 a2 2 0 0 1 2.1-.5
+                                 c.9.3 1.9.6 2.9.7
+                                 a2 2 0 0 1 1.7 2z"/>
+
+                    </svg>
+
+                    07949 562102
+
+                </a>
+
+                <a
+                    href="https://wa.me/447949562102"
+                    class="jr-faq-chat"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    Let's have a chat
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             RIGHT COLUMN — FAQ ACCORDION
+             ========================================== -->
+
+        <div class="jr-faq-content">
+
+            <div class="jr-faq-list">
+
+                {% for faq in faqs %}
+
+                    <details
+                        class="jr-faq-item"
+                        name="jet-rinse-faq"
+                        {% if forloop.first %}open{% endif %}
+                    >
+
+                        <summary class="jr-faq-question">
+
+                            <span
+                                class="jr-faq-number"
+                                aria-hidden="true"
+                            >
+
+                                {{ forloop.counter|stringformat:"02d" }}
+
+                            </span>
+
+                            <span class="jr-faq-question-text">
+
+                                {{ faq.question }}
+
+                            </span>
+
+                            <span
+                                class="jr-faq-toggle"
+                                aria-hidden="true"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                >
+
+                                    <path d="M6 12h12"/>
+
+                                    <path
+                                        class="jr-faq-toggle-vertical"
+                                        d="M12 6v12"
+                                    />
+
+                                </svg>
+
+                            </span>
+
+                        </summary>
+
+                        <div class="jr-faq-answer">
+
+                            <p>
+
+                                {{ faq.answer }}
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- BOTTOM CTA -->
+
+            <div class="jr-faq-bottom">
+
+                <p>
+
+                    Ready to give your property
+                    a fresh start?
+
+                </p>
+
+                <a href="#quote">
+
+                    Get your free quote
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+==================================================
+templates/components/home/quote.html
+==================================================
+
+
+<!-- ==================================================
+     JET & RINSE
+     Premium Multi-Step Quote Form
+     ================================================== -->
+
+<section
+    class="section quote-section"
+    id="quote"
+    aria-labelledby="quote-title"
+    data-jr-kind="quote"
+>
+
+    <div class="container quote-layout">
+
+        <!-- ==========================================
+             LEFT COLUMN
+             ========================================== -->
+
+        <div class="quote-intro">
+
+            <span class="eyebrow">
+                Your fresh start begins here
+            </span>
+
+            <h2 class="heading-section" id="quote-title">
+
+                Let's make your property
+
+                <span class="text-gradient-light">
+                    shine again.
+                </span>
+
+            </h2>
+
+            <p class="quote-description">
+
+                A few details. A few photos.
+                We'll take it from there.
+
+            </p>
+
+            <ul class="quote-benefits">
+
+                <li>
+                    <span class="quote-benefit-icon"
+                          aria-hidden="true">✓</span>
+
+                    Free, no-obligation quotes
+                </li>
+
+                <li>
+                    <span class="quote-benefit-icon"
+                          aria-hidden="true">✓</span>
+
+                    Straightforward communication
+                </li>
+
+                <li>
+                    <span class="quote-benefit-icon"
+                          aria-hidden="true">✓</span>
+
+                    A quote tailored to your property
+                </li>
+
+            </ul>
+
+            <div class="quote-contact">
+
+                <span class="quote-contact-label">
+                    Prefer a conversation?
+                </span>
+
+                <a href="tel:+447949562102"
+                   class="quote-phone">
+
+                    07949 562102
+
+                </a>
+
+                <p>
+
+                    Give us a call or send your photos
+                    directly on WhatsApp.
+
+                </p>
+
+                <a
+                    href="https://wa.me/447949562102"
+                    class="quote-whatsapp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    Message us on WhatsApp ↗
+
+                </a>
+
+                <a
+                    href="mailto:info@jetandrinse.co.uk"
+                    class="quote-email"
+                >
+
+                    info@jetandrinse.co.uk
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             RIGHT COLUMN — QUOTE WIZARD
+             ========================================== -->
+
+        <div class="quote-form-panel">
+
+
+            <!-- PROGRESS HEADER -->
+
+            <div class="quote-wizard-header">
+
+                <div class="quote-wizard-top">
+
+                    <span class="quote-form-label">
+                        REQUEST YOUR FREE QUOTE
+                    </span>
+
+                    <span id="quote-step-count">
+                        Step 1 of 3
+                    </span>
+
+                </div>
+
+                <div class="quote-progress-track">
+
+                    <div
+                        class="quote-progress-fill"
+                        id="quote-progress-fill"
+                        role="progressbar"
+                        aria-label="Quote form progress"
+                        aria-valuemin="1"
+                        aria-valuemax="3"
+                        aria-valuenow="1"
+                    ></div>
+
+                </div>
+
+                <ol class="quote-step-indicators">
+
+                    <li
+                        class="quote-step-indicator is-active"
+                        data-step-indicator="0"
+                        aria-current="step"
+                    >
+
+                        <span class="quote-step-circle">1</span>
+
+                        <span>Your details</span>
+
+                    </li>
+
+                    <li
+                        class="quote-step-indicator"
+                        data-step-indicator="1"
+                    >
+
+                        <span class="quote-step-circle">2</span>
+
+                        <span>Your property</span>
+
+                    </li>
+
+                    <li
+                        class="quote-step-indicator"
+                        data-step-indicator="2"
+                    >
+
+                        <span class="quote-step-circle">3</span>
+
+                        <span>Review &amp; send</span>
+
+                    </li>
+
+                </ol>
+
+            </div>
+
+
+            <!-- ======================================
+                 SINGLE DJANGO FORM
+                 ====================================== -->
+
+            <form
+                id="quote-form"
+                class="quote-form"
+                method="post"
+                action="{% url 'enquiries:submit' %}#quote"
+                enctype="multipart/form-data"
+                novalidate
+            >
+
+                {% csrf_token %}
+
+                {{ quote_form.submission_token }}
+
+
+                <!-- GENERAL SERVER ERRORS -->
+
+                {% if quote_form.errors %}
+
+                    <div class="quote-error-summary"
+                         role="alert">
+
+                        Please check your enquiry details.
+
+                        If you previously selected photographs,
+                        please select them again.
+
+                    </div>
+
+                {% endif %}
+
+
+                {% for error in quote_form.submission_token.errors %}
+
+                    <p class="quote-error-summary"
+                       role="alert">
+
+                        {{ error }}
+
+                    </p>
+
+                {% endfor %}
+
+
+                {% if quote_form.non_field_errors %}
+
+                    <div class="quote-error-summary"
+                         role="alert">
+
+                        {% for error in quote_form.non_field_errors %}
+
+                            <p>{{ error }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ==================================
+                     STEP 01 — CUSTOMER DETAILS
+                     ================================== -->
+
+                <div class="quote-step"
+                     data-quote-step="0">
+
+                    <div class="quote-step-heading">
+
+                        <h3 tabindex="-1">
+
+                            First, let's meet you.
+
+                        </h3>
+
+                        <p>
+
+                            Tell us how we can get in touch.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- CUSTOMER FIELDS -->
+
+                    <div class="quote-field-grid">
+
+                        {% include "components/form_field.html" with field=quote_form.full_name label="Full name" only %}
+
+                        {% include "components/form_field.html" with field=quote_form.phone label="Phone number" only %}
+
+                        {% include "components/form_field.html" with field=quote_form.email label="Email address" only %}
+
+                        {% include "components/form_field.html" with field=quote_form.postcode label="Postcode" only %}
+
+                    </div>
+
+
+                    <!-- REASSURANCE -->
+
+                    <div class="quote-step-reassurance">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+
+                            <rect
+                                x="5"
+                                y="10"
+                                width="14"
+                                height="11"
+                                rx="2"
+                            />
+
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                        </svg>
+
+                        We use your details to respond
+                        to and manage your enquiry.
+
+                    </div>
+
+
+                    <!-- STEP 01 BUTTON -->
+
+                    <div class="quote-step-actions">
+
+                        <button
+                            type="button"
+                            class="btn btn-primary quote-next"
+                            data-quote-next
+                        >
+
+                            Continue
+
+                            <span aria-hidden="true">→</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- END OF STEP 01 -->
+
+
+                <!-- ==================================
+                     STEP 02 — PROPERTY DETAILS
+                     ================================== -->
+
+                <div class="quote-step"
+                     data-quote-step="1"
+                     hidden>
+
+                    <div class="quote-step-heading">
+
+                        <h3 tabindex="-1">
+
+                            What needs a fresh start?
+
+                        </h3>
+
+                        <p>
+
+                            Choose your service and tell
+                            us a little about the work.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- SERVICE SELECTION -->
+
+                    <fieldset class="quote-service-fieldset">
+
+                        <legend>
+
+                            Select your service
+
+                            <span class="required-marker">
+                                *
+                            </span>
+
+                        </legend>
+
+                        <div class="quote-service-grid">
+
+                            {% for radio in quote_form.service %}
+
+                                <label class="quote-service-option">
+
+                                    {{ radio.tag }}
+
+                                    <span class="quote-service-inner">
+
+                                        <span class="quote-service-top">
+
+                                            <span class="quote-service-icon">
+
+                                                {% include "components/service_icon.html" with service=radio.data.value only %}
+
+                                            </span>
+
+                                            <span
+                                                class="quote-radio-indicator"
+                                                aria-hidden="true"
+                                            ></span>
+
+                                        </span>
+
+                                        <span class="quote-service-name">
+
+                                            {{ radio.choice_label }}
+
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+                            {% endfor %}
+
+                        </div>
+
+                        {% for error in quote_form.service.errors %}
+
+                            <span class="quote-field-error">
+
+                                {{ error }}
+
+                            </span>
+
+                        {% endfor %}
+
+                    </fieldset>
+
+
+                    <!-- CUSTOMER MESSAGE -->
+
+                    <div class="quote-field quote-message-field">
+
+                        <div class="quote-message-heading">
+
+                            <label for="{{ quote_form.message.id_for_label }}">
+
+                                Tell us about your property
+
+                            </label>
+
+                            <span
+                                class="quote-optional"
+                                id="quote-character-count"
+                            >
+
+                                0 / 2000
+
+                            </span>
+
+                        </div>
+
+                        {{ quote_form.message }}
+
+                        <small class="quote-help">
+
+                            Optional — any additional
+                            details are helpful.
+
+                        </small>
+
+                        {% for error in quote_form.message.errors %}
+
+                            <span class="quote-field-error">
+
+                                {{ error }}
+
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- STEP 02 BUTTONS -->
+
+                    <div class="quote-step-actions">
+
+                        <button
+                            type="button"
+                            class="quote-back"
+                            data-quote-back
+                        >
+
+                            ← Back
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary quote-next"
+                            data-quote-next
+                        >
+
+                            Continue
+
+                            <span aria-hidden="true">→</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- END OF STEP 02 -->
+
+
+                <!-- ==================================
+                     STEP 03 — REVIEW AND SUBMISSION
+                     ================================== -->
+
+                <div class="quote-step"
+                     data-quote-step="2"
+                     hidden>
+
+                    <div class="quote-step-heading">
+
+                        <h3 tabindex="-1">
+
+                            Almost there.
+
+                        </h3>
+
+                        <p>
+
+                            Add photos and review your details
+                            before sending your enquiry.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- PHOTO UPLOAD -->
+
+                    <div class="quote-upload-field">
+
+                        <label
+                            for="quote-photos"
+                            class="quote-upload-label"
+                        >
+
+                            Photos of your property
+
+                            <span class="quote-optional">
+
+                                Optional
+
+                            </span>
+
+                        </label>
+
+
+                        <div
+                            class="quote-dropzone"
+                            id="quote-dropzone"
+                        >
+
+                            {{ quote_form.photos }}
+
+                            <div class="quote-dropzone-content">
+
+                                <div class="quote-upload-icon">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.6"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+
+                                        <path d="M7 18H6a4 4 0 0 1-1-7.9A7 7 0 0 1 18 8a5 5 0 0 1 0 10h-1"/>
+
+                                        <path d="M12 20V10m-4 4 4-4 4 4"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <strong>
+
+                                    Add photos of your property
+
+                                </strong>
+
+                                <span>
+
+                                    Drag and drop or
+                                    <b>browse files</b>
+
+                                </span>
+
+                                <small>
+
+                                    Up to 5 photos · JPEG,
+                                    PNG or WebP · 10 MiB each
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PHOTO VALIDATION -->
+
+                        <p
+                            class="quote-upload-error"
+                            id="quote-upload-error"
+                            role="alert"
+                            hidden
+                        ></p>
+
+
+                        <!-- PHOTO PREVIEWS -->
+
+                        <div
+                            class="quote-photo-previews"
+                            id="quote-photo-previews"
+                        ></div>
+
+
+                        <!-- UPLOAD SIZE INDICATOR -->
+
+                        <div
+                            class="quote-upload-summary"
+                            id="quote-upload-summary"
+                            aria-live="polite"
+                            hidden
+                        >
+
+                            <div class="quote-upload-summary-top">
+
+                                <span id="quote-photo-count">
+
+                                    0 of 5 photos
+
+                                </span>
+
+                                <span id="quote-upload-size">
+
+                                    0 / 30 MiB
+
+                                </span>
+
+                            </div>
+
+                            <progress
+                                id="quote-upload-progress"
+                                value="0"
+                                max="30"
+                                aria-label="Selected upload size in MiB"
+                            ></progress>
+
+                        </div>
+
+
+                        {% for error in quote_form.photos.errors %}
+
+                            <span class="quote-field-error">
+
+                                {{ error }}
+
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ENQUIRY REVIEW -->
+
+                    <div class="quote-review">
+
+                        <div class="quote-review-heading">
+
+                            <span>
+
+                                Your enquiry summary
+
+                            </span>
+
+                            <button
+                                type="button"
+                                class="quote-edit"
+                                data-quote-edit="0"
+                            >
+
+                                Edit details
+
+                            </button>
+
+                        </div>
+
+                        <dl class="quote-review-details">
+
+                            <div>
+
+                                <dt>Name</dt>
+
+                                <dd id="quote-review-name">—</dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>Phone</dt>
+
+                                <dd id="quote-review-phone">—</dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>Email</dt>
+
+                                <dd id="quote-review-email">—</dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>Postcode</dt>
+
+                                <dd id="quote-review-postcode">—</dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>Service</dt>
+
+                                <dd id="quote-review-service">—</dd>
+
+                            </div>
+
+                        </dl>
+
+                    </div>
+
+
+                    <!-- PRIVACY ACKNOWLEDGEMENT -->
+
+                    <div class="quote-privacy">
+
+                        {{ quote_form.privacy_acknowledged }}
+
+                        <label for="{{ quote_form.privacy_acknowledged.id_for_label }}">
+
+                            I have read and understood the
+
+                            <a
+                                href="{% url 'core:privacy_policy' %}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+
+                                privacy policy.
+
+                            </a>
+
+                            <span class="required-marker">
+
+                                *
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    {% for error in quote_form.privacy_acknowledged.errors %}
+
+                        <span class="quote-field-error">
+
+                            {{ error }}
+
+                        </span>
+
+                    {% endfor %}
+
+
+                    <!-- FINAL SUBMISSION BUTTONS -->
+
+                    <div class="quote-step-actions">
+
+                        <button
+                            type="button"
+                            class="quote-back"
+                            data-quote-back
+                        >
+
+                            ← Back
+
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary quote-submit"
+                            id="quote-submit"
+                        >
+
+                            <span id="quote-submit-text">
+
+                                Request my free quote
+
+                            </span>
+
+                            <span aria-hidden="true">↗</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- END OF STEP 03 -->
+
+
+                <!-- SHARED JAVASCRIPT VALIDATION -->
+
+                <p
+                    id="quote-step-error"
+                    class="quote-error-summary"
+                    role="alert"
+                    hidden
+                ></p>
+
+
+                <!-- HONEYPOT SPAM PROTECTION -->
+
+                <div
+                    class="quote-honeypot"
+                    aria-hidden="true"
+                >
+
+                    {{ quote_form.website.label_tag }}
+
+                    {{ quote_form.website }}
+
+                </div>
+
+            </form>
+
+            <!-- END OF SINGLE FORM -->
+
+
+            <noscript>
+
+                <p class="quote-error-summary">
+
+                    Please enable JavaScript to use
+                    our online quote form.
+
+                    Alternatively, contact us by
+                    phone or WhatsApp.
+
+                </p>
+
+            </noscript>
+
+        </div>
+
+        <!-- END OF FORM PANEL -->
+
+    </div>
+
+</section>
+
+
+==================================================
+templates/website/quote_success.html
+==================================================
+
+
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+Enquiry Received | Jet &amp; Rinse
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/quote-success.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="jr-success">
+
+    <div class="container">
+
+        <div class="jr-success-panel">
+
+            <!-- SUCCESS HEADER -->
+
+            <div class="jr-success-header">
+
+                <div class="jr-success-icon">
+
+                    <svg viewBox="0 0 48 48"
+                         fill="none"
+                         aria-hidden="true">
+
+                        <circle
+                            cx="24"
+                            cy="24"
+                            r="21"
+                            class="jr-success-circle"
+                        />
+
+                        <path
+                            d="M14 24L21 31L34 17"
+                            class="jr-success-check"
+                        />
+
+                    </svg>
+
+                </div>
+
+                <span class="jr-success-eyebrow">
+                    Successfully received
+                </span>
+
+                <h1>
+                    One step closer to a
+                    <span>cleaner property.</span>
+                </h1>
+
+                <p>
+                    Thank you for getting in touch.
+                    Your enquiry is with us,
+                    and we'll take it from here.
+                </p>
+
+            </div>
+
+
+            <!-- ENQUIRY REFERENCE -->
+
+            <div class="jr-reference">
+
+                <span class="jr-reference-label">
+                    Your enquiry reference
+                </span>
+
+                <div class="jr-reference-row">
+
+                    <strong id="jr-reference-value">
+                        {{ reference }}
+                    </strong>
+
+                    <button
+                        type="button"
+                        class="jr-copy-button"
+                        id="jr-copy-reference"
+                        aria-label="Copy enquiry reference"
+                        title="Copy reference"
+                        hidden
+                    >
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <rect x="8" y="8"
+                                  width="12" height="12"
+                                  rx="2"/>
+
+                            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                <p id="jr-copy-status"
+                   aria-live="polite">
+
+                    Keep this reference for future conversations.
+
+                </p>
+
+            </div>
+
+
+            <!-- WHAT HAPPENS NEXT -->
+
+            <div class="jr-next">
+
+                <h2>What happens next?</h2>
+
+                <ol class="jr-next-list">
+
+                    <li>
+
+                        <span class="jr-next-number">
+                            01
+                        </span>
+
+                        <div>
+                            <h3>
+                                We'll review your enquiry.
+                            </h3>
+
+                            <p>
+                                We'll look through your
+                                requirements and any photos
+                                you've provided.
+                            </p>
+                        </div>
+
+                    </li>
+
+                    <li>
+
+                        <span class="jr-next-number">
+                            02
+                        </span>
+
+                        <div>
+                            <h3>
+                                We'll get in touch.
+                            </h3>
+
+                            <p>
+                                We'll contact you to discuss
+                                your property and your quote.
+                            </p>
+                        </div>
+
+                    </li>
+
+                    <li>
+
+                        <span class="jr-next-number">
+                            03
+                        </span>
+
+                        <div>
+                            <h3>
+                                Your fresh start.
+                            </h3>
+
+                            <p>
+                                Once you're happy with your
+                                quote, we'll arrange your clean.
+                            </p>
+                        </div>
+
+                    </li>
+
+                </ol>
+
+            </div>
+
+
+            <!-- CUSTOMER ACTIONS -->
+
+            <div class="jr-success-actions">
+
+                <a
+                    href="{% url 'core:home' %}"
+                    class="jr-success-primary"
+                >
+                    Back to homepage
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                    href="https://wa.me/447949562102"
+                    class="jr-success-secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Chat on WhatsApp
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+
+            <div class="jr-success-contact">
+
+                Need to speak to us?
+
+                <a href="tel:+447949562102">
+                    07949 562102
+                </a>
+
+            </div>
+
+        </div>
+
+        <p class="jr-success-brand">
+            JET &amp; RINSE · EXTERIOR CLEANING
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+{{ block.super }}
+
+<script
+    src="{% static 'js/quote-success.js' %}"
+    defer
+></script>
+
+{% endblock %}
+
+
+==================================================
+static/js/site-polish.js
+==================================================
+
+/* ==================================================
+   JET & RINSE LTD
+   SIGNATURE WEBSITE EXPERIENCE — V7.1
+   ================================================== */
+
+"use strict";
+
+(() => {
+
+    function init() {
+
+        const root = document.documentElement;
+
+        // Prevent duplicate animation engines.
+        if (root.dataset.jrV7Initialised === "true") return;
+
+        root.dataset.jrV7Initialised = "true";
+
+        const header = document.querySelector(
+            "#site-header, .site-header"
+        );
+
+        const home = document.body.classList.contains(
+            "homepage"
+        );
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+
+        /* ==========================================
+           01. ANIMATION SETTINGS
+           ========================================== */
+
+        const MOTION = {
+            initialDelay: 300,
+            stagger: 250,
+            boxDuration: 100,
+            contentDuration: 250,
+            innerDelay: 150,
+            innerStagger: 120,
+            maxStagger: 200,
+            distance: 10
+        };
+
+        const STORY = {
+            lineDuration: 350,
+            pauseAfterStep: 20,
+            pauseAfterLine: 0,
+            finalPause: 0
+        };
+
+        const EASING =
+            "cubic-bezier(0.42, 0, 0.58, 1)";
+
+
+        /* ==========================================
+           02. SECTION IDENTIFICATION
+           ========================================== */
+
+        function getSectionKind(section) {
+
+            if (section.dataset.jrKind) {
+                return section.dataset.jrKind;
+            }
+
+            const key = (
+                section.id + " " + section.className
+            ).toLowerCase();
+
+            if (/hero/.test(key)) return "hero";
+            if (/trust/.test(key)) return "trust";
+            if (/quote/.test(key)) return "quote";
+            if (/faq/.test(key)) return "faq";
+            if (/service/.test(key)) return "services";
+            if (/about|why/.test(key)) return "about";
+            if (/portfolio|our.work|gallery/.test(key)) return "work";
+            if (/process|how.it.works/.test(key)) return "process";
+            if (/review|testimonial/.test(key)) return "reviews";
+            if (/area|coverage/.test(key)) return "areas";
+
+            return "other";
+
+        }
+
+        const sections = home
+
+            ? Array.from(
+                document.querySelectorAll("section")
+            ).filter(section =>
+
+                !section.closest("header, footer") &&
+
+                !section.parentElement.closest("section")
+
+            )
+
+            : [];
+
+        sections.forEach(section => {
+
+            section.dataset.jrSection = "";
+
+            section.dataset.jrKind =
+                getSectionKind(section);
+
+        });
+
+
+        /* ==========================================
+           03. HEADER AND NAVIGATION
+           ========================================== */
+
+        let headerHeight = 0;
+
+        let frame = 0;
+
+        const navigation = [];
+
+        if (header && home) {
+
+            header.querySelectorAll("nav a[href]")
+                .forEach(link => {
+
+                    if (link.closest(".btn")) return;
+
+                    let url;
+
+                    try {
+
+                        url = new URL(link.href);
+
+                    } catch {
+
+                        return;
+
+                    }
+
+                    if (
+                        url.origin !== location.origin ||
+                        url.pathname !== location.pathname
+                    ) return;
+
+                    let target;
+
+                    if (url.hash) {
+
+                        try {
+
+                            target = document.getElementById(
+                                decodeURIComponent(
+                                    url.hash.slice(1)
+                                )
+                            );
+
+                        } catch {
+
+                            return;
+
+                        }
+
+                    } else if (!url.search) {
+
+                        target = sections.find(section =>
+
+                            section.dataset.jrKind === "hero"
+
+                        );
+
+                    }
+
+                    if (!target) return;
+
+                    link.dataset.jrNav = "";
+
+                    link.classList.add("jr-motion-nav");
+
+                    navigation.push({ link, target });
+
+                });
+
+        }
+
+
+        function updateNavigation() {
+
+            if (!navigation.length) return;
+
+            const marker = headerHeight + Math.min(
+
+                140,
+
+                Math.max(
+                    35,
+                    (innerHeight - headerHeight) * 0.22
+                )
+
+            );
+
+            const targets = [
+
+                ...new Set(
+                    navigation.map(item => item.target)
+                )
+
+            ].sort((a, b) =>
+
+                a.getBoundingClientRect().top -
+                b.getBoundingClientRect().top
+
+            );
+
+            let activeTarget = targets[0];
+
+            for (const target of targets) {
+
+                if (
+                    target.getBoundingClientRect().top
+                    <= marker
+                ) {
+
+                    activeTarget = target;
+
+                }
+
+            }
+
+            const quote = document.getElementById("quote");
+
+            if (
+                quote &&
+                quote.getBoundingClientRect().top <= marker
+            ) {
+
+                activeTarget = null;
+
+            }
+
+            navigation.forEach(({ link, target }) => {
+
+                const active = target === activeTarget;
+
+                link.classList.toggle("active", active);
+
+                link.classList.toggle("is-active", active);
+
+                if (active) {
+
+                    link.setAttribute(
+
+                        "aria-current",
+
+                        target.dataset.jrKind === "hero"
+                            ? "page"
+                            : "location"
+
+                    );
+
+                } else {
+
+                    link.removeAttribute("aria-current");
+
+                }
+
+            });
+
+        }
+
+
+        /* ==========================================
+           04. WHATSAPP PROTECTION
+           ========================================== */
+
+        const whatsapp = Array.from(
+
+            document.querySelectorAll(
+                'a[href*="wa.me/"],' +
+                'a[href*="api.whatsapp.com/"]'
+            )
+
+        ).find(element =>
+
+            getComputedStyle(element).position === "fixed"
+
+        );
+
+        if (whatsapp) {
+
+            whatsapp.dataset.jrWhatsapp = "";
+
+        }
+
+        function updateWhatsapp() {
+
+            if (!whatsapp) return;
+
+            const panel = document.querySelector(
+                ".quote-form-panel"
+            );
+
+            const rect = panel?.getBoundingClientRect();
+
+            const overlap = Boolean(
+
+                rect &&
+                rect.bottom > innerHeight - 100 &&
+                rect.top < innerHeight &&
+                rect.right > innerWidth - 100
+
+            );
+
+            whatsapp.classList.toggle(
+                "jr-wa-docked", overlap
+            );
+
+            whatsapp.classList.toggle(
+                "jr-wa-over-form", overlap
+            );
+
+        }
+
+
+        /* ==========================================
+           05. VIEWPORT MANAGEMENT
+           ========================================== */
+
+        function updateViewport() {
+
+            frame = 0;
+
+            updateNavigation();
+
+            updateWhatsapp();
+
+        }
+
+        function scheduleUpdate() {
+
+            if (!frame) {
+
+                frame = requestAnimationFrame(
+                    updateViewport
+                );
+
+            }
+
+        }
+
+        function measureHeader() {
+
+            headerHeight = header
+
+                ? Math.ceil(
+                    header.getBoundingClientRect().height
+                )
+
+                : 0;
+
+            root.style.setProperty(
+
+                "--jr-header-height",
+
+                `${headerHeight}px`
+
+            );
+
+            scheduleUpdate();
+
+        }
+
+        measureHeader();
+
+        if (header && "ResizeObserver" in window) {
+
+            new ResizeObserver(
+                measureHeader
+            ).observe(header);
+
+        }
+
+        window.addEventListener(
+            "resize", measureHeader, { passive: true }
+        );
+
+        window.addEventListener(
+            "scroll", scheduleUpdate, { passive: true }
+        );
+
+        window.addEventListener(
+            "hashchange", scheduleUpdate
+        );
+
+
+        /* ==========================================
+           06. SMOOTH ANCHOR NAVIGATION
+           ========================================== */
+
+        if (home) {
+
+            document.addEventListener("click", event => {
+
+                if (
+
+                    event.defaultPrevented ||
+                    event.button !== 0 ||
+                    event.ctrlKey ||
+                    event.metaKey ||
+                    event.shiftKey ||
+                    event.altKey
+
+                ) return;
+
+                const link = event.target.closest("a[href]");
+
+                if (
+
+                    !link ||
+                    link.hasAttribute("download") ||
+                    (link.target && link.target !== "_self")
+
+                ) return;
+
+                let url;
+
+                try {
+
+                    url = new URL(link.href);
+
+                } catch {
+
+                    return;
+
+                }
+
+                if (
+
+                    url.origin !== location.origin ||
+                    url.pathname !== location.pathname ||
+                    url.search !== location.search ||
+                    !url.hash
+
+                ) return;
+
+                let target;
+
+                try {
+
+                    target = document.getElementById(
+
+                        decodeURIComponent(
+                            url.hash.slice(1)
+                        )
+
+                    );
+
+                } catch {
+
+                    return;
+
+                }
+
+                if (!target) return;
+
+                event.preventDefault();
+
+                if (location.hash !== url.hash) {
+
+                    history.pushState(null, "", url.hash);
+
+                }
+
+                window.scrollTo({
+
+                    top: Math.max(
+
+                        0,
+
+                        target.getBoundingClientRect().top +
+                        window.scrollY -
+                        headerHeight -
+                        12
+
+                    ),
+
+                    behavior: reducedMotion.matches
+                        ? "instant"
+                        : "smooth"
+
+                });
+
+            });
+
+        }
+
+
+        /* ==========================================
+           07. MOTION SUPPORT
+           ========================================== */
+
+        if (
+
+            !home ||
+            reducedMotion.matches ||
+            !("IntersectionObserver" in window) ||
+            !("animate" in Element.prototype)
+
+        ) return;
+
+
+        /* ==========================================
+           08. ANIMATION SELECTORS
+           ========================================== */
+
+        const BOX_SELECTOR = [
+
+            ".service-card",
+
+            ".work-card",
+            ".portfolio-card",
+            ".work-card-image",
+            ".work-card-footer",
+            ".work-empty-state",
+
+            ".review-card",
+            ".reviews-card",
+            ".review-placeholder",
+
+            ".process-card",
+            ".process-icon",
+
+            ".area-card",
+            ".coverage-card",
+            ".area-row",
+            ".area-item",
+
+            ".feature-card",
+            ".trust-card",
+            ".benefit-card",
+
+            ".jr-faq-contact",
+            ".jr-faq-item",
+
+            ".quote-form-panel",
+            ".quote-contact",
+            ".quote-review",
+
+            "[data-jr-box]",
+
+            "article"
+
+        ].join(",");
+
+
+        const ATOMIC_SELECTOR = [
+
+            "h1", "h2", "h3", "h4", "h5", "h6",
+
+            "p",
+            "a",
+            "button",
+            "label",
+            "summary",
+            "small",
+            "svg",
+            "blockquote",
+            "address",
+
+            "input:not([type='hidden'])",
+            "textarea",
+            "select",
+
+            ".eyebrow",
+            ".hero-eyebrow",
+            ".hero-badge",
+            ".section-eyebrow",
+            ".section-kicker",
+
+            ".process-number",
+            ".process-action-note",
+
+            ".work-service-label",
+            ".work-card-meta",
+            ".work-media-type",
+            ".work-card-link",
+            ".work-demo-notice",
+            ".work-empty-icon",
+            ".work-filter",
+            ".work-results",
+
+            ".service-card-badge",
+            ".service-card-category",
+
+            ".area-icon",
+
+            ".jr-faq-eyebrow",
+            ".jr-faq-contact-icon",
+            ".jr-faq-contact-label",
+
+            ".quote-field",
+            ".quote-wizard-header",
+            ".quote-service-fieldset",
+            ".quote-upload-field",
+            ".quote-privacy",
+            ".quote-step-reassurance",
+            ".quote-error-summary",
+
+            "[data-jr-content]"
+
+        ].join(",");
+
+
+        const PROTECTED_SELECTOR = [
+
+            "header",
+            "footer",
+            "script",
+            "style",
+            "noscript",
+            "template",
+
+            "[hidden]",
+            "[data-jr-no-motion]",
+            "[data-jr-whatsapp]",
+
+            ".quote-honeypot",
+
+            "input[type='hidden']"
+
+        ].join(",");
+
+
+        /* ==========================================
+           09. ANIMATION STATE
+           ========================================== */
+
+        const records = new Map();
+
+        const roots = [];
+
+        const animations = new Map();
+
+        let enabled = true;
+
+        let observer = null;
+
+        let processObserver = null;
+
+        let storyTrack = null;
+
+
+        function wait(milliseconds) {
+
+            if (milliseconds <= 0) {
+
+                return Promise.resolve();
+
+            }
+
+            return new Promise(resolve =>
+
+                setTimeout(resolve, milliseconds)
+
+            );
+
+        }
+
+
+        /* ==========================================
+           10. REGISTER ELEMENTS
+           ========================================== */
+
+        function register(element, type, parent) {
+
+            if (records.has(element)) {
+
+                return records.get(element);
+
+            }
+
+            const record = {
+
+                element,
+                type,
+                parent,
+
+                children: [],
+
+                state: "pending",
+
+                section: element.closest("section"),
+
+                promise: null
+
+            };
+
+            records.set(element, record);
+
+            if (parent) {
+
+                parent.children.push(record);
+
+            } else {
+
+                roots.push(record);
+
+            }
+
+            element.classList.remove(
+
+                "jr-v6-pending",
+                "jr-v6-content",
+                "jr-v6-container",
+                "jr-v6-media"
+
+            );
+
+            element.classList.add("jr-v7-pending");
+
+            element.dataset.jrMotion = "pending";
+
+            return record;
+
+        }
+
+
+        /* ==========================================
+           11. BUILD ANIMATION HIERARCHY
+           ========================================== */
+
+        function collect(container, parent = null) {
+
+            for (const element of container.children) {
+
+                if (
+                    element.closest(PROTECTED_SELECTOR)
+                ) continue;
+
+                const style = getComputedStyle(element);
+
+                const rect =
+                    element.getBoundingClientRect();
+
+                if (
+
+                    style.display === "none" ||
+                    style.visibility === "hidden" ||
+                    !rect.width ||
+                    !rect.height
+
+                ) continue;
+
+
+                // Reveal the outer container first.
+
+                if (element.matches(BOX_SELECTOR)) {
+
+                    const record = register(
+
+                        element,
+
+                        "box",
+
+                        parent
+
+                    );
+
+                    collect(element, record);
+
+                    continue;
+
+                }
+
+
+                // Photography uses opacity only.
+
+                if (
+                    element.matches("img, video, picture")
+                ) {
+
+                    register(
+
+                        element,
+
+                        "media",
+
+                        parent
+
+                    );
+
+                    continue;
+
+                }
+
+
+                // Keep functional content together.
+
+                if (element.matches(ATOMIC_SELECTOR)) {
+
+                    register(
+
+                        element,
+
+                        "content",
+
+                        parent
+
+                    );
+
+                    continue;
+
+                }
+
+
+                const nested = element.querySelector(
+
+                    BOX_SELECTOR + "," +
+
+                    ATOMIC_SELECTOR +
+
+                    ",img,video,picture"
+
+                );
+
+
+                const directText = Array.from(
+
+                    element.childNodes
+
+                ).some(node =>
+
+                    node.nodeType === Node.TEXT_NODE &&
+
+                    node.textContent.trim()
+
+                );
+
+
+                if (!nested && directText) {
+
+                    register(
+
+                        element,
+
+                        "content",
+
+                        parent
+
+                    );
+
+                    continue;
+
+                }
+
+
+                collect(element, parent);
+
+            }
+
+        }
+
+
+        /* ==========================================
+           12. COMPLETE ANIMATION
+           ========================================== */
+
+        function finish(record) {
+
+            record.state = "complete";
+
+            record.element.classList.remove(
+
+                "jr-v7-pending",
+
+                "jr-v7-running"
+
+            );
+
+            record.element.dataset.jrMotion = "complete";
+
+            const animation = animations.get(
+                record.element
+            );
+
+            if (animation) {
+
+                animation.cancel();
+
+                animations.delete(record.element);
+
+            }
+
+        }
+
+
+        function revealImmediately(record) {
+
+            finish(record);
+
+            record.children.forEach(
+                revealImmediately
+            );
+
+            if (
+                record.element.matches(".process-card")
+            ) {
+
+                record.element.dataset.jrStoryComplete =
+                    "true";
+
+            }
+
+        }
+
+
+        /* ==========================================
+           13. PLAY AN INDIVIDUAL ANIMATION
+
+           The element stays invisible until
+           its animation is ready to start.
+           ========================================== */
+
+        async function play(record) {
+
+            if (record.promise) {
+
+                return record.promise;
+
+            }
+
+            if (record.state === "complete") return;
+
+
+            record.promise = (async () => {
+
+                if (
+
+                    !enabled ||
+
+                    reducedMotion.matches
+
+                ) {
+
+                    revealImmediately(record);
+
+                    return;
+
+                }
+
+
+                const element = record.element;
+
+                const rect =
+                    element.getBoundingClientRect();
+
+
+                if (
+
+                    rect.bottom <= headerHeight ||
+
+                    element.closest("[hidden]")
+
+                ) {
+
+                    revealImmediately(record);
+
+                    return;
+
+                }
+
+
+                const duration = record.type === "box"
+
+                    ? MOTION.boxDuration
+
+                    : MOTION.contentDuration;
+
+
+                const distance = record.type === "media"
+
+                    ? 0
+
+                    : MOTION.distance;
+
+
+                record.state = "running";
+
+                element.dataset.jrMotion = "running";
+
+
+                // Prevent existing CSS transitions
+                // from competing with the entrance.
+
+                element.classList.add("jr-v7-running");
+
+
+                let animation;
+
+                try {
+
+                    // Prepare the animation before
+                    // removing the invisible state.
+
+                    const keyframes = record.type === "media"
+
+                        ? [
+
+                            { opacity: 0 },
+
+                            { opacity: 1 }
+
+                        ]
+
+                        : [
+
+                            {
+                                opacity: 0,
+                                translate: `0 ${distance}px`
+                            },
+
+                            {
+                                opacity: 1,
+                                translate: "0 0"
+                            }
+
+                        ];
+
+
+                    animation = element.animate(
+
+                        keyframes,
+
+                        {
+
+                            duration,
+
+                            easing: EASING,
+
+                            fill: "both"
+
+                        }
+
+                    );
+
+
+                    animations.set(element, animation);
+
+
+                    // Only reveal once the animation
+                    // has already been prepared.
+
+                    element.classList.remove(
+                        "jr-v7-pending"
+                    );
+
+
+                    await animation.finished;
+
+                } catch (error) {
+
+                    revealImmediately(record);
+
+                    return;
+
+                }
+
+
+                if (record.state === "complete") return;
+
+
+                finish(record);
+
+
+                if (record.children.length) {
+
+                    await wait(MOTION.innerDelay);
+
+
+                    await Promise.all(
+
+                        record.children.map(
+
+                            async (child, index) => {
+
+                                await wait(
+
+                                    Math.min(
+
+                                        index * MOTION.innerStagger,
+
+                                        MOTION.maxStagger
+
+                                    )
+
+                                );
+
+                                await play(child);
+
+                            }
+
+                        )
+
+                    );
+
+                }
+
+
+                // A process card is fully complete
+                // only after all of its children finish.
+
+                if (
+                    element.matches(".process-card")
+                ) {
+
+                    element.dataset.jrStoryComplete =
+                        "true";
+
+                }
+
+            })();
+
+
+            return record.promise;
+
+        }
+
+
+        /* ==========================================
+           14. PROCESS TIMELINE
+           ========================================== */
+
+        const processSection = document.querySelector(
+            "#how-it-works"
+        );
+
+        const processGrid = processSection?.querySelector(
+            ".process-grid"
+        );
+
+        const desktop = window.matchMedia(
+            "(min-width: 901px)"
+        );
+
+        let storyStarted = false;
+
+        let storyFinished = false;
+
+        let processCards = [];
+
+        let processEnding = [];
+
+        const storyRecords = new Set();
+
+
+        /* ==========================================
+           15. PROCESS CONNECTOR CONTROL
+           ========================================== */
+
+        function setLine(progress) {
+
+            if (!storyTrack) return;
+
+            storyTrack.style.setProperty(
+
+                "--jr-line-hidden",
+
+                `${100 - progress}%`
+
+            );
+
+        }
+
+
+        function finishStory() {
+
+            storyFinished = true;
+
+            processObserver?.disconnect();
+
+            processCards.forEach(revealImmediately);
+
+            processEnding.forEach(revealImmediately);
+
+            if (storyTrack) {
+
+                storyTrack.classList.remove(
+                    "jr-story-track"
+                );
+
+                storyTrack.style.removeProperty(
+                    "--jr-line-hidden"
+                );
+
+                storyTrack.style.removeProperty(
+                    "--jr-line-duration"
+                );
+
+            }
+
+        }
+
+
+        function storyShouldStop() {
+
+            return (
+
+                !enabled ||
+
+                storyFinished ||
+
+                reducedMotion.matches ||
+
+                !desktop.matches ||
+
+                (
+
+                    storyTrack &&
+
+                    storyTrack.getBoundingClientRect()
+                        .bottom <= headerHeight
+
+                )
+
+            );
+
+        }
+
+
+        /* ==========================================
+           16. STRICT PROCESS STORY SEQUENCE
+           ========================================== */
+
+        async function playProcessStory() {
+
+            if (storyStarted || storyFinished) return;
+
+            storyStarted = true;
+
+
+            try {
+
+                await wait(MOTION.initialDelay);
+
+
+                for (
+
+                    let index = 0;
+
+                    index < processCards.length;
+
+                    index++
+
+                ) {
+
+
+                    if (storyShouldStop()) {
+
+                        finishStory();
+
+                        return;
+
+                    }
+
+
+                    // Reveal the complete current step.
+
+                    await play(processCards[index]);
+
+
+                    await wait(STORY.pauseAfterStep);
+
+
+                    if (storyShouldStop()) {
+
+                        finishStory();
+
+                        return;
+
+                    }
+
+
+                    // Draw the next connector segment.
+
+                    if (
+                        index < processCards.length - 1
+                    ) {
+
+                        const progress =
+
+                            ((index + 1) /
+                            (processCards.length - 1))
+                            * 100;
+
+
+                        setLine(progress);
+
+
+                        await wait(STORY.lineDuration);
+
+
+                        await wait(STORY.pauseAfterLine);
+
+                    }
+
+                }
+
+
+                await wait(STORY.finalPause);
+
+
+                if (storyShouldStop()) {
+
+                    finishStory();
+
+                    return;
+
+                }
+
+
+                // Reveal the final call to action.
+
+                await Promise.all(
+
+                    processEnding.map(
+
+                        async (record, index) => {
+
+                            await wait(
+                                index * MOTION.stagger
+                            );
+
+                            await play(record);
+
+                        }
+
+                    )
+
+                );
+
+
+                setLine(100);
+
+                storyFinished = true;
+
+
+            } catch (error) {
+
+                console.error(
+
+                    "Process animation:",
+
+                    error
+
+                );
+
+                finishStory();
+
+            }
+
+        }
+
+
+        /* ==========================================
+           17. GLOBAL MOTION SAFETY
+           ========================================== */
+
+        function stopMotion() {
+
+            enabled = false;
+
+            observer?.disconnect();
+
+            processObserver?.disconnect();
+
+
+            records.forEach(record => {
+
+                revealImmediately(record);
+
+            });
+
+
+            finishStory();
+
+
+            root.classList.remove(
+                "jr-motion-ready"
+            );
+
+        }
+
+
+        /* ==========================================
+           18. INITIALISE ANIMATION ENGINE
+           ========================================== */
+
+        try {
+
+            // Register all elements before hiding them.
+
+            sections.forEach(section => {
+
+                collect(section);
+
+            });
+
+
+            // Initialise the exact process timeline.
+
+            if (processGrid && desktop.matches) {
+
+                processCards = Array.from(
+
+                    processGrid.querySelectorAll(
+                        ":scope > .process-card"
+                    )
+
+                ).map(element =>
+
+                    records.get(element)
+
+                ).filter(Boolean);
+
+
+                if (processCards.length === 4) {
+
+                    storyTrack = processGrid;
+
+
+                    processEnding = roots.filter(
+
+                        record => Boolean(
+
+                            record.element.closest(
+                                ".process-action"
+                            )
+
+                        )
+
+                    );
+
+
+                    processCards.forEach(record =>
+
+                        storyRecords.add(record)
+
+                    );
+
+
+                    processEnding.forEach(record =>
+
+                        storyRecords.add(record)
+
+                    );
+
+
+                    storyTrack.classList.add(
+                        "jr-story-track"
+                    );
+
+
+                    storyTrack.style.setProperty(
+
+                        "--jr-line-duration",
+
+                        `${STORY.lineDuration}ms`
+
+                    );
+
+
+                    setLine(0);
+
+                }
+
+            }
+
+
+            // Synchronise connector timing globally.
+
+            root.style.setProperty(
+
+                "--jr-line-duration",
+
+                `${STORY.lineDuration}ms`
+
+            );
+
+
+            // Activate the matching CSS invisible state.
+
+            root.classList.add("jr-motion-ready");
+
+
+            /* Ordinary section observer. */
+
+            observer = new IntersectionObserver(
+
+                entries => {
+
+                    const visible = entries.filter(
+
+                        entry => entry.isIntersecting
+
+                    );
+
+
+                    visible.sort((a, b) =>
+
+                        a.target.compareDocumentPosition(
+                            b.target
+                        ) & Node.DOCUMENT_POSITION_FOLLOWING
+
+                            ? -1
+
+                            : 1
+
+                    );
+
+
+                    const counts = new Map();
+
+
+                    visible.forEach(entry => {
+
+                        const record = records.get(
+                            entry.target
+                        );
+
+
+                        if (
+
+                            !record ||
+
+                            record.state !== "pending"
+
+                        ) return;
+
+
+                        observer.unobserve(
+                            entry.target
+                        );
+
+
+                        record.state = "scheduled";
+
+
+                        const index = counts.get(
+                            record.section
+                        ) || 0;
+
+
+                        counts.set(
+
+                            record.section,
+
+                            index + 1
+
+                        );
+
+
+                        const delay =
+
+                            MOTION.initialDelay +
+
+                            Math.min(
+
+                                index * MOTION.stagger,
+
+                                MOTION.maxStagger
+
+                            );
+
+
+                        setTimeout(() => {
+
+                            play(record).catch(() => {
+
+                                revealImmediately(record);
+
+                            });
+
+                        }, delay);
+
+                    });
+
+                },
+
+                {
+
+                    threshold: 0,
+
+                    rootMargin:
+                        `-${headerHeight}px 0px 0px 0px`
+
+                }
+
+            );
+
+
+            roots.forEach(record => {
+
+                // Process cards have their own controller.
+
+                if (storyRecords.has(record)) return;
+
+
+                const rect = record.element
+                    .getBoundingClientRect();
+
+
+                if (rect.bottom <= headerHeight) {
+
+                    revealImmediately(record);
+
+                    return;
+
+                }
+
+
+                observer.observe(record.element);
+
+            });
+
+
+            /* Dedicated process observer. */
+
+            if (storyTrack) {
+
+                if (
+
+                    storyTrack.getBoundingClientRect()
+                        .bottom <= headerHeight
+
+                ) {
+
+                    finishStory();
+
+                } else {
+
+                    processObserver =
+                        new IntersectionObserver(
+
+                            entries => {
+
+                                if (
+
+                                    entries.some(
+                                        entry =>
+                                            entry.isIntersecting
+                                    )
+
+                                ) {
+
+                                    processObserver.disconnect();
+
+                                    playProcessStory();
+
+                                }
+
+                            },
+
+                            {
+
+                                threshold: 0,
+
+                                rootMargin:
+                                    `-${headerHeight}px 0px 0px 0px`
+
+                            }
+
+                        );
+
+
+                    processObserver.observe(
+                        storyTrack
+                    );
+
+                }
+
+            }
+
+
+        } catch (error) {
+
+            console.error(
+
+                "Jet & Rinse motion:",
+
+                error
+
+            );
+
+            stopMotion();
+
+        }
+
+
+        /* ==========================================
+           19. SCROLL AND RESIZE PROTECTION
+           ========================================== */
+
+        window.addEventListener(
+
+            "scroll",
+
+            () => {
+
+                if (
+
+                    storyTrack &&
+
+                    !storyFinished &&
+
+                    storyTrack.getBoundingClientRect()
+                        .bottom <= headerHeight
+
+                ) {
+
+                    finishStory();
+
+                }
+
+            },
+
+            { passive: true }
+
+        );
+
+
+        desktop.addEventListener?.(
+
+            "change",
+
+            () => {
+
+                if (storyTrack && !desktop.matches) {
+
+                    finishStory();
+
+                }
+
+            }
+
+        );
+
+
+        /* ==========================================
+           20. QUOTE FORM PROTECTION
+           ========================================== */
+
+        const quoteForm =
+            document.getElementById("quote-form");
+
+
+        if (quoteForm) {
+
+            function revealQuote() {
+
+                records.forEach(record => {
+
+                    if (
+
+                        record.element.closest(
+                            ".quote-section"
+                        )
+
+                    ) {
+
+                        revealImmediately(record);
+
+                    }
+
+                });
+
+            }
+
+
+            quoteForm.addEventListener(
+
+                "focusin",
+
+                revealQuote,
+
+                { once: true }
+
+            );
+
+
+            quoteForm.addEventListener(
+
+                "pointerdown",
+
+                revealQuote,
+
+                { once: true }
+
+            );
+
+
+            if (
+
+                quoteForm.querySelector(
+
+                    ".quote-field-error," +
+
+                    ".quote-error-summary:not([hidden])"
+
+                )
+
+            ) {
+
+                revealQuote();
+
+            }
+
+        }
+
+
+        /* ==========================================
+           21. ACCESSIBILITY
+           ========================================== */
+
+        reducedMotion.addEventListener?.(
+
+            "change",
+
+            event => {
+
+                if (event.matches) stopMotion();
+
+            }
+
+        );
+
+
+        document.addEventListener(
+
+            "keydown",
+
+            event => {
+
+                if (event.key === "Tab") {
+
+                    stopMotion();
+
+                }
+
+            }
+
+        );
+
+
+        window.addEventListener(
+
+            "beforeprint",
+
+            stopMotion
+
+        );
+
+    }
+
+
+    /* ==============================================
+       22. INITIALISATION
+       ============================================== */
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            init,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        init();
+
+    }
+
+})();
+
+==================================================
+core/faqs.py
+==================================================
+
+# ==================================================
+# JET & RINSE
+# Frequently Asked Questions
+# ==================================================
+
+FAQS = [
+
+    {
+        "question": "How do I get a free quote?",
+        "answer": (
+            "Simply complete our online quote form or send us "
+            "a few photos on WhatsApp. We'll review your "
+            "requirements and get in touch to discuss your quote."
+        ),
+    },
+
+    {
+        "question": "Which areas do you cover?",
+        "answer": (
+            "We provide exterior cleaning across Hertfordshire, "
+            "Essex and London. If you're unsure whether we cover "
+            "your address, simply send us your postcode."
+        ),
+    },
+
+    {
+        "question": "What types of cleaning do you offer?",
+        "answer": (
+            "We offer roof cleaning, driveway and patio cleaning, "
+            "render cleaning and gutter cleaning. Whether it's "
+            "one area or several, we're happy to discuss your "
+            "requirements."
+        ),
+    },
+
+    {
+        "question": "Can I request more than one service?",
+        "answer": (
+            "Absolutely. Select Multiple services on our "
+            "quote form and tell us which areas of your "
+            "property need attention."
+        ),
+    },
+
+    {
+        "question": "Do I need to provide photographs?",
+        "answer": (
+            "Photographs are optional, but they help us understand "
+            "your property and the work involved. You can upload "
+            "them through our quote form or send them on WhatsApp."
+        ),
+    },
+
+    {
+        "question": "How much will exterior cleaning cost?",
+        "answer": (
+            "Every property is different. We'll provide a quote "
+            "based on your requirements rather than using a "
+            "one-size-fits-all price. Get in touch for a free, "
+            "no-obligation quote."
+        ),
+    },
+
+    {
+        "question": "How do I arrange a cleaning appointment?",
+        "answer": (
+            "Once you're happy with your quote, we'll discuss "
+            "a suitable date and the arrangements for your clean."
+        ),
+    },
+
+    {
+        "question": "How can I contact Jet & Rinse?",
+        "answer": (
+            "Call us on 07949 562102, message us on WhatsApp "
+            "or email info@jetandrinse.co.uk. We're happy "
+            "to discuss your requirements."
+        ),
+    },
+
+]
+
+==================================================
+core/views.py
+==================================================
+
+from django.http import Http404
+from django.shortcuts import render,redirect
+from django.views.decorators.http import require_safe
+from django.conf import settings
+from .services import SERVICES
+from portfolio.services import get_published_posts
+from enquiries.forms import EnquiryForm
+from enquiries.utils import get_initial_service
+from django.http import Http404
+from django.urls import reverse
+from .faqs import FAQS
+
+def render_home(request, quote_form=None):
+
+    if quote_form is None:
+
+        quote_form = EnquiryForm(
+            initial={
+                "service": get_initial_service(
+                    request
+                ),
+            }
+        )
+
+    response = render(
+        request,
+        "website/home.html",
+        {
+            "services": SERVICES,
+
+            "work_posts": get_published_posts(
+                limit=3
+            ),
+
+            "quote_form": quote_form,
+
+            "faqs": FAQS,
+        },
+    )
+
+    response["Cache-Control"] = "no-store"
+
+    return response
+
+
+@require_safe
+def home(request):
+
+    return render_home(request)
+
+
+@require_safe
+def service_detail(request, slug):
+
+    service = next(
+        (
+            item for item in SERVICES
+            if item["slug"] == slug
+        ),
+        None,
+    )
+
+    if service is None:
+        raise Http404("Service not found.")
+
+    related_services = [
+        item for item in SERVICES
+        if item["slug"] != slug
+    ]
+
+    return render(
+        request,
+        "website/service_detail.html",
+        {
+            "service": service,
+            "related_services": related_services,
+        },
+    )
+
+
+@require_safe
+def privacy_policy(request):
+
+    return render(
+        request,
+        "website/privacy_policy.html",
+    )
+
+@require_safe
+def about_preview(request):
+
+    if not settings.DEBUG:
+        raise Http404()
+
+    return render(
+        request,
+        "website/about_preview.html"
+    )
+@require_safe
+def process_preview(request):
+
+    if not settings.DEBUG:
+        raise Http404()
+
+    return render(
+        request,
+        "website/process_preview.html"
+    )
+
+@require_safe
+def coverage_preview(request):
+
+    if not settings.DEBUG:
+        raise Http404()
+
+    return render(
+        request,
+        "website/coverage_preview.html"
+    )
+@require_safe
+def quote_preview(request):
+
+    if not settings.DEBUG:
+        raise Http404()
+
+    quote_form = EnquiryForm(
+        initial={
+            "service": get_initial_service(request)
+        }
+    )
+
+    return render(
+        request,
+        "website/quote_preview.html",
+        {
+            "quote_form": quote_form,
+        },
+    )
+@require_safe
+def quote_success(request):
+
+    reference = request.session.get(
+        "last_enquiry_reference"
+    )
+
+    if not reference:
+
+        return redirect(
+            reverse("core:home") + "#quote"
+        )
+
+    response = render(
+        request,
+        "website/quote_success.html",
+        {
+            "reference": reference,
+        }
+    )
+
+    response["Cache-Control"] = "no-store"
+
+    response["X-Robots-Tag"] = (
+        "noindex, nofollow"
+    )
+
+    return response
+
+
+==================================================
+templates/layouts/base.html
+==================================================
+
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="{% static 'images/favicon.svg' %}"
+    >
+    <title>{% block title %}Jet &amp; Rinse | Exterior Cleaning{% endblock %}</title>
+
+    <meta
+        name="description"
+        content="{% block meta_description %}Professional exterior cleaning across Hertfordshire, Essex and London. Get your free quote from Jet &amp; Rinse.{% endblock %}"
+    >
+
+    <meta
+        name="robots"
+        content="{% block robots %}noindex, nofollow{% endblock %}"
+    >
+
+    <meta
+        name="theme-color"
+        content="#102C3D"
+    >
+
+    {% block extra_meta %}{% endblock %}
+
+
+    <!-- FONT PRELOAD -->
+
+    <link
+        rel="preload"
+        href="{% static 'fonts/manrope.woff2' %}"
+        as="font"
+        type="font/woff2"
+        crossorigin
+    >
+
+
+    <!-- GLOBAL STYLESHEETS -->
+    
+    <link
+        rel="stylesheet"
+        href="{% static 'css/base.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/header.css' %}"
+    >
+    <link
+        rel="stylesheet"
+        href="{% static 'css/footer.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/floating.css' %}"
+    >
+    <!-- GLOBAL DESIGN REFINEMENTS -->
+
+    <link rel="stylesheet"
+        href="{% static 'css/site-polish.css' %}">
+
+
+    <!-- SIGNATURE MOTION -->
+
+    <link rel="stylesheet"
+        href="{% static 'css/motion.css' %}">
+    {% block extra_css %}{% endblock %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/project-gallery.css' %}"
+    >
+    <link
+        rel="stylesheet"
+        href="{% static 'css/video-player.css' %}"
+    >
+    <!-- GLOBAL SCRIPTS -->
+
+    <script
+        src="{% static 'js/main.js' %}"
+        defer
+    ></script>
+
+    <script
+        src="{% static 'js/navigation.js' %}"
+        defer
+    ></script>
+    <script
+        src="{% static 'js/site-polish.js' %}"
+        defer
+    ></script>
+    <script
+        src="{% static 'js/project-gallery.js' %}"
+        defer
+    ></script>
+    <script
+        src="{% static 'js/video-player.js' %}"
+        defer
+    ></script>
+</head>
+
+
+<body class="{% block body_class %}{% endblock %}">
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
+    {% block header %}
+
+        {% include "components/header.html" %}
+
+    {% endblock %}
+
+
+    <main id="main-content" tabindex="-1">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    {% block footer %}
+
+        {% include "components/footer.html" %}
+
+    {% endblock %}
+
+
+    {% block floating_elements %}
+
+        {% include "components/whatsapp.html" %}
+
+    {% endblock %}
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

@@ -1,4 +1,3 @@
-
 {% extends "layouts/base.html" %}
 {% load static %}
 
@@ -14,6 +13,11 @@
 {% endblock %}
 
 
+{% block body_class %}
+    jr-legal-page
+{% endblock %}
+
+
 {% block extra_css %}
 
     <link
@@ -26,179 +30,718 @@
 
 {% block content %}
 
-<section class="section section-dark legal-hero">
+
+<!-- ==================================================
+     PRIVACY POLICY HERO
+     ================================================== -->
+
+<section
+    class="jr-legal-hero"
+    data-jr-no-motion
+    aria-labelledby="privacy-title"
+>
 
     <div class="container">
 
-        <span class="eyebrow">
-            Your information matters
-        </span>
+        <nav
+            class="jr-legal-breadcrumb"
+            aria-label="Breadcrumb"
+        >
 
-        <h1 class="heading-display">
-            Privacy
-            <span class="text-gradient-light">
-                Policy.
+            <a href="{% url 'core:home' %}">
+                Home
+            </a>
+
+            <span aria-hidden="true">/</span>
+
+            <span aria-current="page">
+                Privacy Policy
             </span>
-        </h1>
 
-        <p class="section-description">
-            How Jet &amp; Rinse Ltd handles your
-            personal information.
-        </p>
+        </nav>
+
+
+        <div class="jr-legal-hero-layout">
+
+            <div class="jr-legal-hero-content">
+
+                <span class="jr-legal-eyebrow">
+                    Your information matters
+                </span>
+
+                <h1 id="privacy-title">
+
+                    Privacy
+                    <span>Policy.</span>
+
+                </h1>
+
+                <p>
+
+                    How Jet &amp; Rinse Ltd collects,
+                    uses and handles your personal information.
+
+                </p>
+
+            </div>
+
+
+            <div class="jr-legal-hero-icon"
+                 aria-hidden="true">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+
+                    <path d="M12 22s8-4 8-11V5
+                             l-8-3-8 3v6
+                             c0 7 8 11 8 11z"/>
+
+                    <path d="m9 12 2 2 4-4"/>
+
+                </svg>
+
+            </div>
+
+        </div>
 
     </div>
 
 </section>
 
 
-<section class="section section-light">
+<!-- ==================================================
+     PRIVACY DOCUMENT
+     ================================================== -->
+
+<div
+    class="jr-legal-main"
+    data-jr-no-motion
+>
 
     <div class="container">
 
-        <article class="legal-document">
-
-            <h2>Who we are</h2>
-
-            <p>
-                {{ business.legal_name }}
-                (company number {{ business.company_number }}),
-                registered office:
-                {{ business.registered_office }}.
-            </p>
-
-            <p>
-                Contact:
-                <a href="mailto:{{ business.email }}">
-                    {{ business.email }}
-                </a>
-                /
-                <a href="tel:{{ business.phone_link }}">
-                    {{ business.phone }}
-                </a>.
-            </p>
+        <div class="jr-legal-layout">
 
 
-            <h2>What we collect</h2>
+            <!-- ======================================
+                 CONTENTS SIDEBAR
+                 ====================================== -->
 
-            <p>
-                When you request a quote or book a job,
-                we collect your name, phone number,
-                email, address or postcode, details
-                of the work and any photos you send us.
-            </p>
+            <aside class="jr-legal-sidebar">
 
-
-            <h2>Why we use it</h2>
-
-            <ul>
-
-                <li>
-                    To give you a quote and arrange
-                    and carry out your job.
-                </li>
-
-                <li>
-                    To contact you about your booking,
-                    invoices and payments.
-                </li>
-
-                <li>
-                    To keep business and tax records.
-                </li>
-
-            </ul>
-
-            <p>
-                We only use your details for these reasons.
-                We do not sell your information or use it
-                for marketing without your permission.
-            </p>
-
-
-            <h2>Who we share it with</h2>
-
-            <p>
-                Only trusted services we need to run
-                the business, such as our website host,
-                email provider and payment provider.
-                They only use your data to provide
-                their service to us.
-            </p>
-
-
-            <h2>How long we keep it</h2>
-
-            <ul>
-
-                <li>
-                    Quote requests that don't go ahead:
-                    up to 12 months.
-                </li>
-
-                <li>
-                    Customer and job records:
-                    up to 6 years
-                    (required for tax and accounts).
-                </li>
-
-            </ul>
-
-
-            <h2>Photos</h2>
-
-            <p>
-                We take before and after photos of our work.
-                We will only post them online if they
-                don't show your house number or anything
-                that identifies you, or if you've agreed.
-            </p>
-
-
-            <h2>Your rights</h2>
-
-            <p>
-                You can ask to see, correct or delete
-                the information we hold about you,
-                or object to how we use it.
-            </p>
-
-            <p>
-                Email
-                <a href="mailto:{{ business.email }}">
-                    {{ business.email }}
-                </a>.
-                If you're unhappy, you can complain to
-                the Information Commissioner's Office
-                at
-                <a
-                    href="https://ico.org.uk/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <nav
+                    class="jr-legal-navigation"
+                    aria-label="Privacy policy contents"
                 >
-                    ico.org.uk
-                </a>.
-            </p>
+
+                    <div class="jr-legal-nav-heading">
+
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            aria-hidden="true"
+                        >
+
+                            <path d="M8 6h12M8 12h12M8 18h12"/>
+
+                            <path d="M4 6h.01M4 12h.01M4 18h.01"/>
+
+                        </svg>
+
+                        On this page
+
+                    </div>
+
+                    <ol class="jr-legal-nav-list">
+
+                        <li>
+                            <a href="#who-we-are">
+                                <span>01</span>
+                                Who we are
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#what-we-collect">
+                                <span>02</span>
+                                What we collect
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#why-we-use-it">
+                                <span>03</span>
+                                Why we use it
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#information-sharing">
+                                <span>04</span>
+                                Who we share it with
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#data-retention">
+                                <span>05</span>
+                                How long we keep it
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#photographs">
+                                <span>06</span>
+                                Photos
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#your-rights">
+                                <span>07</span>
+                                Your rights
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#cookies">
+                                <span>08</span>
+                                Cookies
+                            </a>
+                        </li>
+
+                    </ol>
+
+                </nav>
 
 
-            <h2>Cookies</h2>
+                <!-- CONTACT PANEL -->
 
-            <p>
-                Our website uses basic cookies to
-                work properly. We may introduce
-                optional analytics cookies to understand
-                how visitors use the site.
-            </p>
+                <div class="jr-legal-help">
 
-            <p>
-                Optional analytics will only be activated
-                after the appropriate consent controls
-                have been implemented.
-            </p>
+                    <div class="jr-legal-help-icon">
 
-        </article>
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="14"
+                                rx="2"
+                            />
+
+                            <path d="m3 7 9 6 9-6"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>
+                        Privacy questions?
+                    </h3>
+
+                    <p>
+                        Get in touch if you have questions
+                        about your personal information.
+                    </p>
+
+                    {% if business.email_url %}
+
+                        <a
+                            href="{{ business.email_url }}"
+                            class="jr-legal-help-link"
+                        >
+
+                            Email us
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    {% endif %}
+
+                    {% if business.phone_url %}
+
+                        <a
+                            href="{{ business.phone_url }}"
+                            class="jr-legal-help-phone"
+                        >
+
+                            {{ business.phone }}
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </aside>
+
+
+            <!-- ======================================
+                 MAIN POLICY CONTENT
+                 ====================================== -->
+
+            <article class="jr-legal-document">
+
+                <div class="jr-legal-document-heading">
+
+                    <span class="jr-legal-document-label">
+
+                        JET &amp; RINSE LTD
+
+                    </span>
+
+                    <h2>
+                        Your privacy, explained.
+                    </h2>
+
+                    <p>
+                        Information about how we collect,
+                        use and handle your personal data.
+                    </p>
+
+                </div>
+
+
+                <!-- 01 — WHO WE ARE -->
+
+                <section
+                    class="jr-legal-section"
+                    id="who-we-are"
+                >
+
+                    <div class="jr-legal-section-heading">
+
+                        <span class="jr-legal-number">01</span>
+
+                        <h2>Who we are</h2>
+
+                    </div>
+
+                    <div class="jr-legal-section-content">
+
+                        <p>
+
+                            {{ business.legal_name }}
+                            (company number
+                            {{ business.company_number }}),
+                            registered office:
+                            {{ business.registered_office }}.
+
+                        </p>
+
+                        <div class="jr-legal-company-contact">
+
+                            {% if business.email_url %}
+
+                                <div>
+
+                                    <span>Email address</span>
+
+                                    <a href="{{ business.email_url }}">
+
+                                        {{ business.email }}
+
+                                    </a>
+
+                                </div>
+
+                            {% endif %}
+
+                            {% if business.phone_url %}
+
+                                <div>
+
+                                    <span>Telephone</span>
+
+                                    <a href="{{ business.phone_url }}">
+
+                                        {{ business.phone }}
+
+                                    </a>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 02 — INFORMATION COLLECTED -->
+
+                <section
+                    class="jr-legal-section"
+                    id="what-we-collect"
+                >
+
+                    <div class="jr-legal-section-heading">
+
+                        <span class="jr-legal-number">02</span>
+
+                        <h2>What we collect</h2>
+
+                    </div>
+
+                    <div class="jr-legal-section-content">
+
+                        <p>
+
+                            When you request a quote or book a job,
+                            we collect your name, phone number,
+                            email, address or postcode, details
+                            of the work and any photos you send us.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 03 — USE OF INFORMATION -->
+
+                <section
+                    class="jr-legal-section"
+                    id="why-we-use-it"
+                >
+
+                    <div class="jr-legal-section-heading">
+
+                        <span class="jr-legal-number">03</span>
+
+                        <h2>Why we use it</h2>
+
+                    </div>
+
+                    <div class="jr-legal-section-content">
+
+                        <ul class="jr-legal-list">
+
+                            <li>
+                                To give you a quote and arrange
+                                and carry out your job.
+                            </li>
+
+                            <li>
+                                To contact you about your booking,
+                                invoices and payments.
+                            </li>
+
+                            <li>
+                                To keep business and tax records.
+                            </li>
+
+                        </ul>
+
+                        <p>
+
+                            We only use your details for these reasons.
+                            We do not sell your information or use it
+                            for marketing without your permission.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 04 — INFORMATION SHARING -->
+
+                <section
+                    class="jr-legal-section"
+                    id="information-sharing"
+                >
+
+                    <div class="jr-legal-section-heading">
+
+                        <span class="jr-legal-number">04</span>
+
+                        <h2>Who we share it with</h2>
+
+                    </div>
+
+                    <div class="jr-legal-section-content">
+
+                        <p>
+
+                            Only trusted services we need to run
+                            the business, such as our website host,
+                            email provider and payment provider.
+                            They only use your data to provide
+                            their service to us.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 05 — DATA RETENTION -->
+
+                <section
+                    class="jr-legal-section"
+                    id="data-retention"
+                >
+
+                    <div class="jr-legal-section-heading">
+
+                        <span class="jr-legal-number">05</span>
+
+                        <h2>How long we keep it</h2>
+
+                    </div>
+
+                    <div class="jr-legal-section-content">
+
+                        <div class="jr-legal-retention-grid">
+
+                            <div class="jr-legal-retention-card">
+
+                                <span>
+                                    Unsuccessful quote requests
+                                </span>
+
+                                <strong>
+                                    12 months
+                                </strong>
+
+                                <p>
+                                    Up to 12 months for quote
+                                    requests that don't go ahead.
+                                </p>
+
+                            </div>
+
+                            <div class="jr-legal-retention-card">
+
+                                <span>
+                                    Customer and job records
+                                </span>
+
+                                <strong>
+                                    6 years
+                                </strong>
+
+                                <p>
+                                    Up to 6 years,
+                                    required for tax and accounts.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 06 — PHOTOGRAPHY -->
+
+                <section
+                    class="jr-legal-section"
+                    id="photographs"
+                >
+
+                    <div class="jr-legal-section-heading">
+
+                        <span class="jr-legal-number">06</span>
+
+                        <h2>Photos</h2>
+
+                    </div>
+
+                    <div class="jr-legal-section-content">
+
+                        <p>
+
+                            We take before and after photos
+                            of our work. We will only post them
+                            online if they don't show your house
+                            number or anything that identifies you,
+                            or if you've agreed.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 07 — CUSTOMER RIGHTS -->
+
+                <section
+                    class="jr-legal-section"
+                    id="your-rights"
+                >
+
+                    <div class="jr-legal-section-heading">
+
+                        <span class="jr-legal-number">07</span>
+
+                        <h2>Your rights</h2>
+
+                    </div>
+
+                    <div class="jr-legal-section-content">
+
+                        <p>
+
+                            You can ask to see, correct or delete
+                            the information we hold about you,
+                            or object to how we use it.
+
+                        </p>
+
+                        <p>
+
+                            {% if business.email_url %}
+
+                                Email
+
+                                <a href="{{ business.email_url }}">
+
+                                    {{ business.email }}
+
+                                </a>.
+
+                            {% endif %}
+
+                            If you're unhappy, you can complain
+                            to the Information Commissioner's
+                            Office at
+
+                            <a
+                                href="https://ico.org.uk/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+
+                                ico.org.uk
+
+                            </a>.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 08 — COOKIES -->
+
+                <section
+                    class="jr-legal-section"
+                    id="cookies"
+                >
+
+                    <div class="jr-legal-section-heading">
+
+                        <span class="jr-legal-number">08</span>
+
+                        <h2>Cookies</h2>
+
+                    </div>
+
+                    <div class="jr-legal-section-content">
+
+                        <p>
+
+                            Our website uses basic cookies
+                            to work properly. We may introduce
+                            optional analytics cookies to understand
+                            how visitors use the site.
+
+                        </p>
+
+                        <div class="jr-legal-notice">
+
+                            <svg
+                                width="21"
+                                height="21"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                            >
+
+                                <circle cx="12" cy="12" r="9"/>
+
+                                <path d="M12 11v5M12 7h.01"/>
+
+                            </svg>
+
+                            <p>
+
+                                Optional analytics will only
+                                be activated after the appropriate
+                                consent controls have been
+                                implemented.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DOCUMENT FOOTER -->
+
+                <div class="jr-legal-document-footer">
+
+                    <span>
+                        {{ business.legal_name }}
+                        · Privacy Policy
+                    </span>
+
+                    <a href="#privacy-title">
+
+                        Back to top
+
+                        <span aria-hidden="true">↑</span>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
 
     </div>
 
-</section>
+</div>
+
 
 {% endblock %}

@@ -1,0 +1,432 @@
+﻿
+==================================================
+templates/layouts/base.html
+==================================================
+
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="{% static 'images/favicon.svg' %}"
+    >
+    <title>{% block title %}Jet &amp; Rinse | Exterior Cleaning{% endblock %}</title>
+
+    <meta
+        name="description"
+        content="{% block meta_description %}Professional exterior cleaning across Hertfordshire, Essex and London. Get your free quote from Jet &amp; Rinse.{% endblock %}"
+    >
+
+    <meta
+        name="robots"
+        content="{% block robots %}noindex, nofollow{% endblock %}"
+    >
+
+    <meta
+        name="theme-color"
+        content="#102C3D"
+    >
+
+    {% block extra_meta %}{% endblock %}
+
+
+    <!-- FONT PRELOAD -->
+
+    <link
+        rel="preload"
+        href="{% static 'fonts/manrope.woff2' %}"
+        as="font"
+        type="font/woff2"
+        crossorigin
+    >
+
+
+    <!-- GLOBAL STYLESHEETS -->
+    
+    <link
+        rel="stylesheet"
+        href="{% static 'css/base.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/header.css' %}"
+    >
+    <link
+        rel="stylesheet"
+        href="{% static 'css/footer.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/floating.css' %}"
+    >
+    <!-- GLOBAL DESIGN REFINEMENTS -->
+
+    <link rel="stylesheet"
+        href="{% static 'css/site-polish.css' %}">
+
+
+    <!-- SIGNATURE MOTION -->
+
+    <link rel="stylesheet"
+        href="{% static 'css/motion.css' %}">
+    {% block extra_css %}{% endblock %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/project-gallery.css' %}"
+    >
+    <link
+        rel="stylesheet"
+        href="{% static 'css/video-player.css' %}"
+    >
+    <!-- GLOBAL SCRIPTS -->
+
+    <script
+        src="{% static 'js/main.js' %}"
+        defer
+    ></script>
+
+    <script
+        src="{% static 'js/navigation.js' %}"
+        defer
+    ></script>
+    <script
+        src="{% static 'js/site-polish.js' %}"
+        defer
+    ></script>
+    <script
+        src="{% static 'js/project-gallery.js' %}"
+        defer
+    ></script>
+    <script
+        src="{% static 'js/video-player.js' %}"
+        defer
+    ></script>
+</head>
+
+
+<body class="{% block body_class %}{% endblock %}">
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
+    {% block header %}
+
+        {% include "components/header.html" %}
+
+    {% endblock %}
+
+
+    <main id="main-content" tabindex="-1">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    {% block footer %}
+
+        {% include "components/footer.html" %}
+
+    {% endblock %}
+
+
+    {% block floating_elements %}
+
+        {% include "components/whatsapp.html" %}
+
+    {% endblock %}
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>
+
+==================================================
+templates/website/home.html
+==================================================
+
+
+{% extends "layouts/base.html" %}
+{% load static %}
+
+
+{% block title %}
+Exterior Cleaning in Hertfordshire, Essex &amp; London | Jet &amp; Rinse
+{% endblock %}
+
+
+{% block meta_description %}
+Professional roof, driveway, patio, render and gutter cleaning across Hertfordshire, Essex and London. Get a free quote from Jet &amp; Rinse.
+{% endblock %}
+
+
+{% block body_class %}
+homepage
+{% endblock %}
+
+
+{% block extra_css %}
+
+    {{ block.super }}
+
+    <link rel="stylesheet"
+          href="{% static 'css/home.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/services.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/portfolio.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/process.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/reviews.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/areas.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/faq.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/quote.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+    {% include "components/home/hero.html" %}
+
+    {% include "components/home/trust.html" %}
+
+    {% include "components/home/services.html" %}
+
+    {% include "components/home/about.html" %}
+
+    {% include "components/home/our_work.html" %}
+
+    {% include "components/home/process.html" %}
+
+    {% include "components/home/reviews.html" %}
+
+    {% include "components/home/areas.html" %}
+
+    {% include "components/home/faq.html" %}
+
+    {% include "components/home/quote.html" %}
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+    {{ block.super }}
+
+    <script
+        src="{% static 'js/faq.js' %}"
+        defer>
+    </script>
+
+    <script
+        src="{% static 'js/quote.js' %}"
+        defer>
+    </script>
+
+    <script
+        src="{% static 'js/quote-wizard.js' %}"
+        defer>
+    </script>
+
+{% endblock %}
+
+
+==================================================
+config/settings.py
+==================================================
+
+
+> config\settings.py:28:DEBUG = (
+  config\settings.py:29:    not IS_RENDER
+  config\settings.py:30:    and os.getenv(
+> config\settings.py:31:        "DJANGO_DEBUG", "False"
+  config\settings.py:32:    ).lower() == "true"
+  config\settings.py:33:)
+  config\settings.py:34:
+  config\settings.py:35:
+  config\settings.py:36:ALLOWED_HOSTS = [
+> config\settings.py:85:    "django.contrib.staticfiles",
+  config\settings.py:86:    "django.contrib.sitemaps",
+  config\settings.py:87:
+  config\settings.py:88:    # Jet & Rinse applications
+  config\settings.py:89:
+  config\settings.py:90:    "core.apps.CoreConfig",
+> config\settings.py:102:# 04. MIDDLEWARE
+  config\settings.py:103:# ==================================================
+  config\settings.py:104:
+> config\settings.py:105:MIDDLEWARE = [
+> config\settings.py:106:    "django.middleware.security.SecurityMiddleware",
+> config\settings.py:107:    "whitenoise.middleware.WhiteNoiseMiddleware",
+> config\settings.py:108:    "django.contrib.sessions.middleware.SessionMiddleware",
+> config\settings.py:109:    "django.middleware.common.CommonMiddleware",
+> config\settings.py:110:    "django.middleware.csrf.CsrfViewMiddleware",
+> config\settings.py:111:    "django.contrib.auth.middleware.AuthenticationMiddleware",
+> config\settings.py:112:    "django.contrib.messages.middleware.MessageMiddleware",
+> config\settings.py:113:    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+  config\settings.py:114:]
+  config\settings.py:115:
+  config\settings.py:116:if PREVIEW_MODE:
+> config\settings.py:117:    MIDDLEWARE.insert(
+  config\settings.py:118:        2,
+> config\settings.py:119:        "config.middleware.PreviewMiddleware"
+  config\settings.py:120:    )
+  config\settings.py:121:
+  config\settings.py:122:
+  config\settings.py:123:# Preview protection
+  config\settings.py:124:
+> config\settings.py:127:    MIDDLEWARE.insert(
+  config\settings.py:128:        1,
+> config\settings.py:129:        "config.middleware.PreviewMiddleware"
+  config\settings.py:130:    )
+  config\settings.py:131:
+  config\settings.py:132:
+  config\settings.py:133:# ==================================================
+  config\settings.py:134:# 05. URL AND APPLICATION CONFIGURATION
+> config\settings.py:254:# 10. STATIC FILES
+  config\settings.py:255:# ==================================================
+  config\settings.py:256:
+> config\settings.py:257:STATIC_URL = "/static/"
+  config\settings.py:258:
+> config\settings.py:259:STATICFILES_DIRS = [
+> config\settings.py:260:    BASE_DIR / "static",
+  config\settings.py:261:]
+  config\settings.py:262:
+> config\settings.py:263:STATIC_ROOT = BASE_DIR / "staticfiles"
+  config\settings.py:264:
+  config\settings.py:265:
+> config\settings.py:266:STORAGES = {
+  config\settings.py:267:
+  config\settings.py:268:    "default": {
+  config\settings.py:269:
+  config\settings.py:270:        "BACKEND": (
+  config\settings.py:271:            "django.core.files.storage.FileSystemStorage"
+> config\settings.py:276:    "staticfiles": {
+  config\settings.py:277:
+  config\settings.py:278:        "BACKEND": (
+> config\settings.py:279:            "django.contrib.staticfiles.storage.StaticFilesStorage"
+> config\settings.py:280:            if DEBUG
+> config\settings.py:281:            else "whitenoise.storage.CompressedStaticFilesStorage"
+  config\settings.py:282:        ),
+  config\settings.py:283:
+  config\settings.py:284:    },
+  config\settings.py:285:
+  config\settings.py:286:}
+
+
+
+
+==================================================
+requirements.txt
+==================================================
+
+Django>=5.2,<5.3
+Pillow
+python-dotenv
+gunicorn
+whitenoise
+
+==================================================
+build.sh
+==================================================
+
+
+#!/usr/bin/env bash
+
+set -o errexit
+
+echo "Installing project dependencies..."
+
+python -m pip install -r requirements.txt
+
+echo "Collecting static files..."
+
+python manage.py collectstatic --noinput
+
+echo "Build completed successfully."
+
+
+==================================================
+CSS FILES AND SIZES
+==================================================
+
+
+FullName                                                                               Length
+--------                                                                               ------
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\areas.css                   5811
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\base.css                   10435
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\faq.css                    11839
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\floating.css                1967
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\footer.css                  6087
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\header.css                  6616
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\home.css                   15124
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\inner-pages.css            44877
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\legal.css                  21112
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\motion.css                 23048
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\portfolio.css               7817
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\process.css                13490
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\project-gallery.css         7757
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\quote-success.css           8524
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\quote.css                  23744
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\reviews.css                 3538
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\services.css                4950
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\site-polish.css            23276
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\video-player.css           13766
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\cms\auth.css                9149
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\cms\business-settings.css  15013
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\cms\dashboard.css          18494
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\cms\enquiries.css          23534
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\cms\media-library.css      12369
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\css\cms\portfolio.css          10481
+
+
+
+
+==================================================
+JAVASCRIPT FILES AND SIZES
+==================================================
+
+
+FullName                                                                       Length
+--------                                                                       ------
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\js\faq.js               1081
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\js\main.js               154
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\js\navigation.js        2365
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\js\project-gallery.js   7028
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\js\quote-success.js     1370
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\js\quote-wizard.js     21574
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\js\quote.js            11663
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\js\site-polish.js      41975
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\js\video-player.js     17290
+C:\Users\Saud Juwale\OneDrive\Documents\Jet&Rinse\static\js\work-filters.js     10149
+
+
+

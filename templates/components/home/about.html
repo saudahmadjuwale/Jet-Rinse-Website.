@@ -18,25 +18,28 @@
             <div class="about-image">
 
                 <img
-                    src="{% static 'images/about/about-large.png' %}"
+                    src="{% static 'images/about/about-large.webp' %}"
 
                     srcset="
-                        {% static 'images/about/about-small.png' %} 600w,
-                        {% static 'images/about/about-large.png' %} 1000w
+                        {% static 'images/about/about-small.webp' %} 480w,
+                        {% static 'images/about/about-medium.webp' %} 720w,
+                        {% static 'images/about/about-large.webp' %} 1000w
                     "
 
                     sizes="
-                        (max-width: 768px) 100vw,
+                        (max-width: 768px) 90vw,
+                        (max-width: 1024px) 45vw,
                         550px
                     "
 
-                    alt="Illustration of professional exterior cleaning"
+                    alt="Professional exterior property cleaning"
 
                     width="1000"
                     height="1250"
 
                     loading="lazy"
                     decoding="async"
+                    fetchpriority="low"
                 >
 
                 <div class="about-image-overlay"></div>

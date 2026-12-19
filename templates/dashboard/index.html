@@ -1,0 +1,1261 @@
+{% extends "layouts/cms_base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block breadcrumb %}Overview{% endblock %}
+
+{% block content %}
+
+
+<section class="cms-page-heading">
+
+    <div>
+
+        <span class="cms-eyebrow">
+            BUSINESS OVERVIEW
+        </span>
+
+        <h1>
+
+            Welcome back,
+            {{ request.user.first_name|default:request.user.username }}.
+
+        </h1>
+
+        <p>
+
+            Here's your Jet &amp; Rinse business workspace.
+
+        </p>
+
+    </div>
+
+    <a href="{% url 'cms_portfolio:create' %}"
+       class="cms-btn cms-btn-primary">
+
+        + Create post
+
+    </a>
+
+</section>
+
+
+<!-- BUSINESS STATISTICS -->
+
+<section class="cms-stat-grid">
+
+    <article class="cms-stat-card">
+
+        <div class="cms-stat-top">
+
+            <span>Total enquiries</span>
+
+            <div class="cms-stat-icon cms-icon-blue">
+
+                <svg viewBox="0 0 24 24">
+
+                    <rect x="3" y="5"
+                          width="18" height="14"
+                          rx="2"/>
+
+                    <path d="m3 6 9 7 9-7"/>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+        <strong class="cms-stat-value">
+
+            {{ total_enquiries }}
+
+        </strong>
+
+        <span class="cms-stat-description">
+
+            {{ new_enquiries }} new enquiries
+
+        </span>
+
+        <a href="{% url 'cms_enquiries:list' %}"
+           class="db-link">
+
+            Manage enquiries ↗
+
+        </a>
+
+    </article>
+
+
+    <article class="cms-stat-card">
+
+        <div class="cms-stat-top">
+
+            <span>Booked enquiries</span>
+
+            <div class="cms-stat-icon cms-icon-green">
+
+                <svg viewBox="0 0 24 24">
+
+                    <rect x="3" y="5"
+                          width="18" height="16"
+                          rx="2"/>
+
+                    <path d="M7 3v4M17 3v4M3 10h18"/>
+
+                    <path d="m8 15 3 3 5-6"/>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+        <strong class="cms-stat-value">
+
+            {{ booked_enquiries }}
+
+        </strong>
+
+        <span class="cms-stat-description">
+
+            {{ quoted_enquiries }} enquiries currently quoted
+
+        </span>
+
+        <a href="{% url 'cms_enquiries:list' %}?status=booked"
+           class="db-link">
+
+            View bookings ↗
+
+        </a>
+
+    </article>
+
+
+    <article class="cms-stat-card">
+
+        <div class="cms-stat-top">
+
+            <span>Published projects</span>
+
+            <div class="cms-stat-icon cms-icon-amber">
+
+                <svg viewBox="0 0 24 24">
+
+                    <rect x="3" y="3"
+                          width="18" height="18"
+                          rx="2"/>
+
+                    <circle cx="8" cy="8" r="2"/>
+
+                    <path d="m3 17 5-5 4 4 5-6 4 5"/>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+        <strong class="cms-stat-value">
+
+            {{ published_posts }}
+
+        </strong>
+
+        <span class="cms-stat-description">
+
+            {{ draft_posts }} unpublished drafts
+
+        </span>
+
+        <a href="{% url 'cms_portfolio:list' %}"
+           class="db-link">
+
+            Manage projects ↗
+
+        </a>
+
+    </article>
+
+
+    <article class="cms-stat-card">
+
+        <div class="cms-stat-top">
+
+            <span>Media storage</span>
+
+            <div class="cms-stat-icon cms-icon-purple">
+
+                <svg viewBox="0 0 24 24">
+
+                    <ellipse cx="12" cy="5"
+                             rx="8" ry="3"/>
+
+                    <path d="M4 5v14c0 4 16 4 16 0V5"/>
+
+                    <path d="M4 12c0 4 16 4 16 0"/>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+        <strong class="cms-stat-value">
+
+            {{ media_size }}
+
+        </strong>
+
+        <span class="cms-stat-description">
+
+            {{ media_count }} stored files
+
+        </span>
+
+        <a href="{% url 'media_manager:library' %}"
+           class="db-link">
+
+            Manage storage ↗
+
+        </a>
+
+    </article>
+
+</section>
+
+
+<!-- FOLLOW-UP SUMMARY -->
+
+<section class="db-follow-up-summary">
+
+    <div>
+
+        <span class="cms-eyebrow">
+            YOUR NEXT ACTIONS
+        </span>
+
+        <h2>Stay on top of your enquiries.</h2>
+
+        <p>
+
+            Keep track of customer follow-ups
+            and outstanding actions.
+
+        </p>
+
+    </div>
+
+    <div class="db-follow-up-numbers">
+
+        <div>
+
+            <strong>{{ new_enquiries }}</strong>
+
+            <span>New enquiries</span>
+
+        </div>
+
+        <div>
+
+            <strong>{{ today_follow_ups }}</strong>
+
+            <span>Due today</span>
+
+        </div>
+
+        <div>
+
+            <strong
+                {% if overdue_enquiries %}
+                    class="db-overdue"
+                {% endif %}
+            >
+
+                {{ overdue_enquiries }}
+
+            </strong>
+
+            <span>Overdue</span>
+
+        </div>
+
+    </div>
+
+    <a href="{% url 'cms_enquiries:list' %}"
+       class="cms-btn cms-btn-primary">
+
+        Open enquiries ↗
+
+    </a>
+
+</section>
+
+
+<div class="cms-dashboard-grid">
+
+
+    <!-- RECENT ENQUIRIES -->
+
+    <section class="cms-panel">
+
+        <header class="cms-panel-heading">
+
+            <div>
+
+                <h2>Recent enquiries</h2>
+
+                <p>
+                    Latest customer quote requests.
+                </p>
+
+            </div>
+
+            <a href="{% url 'cms_enquiries:list' %}"
+               class="db-link">
+
+                View all ↗
+
+            </a>
+
+        </header>
+
+
+        {% if recent_enquiries %}
+
+            <div class="db-record-list">
+
+                {% for enquiry in recent_enquiries %}
+
+                    <a
+                        href="{% url 'cms_enquiries:detail' enquiry.pk %}"
+                        class="db-record"
+                    >
+
+                        <div class="db-avatar">
+
+                            {{ enquiry.full_name|slice:":1"|upper }}
+
+                        </div>
+
+                        <div class="db-record-info">
+
+                            <strong>
+
+                                {{ enquiry.full_name }}
+
+                            </strong>
+
+                            <span>
+
+                                {{ enquiry.get_service_display }}
+
+                            </span>
+
+                            <small>
+
+                                {{ enquiry.created_at|date:"d M Y, H:i" }}
+
+                            </small>
+
+                        </div>
+
+                        <span class="db-status status-{{ enquiry.status }}">
+
+                            {{ enquiry.get_status_display }}
+
+                        </span>
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="cms-empty-state">
+
+                <div class="cms-empty-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect x="3" y="5"
+                              width="18" height="14"
+                              rx="2"/>
+
+                        <path d="m3 6 9 7 9-7"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>No customer enquiries yet.</h3>
+
+                <p>
+
+                    New quote requests submitted
+                    through the website will appear here.
+
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <section class="cms-panel">
+
+        <header class="cms-panel-heading">
+
+            <div>
+
+                <h2>Quick actions</h2>
+
+                <p>Common business tasks.</p>
+
+            </div>
+
+        </header>
+
+        <div class="cms-quick-actions">
+
+            <a href="{% url 'cms_portfolio:create' %}"
+               class="cms-action cms-action-primary">
+
+                <span class="cms-action-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M12 5v14M5 12h14"/>
+
+                    </svg>
+
+                </span>
+
+                <span>
+
+                    <strong>Create a post</strong>
+
+                    <small>Add new completed work</small>
+
+                </span>
+
+                <span>&rsaquo;</span>
+
+            </a>
+
+
+            <a href="{% url 'cms_enquiries:list' %}"
+               class="cms-action">
+
+                <span class="cms-action-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect x="3" y="5"
+                              width="18" height="14"
+                              rx="2"/>
+
+                        <path d="m3 6 9 7 9-7"/>
+
+                    </svg>
+
+                </span>
+
+                <span>
+
+                    <strong>Manage enquiries</strong>
+
+                    <small>Review customer quote requests</small>
+
+                </span>
+
+                <span>&rsaquo;</span>
+
+            </a>
+
+
+            <a href="{% url 'cms_portfolio:list' %}"
+               class="cms-action">
+
+                <span class="cms-action-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect x="3" y="3"
+                              width="18" height="18"
+                              rx="2"/>
+
+                        <circle cx="8" cy="8" r="2"/>
+
+                        <path d="m3 17 5-5 4 4 5-6 4 5"/>
+
+                    </svg>
+
+                </span>
+
+                <span>
+
+                    <strong>Manage portfolio</strong>
+
+                    <small>Edit projects and their media</small>
+
+                </span>
+
+                <span>&rsaquo;</span>
+
+            </a>
+
+
+            <a href="{% url 'media_manager:library' %}"
+               class="cms-action">
+
+                <span class="cms-action-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M3 7h18v14H3z"/>
+
+                        <path d="M7 7V3h10v4"/>
+
+                    </svg>
+
+                </span>
+
+                <span>
+
+                    <strong>Manage media</strong>
+
+                    <small>Browse files and monitor storage</small>
+
+                </span>
+
+                <span>&rsaquo;</span>
+
+            </a>
+
+
+            <a href="{% url 'core:home' %}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="cms-action">
+
+                <span class="cms-action-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M14 3h7v7"/>
+
+                        <path d="m21 3-11 11"/>
+
+                        <path d="M21 14v7H3V3h7"/>
+
+                    </svg>
+
+                </span>
+
+                <span>
+
+                    <strong>View website</strong>
+
+                    <small>Open customer-facing website</small>
+
+                </span>
+
+                <span>&rsaquo;</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- UPCOMING FOLLOW-UPS -->
+
+    <section class="cms-panel">
+
+        <header class="cms-panel-heading">
+
+            <div>
+
+                <h2>Customer follow-ups</h2>
+
+                <p>Scheduled and outstanding actions.</p>
+
+            </div>
+
+            <a href="{% url 'cms_enquiries:list' %}"
+               class="db-link">
+
+                View enquiries ↗
+
+            </a>
+
+        </header>
+
+        {% if upcoming_follow_ups %}
+
+            <div class="db-record-list">
+
+                {% for enquiry in upcoming_follow_ups %}
+
+                    <a
+                        href="{% url 'cms_enquiries:detail' enquiry.pk %}"
+                        class="db-record"
+                    >
+
+                        <div class="db-calendar">
+
+                            <strong>
+
+                                {{ enquiry.follow_up_date|date:"d" }}
+
+                            </strong>
+
+                            <span>
+
+                                {{ enquiry.follow_up_date|date:"M" }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="db-record-info">
+
+                            <strong>
+
+                                {{ enquiry.full_name }}
+
+                            </strong>
+
+                            <span>
+
+                                {{ enquiry.get_service_display }}
+
+                            </span>
+
+                            <small>
+
+                                {{ enquiry.get_status_display }}
+
+                            </small>
+
+                        </div>
+
+                        {% if enquiry.follow_up_date < today %}
+
+                            <span class="db-status db-late-status">
+
+                                Overdue
+
+                            </span>
+
+                        {% elif enquiry.follow_up_date == today %}
+
+                            <span class="db-status status-new">
+
+                                Today
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="db-status">
+
+                                Upcoming
+
+                            </span>
+
+                        {% endif %}
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="cms-empty-state">
+
+                <div class="cms-empty-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect x="3" y="5"
+                              width="18" height="16"
+                              rx="2"/>
+
+                        <path d="M7 3v4M17 3v4M3 10h18"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>No scheduled follow-ups.</h3>
+
+                <p>
+
+                    Set a follow-up date when managing
+                    an individual enquiry.
+
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- MEDIA OVERVIEW -->
+
+    <section class="cms-panel">
+
+        <header class="cms-panel-heading">
+
+            <div>
+
+                <h2>Media overview</h2>
+
+                <p>Your uploaded content.</p>
+
+            </div>
+
+            <a href="{% url 'media_manager:library' %}"
+               class="db-link">
+
+                View library ↗
+
+            </a>
+
+        </header>
+
+        <dl class="cms-information-list">
+
+            <div>
+
+                <dt>Project photographs</dt>
+
+                <dd>{{ portfolio_photo_count }}</dd>
+
+            </div>
+
+            <div>
+
+                <dt>Project videos</dt>
+
+                <dd>{{ portfolio_video_count }}</dd>
+
+            </div>
+
+            <div>
+
+                <dt>Private attachments</dt>
+
+                <dd>{{ private_attachment_count }}</dd>
+
+            </div>
+
+            <div>
+
+                <dt>Total files</dt>
+
+                <dd>{{ media_count }}</dd>
+
+            </div>
+
+            <div>
+
+                <dt>Recorded storage</dt>
+
+                <dd>{{ media_size }}</dd>
+
+            </div>
+
+        </dl>
+
+        <div class="db-panel-footer">
+
+            <a href="{% url 'media_manager:storage_health' %}"
+               class="cms-btn cms-btn-secondary">
+
+                Check storage health
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECENT PORTFOLIO POSTS -->
+
+    <section class="cms-panel">
+
+        <header class="cms-panel-heading">
+
+            <div>
+
+                <h2>Recent portfolio posts</h2>
+
+                <p>Your latest completed projects.</p>
+
+            </div>
+
+            <a href="{% url 'cms_portfolio:list' %}"
+               class="db-link">
+
+                View all ↗
+
+            </a>
+
+        </header>
+
+        {% if recent_posts %}
+
+            <div class="db-record-list">
+
+                {% for post in recent_posts %}
+
+                    <a
+                        href="{% url 'cms_portfolio:edit' post.pk %}"
+                        class="db-record"
+                    >
+
+                        <div class="db-thumbnail">
+
+                            {% with cover=post.cover_media %}
+
+                                {% if cover and cover.media_type == 'image' %}
+
+                                    <img
+                                        src="{% url 'portfolio:serve_media' cover.pk %}"
+                                        alt="{{ post.title }}"
+                                        loading="lazy"
+                                    >
+
+                                {% else %}
+
+                                    <svg viewBox="0 0 24 24">
+
+                                        <path d="M8 5v14l11-7z"/>
+
+                                    </svg>
+
+                                {% endif %}
+
+                            {% endwith %}
+
+                        </div>
+
+                        <div class="db-record-info">
+
+                            <strong>{{ post.title }}</strong>
+
+                            <span>
+
+                                {{ post.get_category_display }}
+
+                            </span>
+
+                            <small>
+
+                                Updated {{ post.updated_at|date:"d M Y" }}
+
+                            </small>
+
+                        </div>
+
+                        <span class="db-status status-{{ post.status }}">
+
+                            {{ post.get_status_display }}
+
+                        </span>
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="cms-empty-state">
+
+                <h3>No portfolio posts yet.</h3>
+
+                <p>
+
+                    Create your first completed project
+                    to showcase on the website.
+
+                </p>
+
+                <a href="{% url 'cms_portfolio:create' %}"
+                   class="cms-btn cms-btn-primary">
+
+                    + Create project
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- WORKSPACE INFORMATION -->
+
+    <section class="cms-panel">
+
+        <header class="cms-panel-heading">
+
+            <div>
+
+                <h2>Workspace information</h2>
+
+                <p>Your current business account.</p>
+
+            </div>
+
+        </header>
+
+        <dl class="cms-information-list">
+
+            <div>
+
+                <dt>Business</dt>
+
+                <dd>Jet &amp; Rinse Ltd</dd>
+
+            </div>
+
+            <div>
+
+                <dt>Signed in as</dt>
+
+                <dd>{{ request.user.username }}</dd>
+
+            </div>
+
+            <div>
+
+                <dt>Access level</dt>
+
+                <dd>Business owner</dd>
+
+            </div>
+
+            <div>
+
+                <dt>Completed enquiries</dt>
+
+                <dd>{{ completed_enquiries }}</dd>
+
+            </div>
+
+            <div>
+
+                <dt>Account status</dt>
+
+                <dd class="cms-status-active">
+
+                    Active
+
+                </dd>
+
+            </div>
+
+        </dl>
+
+    </section>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+.db-link {
+    color: var(--cms-blue);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.db-link:hover {
+    text-decoration: underline;
+}
+
+.cms-stat-value {
+    overflow-wrap: anywhere;
+}
+
+.db-follow-up-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 26px;
+    margin-bottom: 25px;
+    border: 1px solid #d5e7f3;
+    border-radius: var(--cms-radius-md);
+    background: linear-gradient(
+        120deg,
+        #e8f3fc,
+        #f5faff
+    );
+}
+
+.db-follow-up-summary h2 {
+    margin: 8px 0;
+    color: var(--cms-navy);
+    font-size: 20px;
+}
+
+.db-follow-up-summary p {
+    margin: 0;
+    color: var(--cms-muted);
+    font-size: 12px;
+}
+
+.db-follow-up-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+}
+
+.db-follow-up-numbers > div {
+    display: grid;
+    gap: 6px;
+}
+
+.db-follow-up-numbers strong {
+    color: var(--cms-navy);
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.db-follow-up-numbers span {
+    color: var(--cms-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.db-overdue {
+    color: #b52c2c !important;
+}
+
+.db-record-list {
+    display: grid;
+    padding: 0 22px;
+}
+
+.db-record {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--cms-border);
+}
+
+.db-record:last-child {
+    border-bottom: none;
+}
+
+.db-record:hover {
+    background: #f7fbff;
+}
+
+.db-avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e8f3fc;
+    color: var(--cms-blue);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.db-record-info {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+}
+
+.db-record-info strong {
+    color: var(--cms-navy);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.db-record-info span {
+    color: var(--cms-muted);
+    font-size: 11px;
+}
+
+.db-record-info small {
+    color: var(--cms-muted);
+    font-size: 10px;
+}
+
+.db-thumbnail {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 62px;
+    height: 52px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #edf5fc;
+    color: var(--cms-blue);
+}
+
+.db-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.db-thumbnail svg {
+    width: 23px;
+    height: 23px;
+}
+
+.db-calendar {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+    width: 46px;
+    height: 49px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background: #edf5fc;
+    color: var(--cms-blue);
+}
+
+.db-calendar strong {
+    font-size: 17px;
+}
+
+.db-calendar span {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.db-status {
+    display: inline-flex;
+    width: max-content;
+    flex-shrink: 0;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #edf1f5;
+    color: #526c80;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.db-status.status-new {
+    background: #e8f3fc;
+    color: #126cad;
+}
+
+.db-status.status-contacted {
+    background: #e8f3f5;
+    color: #36768d;
+}
+
+.db-status.status-quoted,
+.db-status.status-draft {
+    background: #fff2d7;
+    color: #916312;
+}
+
+.db-status.status-booked {
+    background: #f0ecfb;
+    color: #7858bd;
+}
+
+.db-status.status-completed,
+.db-status.status-published {
+    background: #e7f5ed;
+    color: #23774e;
+}
+
+.db-status.db-late-status {
+    background: #fff1f1;
+    color: #a12626;
+}
+
+.db-panel-footer {
+    padding: 17px 22px;
+    border-top: 1px solid var(--cms-border);
+}
+
+@media (max-width: 600px) {
+
+    .db-follow-up-summary {
+        padding: 20px;
+    }
+
+    .db-follow-up-numbers {
+        gap: 18px;
+    }
+
+    .db-follow-up-summary > a {
+        width: 100%;
+    }
+
+    .db-record-list {
+        padding: 0 14px;
+    }
+
+    .db-record {
+        gap: 8px;
+    }
+
+    .db-avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .db-thumbnail {
+        width: 48px;
+        height: 44px;
+    }
+
+    .db-record-info strong {
+        font-size: 12px;
+    }
+
+    .db-status {
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

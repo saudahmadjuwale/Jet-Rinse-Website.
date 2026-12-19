@@ -1,11 +1,6 @@
 /* ==================================================
    JET & RINSE LTD
-   SIGNATURE MOTION SYSTEM — V7.1
-
-   Compatible with site-polish.js V7.1
-
-   Entrance timings are controlled by JavaScript.
-   Interaction timings are controlled by this file.
+   CENTRALISED MOTION SYSTEM — V7.2
    ================================================== */
 
 
@@ -56,12 +51,6 @@
 
 /* ==================================================
    03. INITIAL INVISIBLE STATE
-
-   IMPORTANT:
-
-   These classes must match site-polish.js.
-
-   V7 uses jr-v7-pending, not jr-v6-pending.
    ================================================== */
 
 html.jr-motion-ready .jr-v7-pending {
@@ -80,10 +69,7 @@ html.jr-motion-ready .jr-v7-pending {
 
 
 /* ==================================================
-   04. ACTIVE ENTRANCE STATE
-
-   Prevent competing CSS transitions while
-   JavaScript controls opacity and movement.
+   04. ACTIVE ANIMATION STATE
    ================================================== */
 
 html.jr-motion-ready .jr-v7-running {
@@ -323,11 +309,11 @@ html.jr-motion-ready .jr-v7-running {
     transition:
 
         transform
-        650ms
+        var(--jr-work-card-duration)
         var(--jr-interaction-ease),
 
         box-shadow
-        650ms
+        var(--jr-work-card-duration)
         var(--jr-interaction-ease),
 
         border-color
@@ -440,11 +426,6 @@ html.jr-motion-ready .jr-v7-running {
 
 /* ==================================================
    12. CONNECTED PROCESS STORY — DESKTOP
-
-   The complete line starts invisible.
-
-   JavaScript reveals one segment only after
-   the preceding process card has finished.
    ================================================== */
 
 @media (min-width: 901px) {
@@ -485,7 +466,7 @@ html.jr-motion-ready .jr-v7-running {
 
 
 /* ==================================================
-   13. SMOOTH PROCESS ICON INTERACTIONS
+   13. PROCESS ICON INTERACTIONS
    ================================================== */
 
 .process-section .process-icon {
@@ -528,8 +509,6 @@ html.jr-motion-ready .jr-v7-running {
 
     }
 
-
-    /* Wait for the card and its nested content. */
 
     html.jr-motion-ready
     .process-card[data-jr-story-complete="true"]::after {
@@ -576,9 +555,6 @@ html.jr-motion-ready .jr-v7-running {
 
 }
 
-
-/* Hide the decorative overlay while
-   the photograph is waiting to appear. */
 
 html.jr-motion-ready
 .work-card-image:has(
@@ -958,12 +934,274 @@ html.jr-motion-ready
 
 
 /* ==================================================
-   22. REDUCED MOTION SUPPORT
+   22. HOMEPAGE OUR WORK BACKGROUND
+   ================================================== */
+
+body.homepage [data-jr-kind="work"] {
+
+    background-color: #edf5fc;
+
+    background-image:
+
+        radial-gradient(
+
+            ellipse at 85% 20%,
+
+            rgba(53, 160, 251, 0.055),
+
+            transparent 55%
+
+        ),
+
+        linear-gradient(
+
+            180deg,
+
+            #edf5fc 0%,
+
+            #f4f9fd 45%,
+
+            #e4eff8 80%,
+
+            #dcebf6 100%
+
+        );
+
+}
+
+
+/* ==================================================
+   23. DEDICATED PAGE INTERACTIONS
+   ================================================== */
+
+:is(
+    .jr-service-page,
+    .jr-work-page,
+    .jr-project-page
+) :is(
+
+    .jr-service-feature,
+
+    .jr-service-step,
+
+    .jr-inner-contact,
+
+    .jr-work-filter-panel,
+
+    .jr-project-info-card,
+
+    .jr-project-contact-card,
+
+    .jr-project-explore
+
+) {
+
+    transition:
+
+        border-color
+        500ms
+        var(--jr-interaction-ease),
+
+        box-shadow
+        650ms
+        var(--jr-interaction-ease);
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    .jr-service-page
+    :is(
+        .jr-service-feature,
+        .jr-service-step
+    ):hover {
+
+        border-color: rgba(53, 160, 251, 0.35);
+
+        box-shadow:
+
+            0 10px 25px rgba(16, 44, 61, 0.07);
+
+    }
+
+}
+
+
+/* DEDICATED PAGE LINK INTERACTIONS */
+
+:is(
+    .jr-project-back-link,
+    .jr-inner-contact-phone,
+    .jr-project-contact-phone
+) {
+
+    transition:
+
+        color
+        450ms
+        var(--jr-interaction-ease),
+
+        background-color
+        450ms
+        var(--jr-interaction-ease),
+
+        border-color
+        450ms
+        var(--jr-interaction-ease);
+
+}
+
+
+/* ==================================================
+   24. OUR WORK HERO IMAGE PROTECTION
+   ================================================== */
+
+/*
+   The image and overlay must retain their
+   existing dimensions throughout animation.
+*/
+
+.jr-work-page .jr-work-panel-image {
+
+    transform: none !important;
+
+    transition: none !important;
+
+}
+
+
+.jr-work-page .jr-work-panel-overlay {
+
+    animation: none !important;
+
+    transition: none !important;
+
+    pointer-events: none;
+
+}
+
+
+/*
+   Prevent the gradient from appearing before
+   the background photograph.
+*/
+
+html.jr-motion-ready
+.jr-work-page
+.jr-work-hero-panel:has(
+    .jr-work-panel-image.jr-v7-pending
+)
+.jr-work-panel-overlay {
+
+    visibility: hidden;
+
+}
+
+
+/* ==================================================
+   25. INTERACTIVE GALLERY PROTECTION
+   ================================================== */
+
+/*
+   The gallery reveals as one complete unit.
+
+   Its internal controls remain managed by
+   project-gallery.js and video-player.js.
+*/
+
+[data-project-gallery] img {
+
+    transform: none !important;
+
+    transition: none !important;
+
+}
+
+
+.work-card:hover
+.work-card-image
+[data-project-gallery] img {
+
+    transform: none !important;
+
+}
+
+
+.work-card-image:has(
+    [data-project-gallery]
+)::after {
+
+    display: none !important;
+
+}
+
+
+[data-project-gallery].jr-v7-running {
+
+    pointer-events: none;
+
+}
+
+
+[data-project-gallery] [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==================================================
+   26. PRIVACY POLICY PROTECTION
+   ================================================== */
+
+body.jr-legal-page #main-content,
+
+body.jr-legal-page #main-content *,
+
+body.jr-legal-page #main-content *::before,
+
+body.jr-legal-page #main-content *::after {
+
+    animation: none !important;
+
+    transition: none !important;
+
+}
+
+
+html.jr-motion-ready
+body.jr-legal-page
+#main-content
+.jr-v7-pending {
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+    pointer-events: auto !important;
+
+}
+
+
+/* Preserve smooth anchor navigation. */
+
+html:has(body.jr-legal-page) {
+
+    scroll-behavior: smooth;
+
+}
+
+
+/* ==================================================
+   27. REDUCED MOTION SUPPORT
    ================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-    html {
+    html,
+
+    html:has(body.jr-legal-page) {
 
         scroll-behavior: auto !important;
 
@@ -1022,7 +1260,17 @@ html.jr-motion-ready
         .quote-progress-fill,
         .jr-faq-toggle,
         .jr-faq-toggle-vertical,
-        .jr-motion-nav
+        .jr-motion-nav,
+        .jr-service-feature,
+        .jr-service-step,
+        .jr-inner-contact,
+        .jr-work-filter-panel,
+        .jr-project-info-card,
+        .jr-project-contact-card,
+        .jr-project-explore,
+        .jr-project-back-link,
+        .jr-inner-contact-phone,
+        .jr-project-contact-phone
     ),
 
     .work-card-image img,
@@ -1075,48 +1323,18 @@ html.jr-motion-ready
 
     }
 
-}
 
+    .jr-work-panel-overlay {
 
-/* ==================================================
-   23. OUR WORK — STORYTELLING GRADIENT
-   ================================================== */
+        visibility: visible !important;
 
-body.homepage [data-jr-kind="work"] {
-
-    background-color: #edf5fc;
-
-    background-image:
-
-        radial-gradient(
-
-            ellipse at 85% 20%,
-
-            rgba(53, 160, 251, 0.055),
-
-            transparent 55%
-
-        ),
-
-        linear-gradient(
-
-            180deg,
-
-            #edf5fc 0%,
-
-            #f4f9fd 45%,
-
-            #e4eff8 80%,
-
-            #dcebf6 100%
-
-        );
+    }
 
 }
 
 
 /* ==================================================
-   24. PRINT PROTECTION
+   28. PRINT PROTECTION
    ================================================== */
 
 @media print {
@@ -1148,9 +1366,7 @@ body.homepage [data-jr-kind="work"] {
 
 
 /* ==================================================
-   25. FINAL ANIMATION CONFLICT PROTECTION
-
-   Keep this block at the end of the stylesheet.
+   29. FINAL ANIMATION CONFLICT PROTECTION
    ================================================== */
 
 html.jr-motion-ready .jr-v7-pending {
@@ -1175,6 +1391,19 @@ html.jr-motion-ready .jr-v7-running {
 }
 
 
+html.jr-motion-ready
+body.jr-legal-page
+.jr-v7-pending {
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+    pointer-events: auto !important;
+
+}
+
+
 @media (prefers-reduced-motion: reduce), print {
 
     html.jr-motion-ready .jr-v7-pending {
@@ -1183,11 +1412,152 @@ html.jr-motion-ready .jr-v7-running {
 
         visibility: visible !important;
 
+        pointer-events: auto !important;
+
     }
 
 }
 
 
 /* ==================================================
-   END — SIGNATURE MOTION SYSTEM V7.1
+   END — CENTRALISED MOTION SYSTEM V7.2
    ================================================== */
+   /* ==================================================
+   30. MOBILE NAVIGATION PROTECTION
+   ================================================== */
+
+@media (max-width: 1000px) {
+
+    /* Never display desktop animated underlines. */
+
+    .site-header .main-navigation .nav-link::after,
+
+    .site-header .main-navigation a.jr-motion-nav::after {
+
+        display: none !important;
+
+        content: none !important;
+
+        transform: none !important;
+
+    }
+
+
+    /* Clean mobile navigation links. */
+
+    .site-header .main-navigation .nav-link {
+
+        display: flex;
+
+        align-items: center;
+
+        min-height: 46px;
+
+        padding: 12px 14px;
+
+        border: none;
+
+        border-radius: 8px;
+
+        background: transparent;
+
+        color: #102c3d;
+
+        transition:
+
+            background-color 180ms ease,
+
+            color 180ms ease;
+
+    }
+
+
+    /* Highlight only the active navigation item. */
+
+    .site-header .main-navigation .nav-link:is(
+        .active,
+        .is-active,
+        [aria-current]
+    ) {
+
+        background: #eaf5ff;
+
+        color: #126cad;
+
+    }
+
+
+    /* Prevent excessive CTA movement. */
+
+    .site-header .main-navigation .btn:hover,
+
+    .site-header .main-navigation .btn:active {
+
+        transform: none !important;
+
+    }
+
+}
+
+
+/* Mobile menu hover for mouse-enabled devices. */
+
+@media (max-width: 1000px)
+       and (hover: hover)
+       and (pointer: fine) {
+
+    .site-header .main-navigation .nav-link:hover {
+
+        background: #f0f7fc;
+
+        color: #126cad;
+
+    }
+
+}
+
+
+/* Accessibility protection. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .site-header .main-navigation .nav-link {
+
+        transition: none !important;
+
+    }
+
+}
+/* ==================================================
+   31. V7.3 — CRITICAL HERO RENDERING
+   ================================================== */
+
+/*
+   Keep critical homepage content visible.
+
+   Prevent previous animation rules from
+   delaying the initial hero render.
+*/
+
+body.homepage
+[data-jr-kind="hero"]
+:is(h1, img, picture) {
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+    animation: none !important;
+
+}
+
+
+/* Preserve normal photograph rendering. */
+
+body.homepage
+[data-jr-kind="hero"]
+:is(img, picture) {
+
+    transition: none !important;
+
+}

@@ -1,0 +1,178 @@
+{% if slides %}
+
+<div
+    class="jr-project-gallery"
+    data-project-gallery
+    data-jr-content
+    role="region"
+    aria-label="{{ title }} media gallery"
+>
+
+    <div class="jr-gallery-stage">
+
+        {% for slide in slides %}
+
+            <div
+                class="jr-gallery-slide"
+                data-gallery-slide
+                {% if not forloop.first %}hidden{% endif %}
+                role="group"
+                aria-label="Slide {{ forloop.counter }} of {{ slides|length }}"
+            >
+
+                <!-- BEFORE AND AFTER -->
+
+                {% if slide.kind == 'comparison' %}
+
+                    <div
+                        class="jr-compare"
+                        data-compare
+                    >
+
+                        <img
+                            class="jr-compare-after"
+                            src="{% url 'portfolio:serve_media' slide.after.pk %}"
+                            alt="{{ title }} after cleaning"
+                            loading="lazy"
+                            decoding="async"
+                        >
+
+                        <img
+                            class="jr-compare-before"
+                            src="{% url 'portfolio:serve_media' slide.before.pk %}"
+                            alt="{{ title }} before cleaning"
+                            loading="lazy"
+                            decoding="async"
+                        >
+
+                        <span
+                            class="jr-compare-label jr-label-before"
+                        >
+                            Before
+                        </span>
+
+                        <span
+                            class="jr-compare-label jr-label-after"
+                        >
+                            After
+                        </span>
+
+                        <div
+                            class="jr-compare-divider"
+                            aria-hidden="true"
+                        >
+
+                            <span class="jr-compare-handle">
+
+                                ‹ ›
+
+                            </span>
+
+                        </div>
+
+                        <input
+                            class="jr-compare-range"
+                            type="range"
+                            min="0"
+                            max="100"
+                            value="50"
+                            step="1"
+                            aria-label="Before and after comparison"
+                        >
+
+                    </div>
+
+
+                <!-- ADDITIONAL PHOTOGRAPH -->
+
+                {% elif slide.kind == 'image' %}
+
+                    <img
+                        class="jr-gallery-photo"
+                        src="{% url 'portfolio:serve_media' slide.media.pk %}"
+                        alt="{{ title }} — project photograph {{ forloop.counter }}"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+
+                <!-- CUSTOM VIDEO PLAYER -->
+
+                {% elif slide.kind == 'video' %}
+
+                    {% include "components/video_player.html" with media=slide.media title=title only %}
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- GALLERY NAVIGATION -->
+
+    {% if slides|length > 1 %}
+
+        <div class="jr-gallery-controls">
+
+            <button
+                type="button"
+                class="jr-gallery-arrow"
+                data-gallery-prev
+                aria-label="Previous slide"
+                disabled
+            >
+
+                ‹
+
+            </button>
+
+
+            <div class="jr-gallery-indicators">
+
+                {% for slide in slides %}
+
+                    <button
+                        type="button"
+                        class="jr-gallery-dot{% if forloop.first %} is-active{% endif %}"
+                        data-gallery-dot="{{ forloop.counter0 }}"
+                        aria-label="Go to slide {{ forloop.counter }}"
+                        aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                    ></button>
+
+                {% endfor %}
+
+            </div>
+
+
+            <span
+                class="jr-gallery-counter"
+                data-gallery-counter
+                aria-live="polite"
+            >
+
+                1 / {{ slides|length }}
+
+            </span>
+
+
+            <button
+                type="button"
+                class="jr-gallery-arrow"
+                data-gallery-next
+                aria-label="Next slide"
+            >
+
+                ›
+
+            </button>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endif %}

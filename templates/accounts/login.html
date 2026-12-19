@@ -1,0 +1,287 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="robots"
+        content="noindex, nofollow"
+    >
+
+    <title>Owner Login | Jet &amp; Rinse</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/cms/auth.css' %}"
+    >
+
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-layout">
+
+        <!-- Business branding -->
+
+        <aside class="auth-brand-panel">
+
+            <a
+                href="{% url 'core:home' %}"
+                class="auth-brand"
+            >
+
+                <img
+                    src="{% static 'images/logo/Jet & Rinse_01.svg' %}"
+                    alt="Jet &amp; Rinse"
+                    class="auth-logo"
+                >
+
+                <span class="auth-brand-label">
+                    BUSINESS WORKSPACE
+                </span>
+
+            </a>
+
+
+            <div class="auth-brand-content">
+
+                <span class="auth-eyebrow">
+                    YOUR BUSINESS. YOUR CONTROL.
+                </span>
+
+                <h1>
+                    A fresh start.
+                    <span>Every day.</span>
+                </h1>
+
+                <p>
+                    Manage your projects, customer enquiries
+                    and website from one secure workspace.
+                </p>
+
+            </div>
+
+
+            <div class="auth-brand-footer">
+
+                <span>
+                    &copy; {% now "Y" %} Jet &amp; Rinse Ltd
+                </span>
+
+                <span class="auth-private-label">
+
+                    <span class="auth-status-dot"></span>
+
+                    Private workspace
+
+                </span>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Login panel -->
+
+        <section class="auth-form-panel">
+
+            <div class="auth-form-container">
+
+                <span class="auth-form-eyebrow">
+                    OWNER ACCESS
+                </span>
+
+                <h2>Welcome back.</h2>
+
+                <p class="auth-description">
+                    Sign in to manage your business.
+                </p>
+
+
+                {% if login_error %}
+
+                    <div
+                        class="auth-error"
+                        role="alert"
+                    >
+
+                        {{ login_error }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <form
+                    method="post"
+                    action="{% url 'accounts:login' %}"
+                    class="auth-form"
+                >
+
+                    {% csrf_token %}
+
+
+                    <div class="auth-field">
+
+                        <label for="{{ form.username.id_for_label }}">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                    </div>
+
+
+                    <div class="auth-field">
+
+                        <label for="{{ form.password.id_for_label }}">
+                            Password
+                        </label>
+
+                        <div class="auth-password-wrapper">
+
+                            {{ form.password }}
+
+                            <button
+                                type="button"
+                                class="auth-password-toggle"
+                                id="password-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <label class="auth-remember">
+
+                        {{ form.remember_me }}
+
+                        <span>Remember me</span>
+
+                    </label>
+
+
+                    <button
+                        type="submit"
+                        class="auth-submit"
+                    >
+
+                        <span>
+                            Sign in to workspace
+                        </span>
+
+                        <span aria-hidden="true">
+                            &rarr;
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <div class="auth-security-note">
+
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true"
+                    >
+
+                        <rect
+                            x="5"
+                            y="10"
+                            width="14"
+                            height="11"
+                            rx="2"
+                        />
+
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                    </svg>
+
+                    Authorised business access only.
+
+                </div>
+
+
+                <a
+                    href="{% url 'core:home' %}"
+                    class="auth-return"
+                >
+
+                    &larr; Return to website
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        const passwordInput = document.getElementById(
+            "{{ form.password.id_for_label }}"
+        );
+
+        const passwordToggle = document.getElementById(
+            "password-toggle"
+        );
+
+        if (passwordInput && passwordToggle) {
+
+            passwordToggle.addEventListener(
+                "click",
+                () => {
+
+                    const visible =
+                        passwordInput.type === "password";
+
+                    passwordInput.type =
+                        visible ? "text" : "password";
+
+                    passwordToggle.textContent =
+                        visible ? "Hide" : "Show";
+
+                    passwordToggle.setAttribute(
+                        "aria-pressed",
+                        String(visible)
+                    );
+
+                    passwordToggle.setAttribute(
+                        "aria-label",
+                        visible
+                            ? "Hide password"
+                            : "Show password"
+                    );
+
+                }
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

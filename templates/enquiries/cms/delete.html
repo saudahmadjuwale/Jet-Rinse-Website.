@@ -1,0 +1,22 @@
+{% extends "layouts/cms_base.html" %}
+{% load static %}
+{% block title %}Delete enquiry{% endblock %}
+{% block breadcrumb %}Enquiries / Delete enquiry{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/cms/enquiries.css' %}">{% endblock %}
+{% block content %}
+<section class="cms-page-heading"><div><span class="cms-eyebrow">CUSTOMER DATA MANAGEMENT</span><h1>Delete enquiry</h1><p>Review the information below before continuing.</p></div><a class="cms-btn cms-btn-secondary" href="{% url 'cms_enquiries:detail' enquiry.pk %}">← Back to enquiry</a></section>
+<section class="cms-panel en-delete-panel">
+    <div class="en-delete-header"><div class="en-delete-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></div><h2>Permanently delete this enquiry?</h2><p>This action cannot be undone through the business workspace.</p></div>
+    <div class="en-panel-body">
+        <dl class="en-information-list"><div><dt>Customer</dt><dd>{{ enquiry.full_name }}</dd></div><div><dt>Reference</dt><dd>{{ enquiry.reference }}</dd></div><div><dt>Requested service</dt><dd>{{ enquiry.get_service_display }}</dd></div><div><dt>Current status</dt><dd>{{ enquiry.get_status_display }}</dd></div><div><dt>Attached photographs</dt><dd>{{ enquiry.photos.count }}</dd></div></dl>
+        <div class="en-delete-warning"><strong>Deletion removes customer information, photographs, quotation details, notes and activity history from the active application.</strong><p>Only delete records when permitted by your retention obligations. Backups may retain copies separately.</p></div>
+        {% if enquiry.status == 'closed' %}
+        <form method="post" class="en-delete-form">{% csrf_token %}{{ form.non_field_errors }}{% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+            <div class="en-field">{{ form.reference.label_tag }}<strong class="en-confirmation-reference">{{ enquiry.reference }}</strong>{{ form.reference }}{{ form.reference.errors }}</div>
+            <div><label for="{{ form.confirm.id_for_label }}">{{ form.confirm }} {{ form.confirm.label }}</label>{{ form.confirm.errors }}</div>
+            <div class="en-delete-actions"><a class="cms-btn cms-btn-secondary" href="{% url 'cms_enquiries:detail' enquiry.pk %}">Cancel</a><button type="submit" class="en-danger-button">Permanently delete enquiry</button></div>
+        </form>
+        {% else %}<div class="en-delete-warning">Close this enquiry before permanently deleting it.</div><a class="cms-btn cms-btn-secondary" href="{% url 'cms_enquiries:detail' enquiry.pk %}">Return to enquiry</a>{% endif %}
+    </div>
+</section>
+{% endblock %}

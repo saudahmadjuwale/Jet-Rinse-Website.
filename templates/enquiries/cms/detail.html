@@ -1,0 +1,83 @@
+{% extends "layouts/cms_base.html" %}
+{% load static %}
+{% block title %}Enquiry {{ enquiry.reference }}{% endblock %}
+{% block breadcrumb %}Enquiries / {{ enquiry.reference }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/cms/enquiries.css' %}">{% endblock %}
+{% block content %}
+<section class="cms-page-heading">
+    <div><span class="cms-eyebrow">CUSTOMER ENQUIRY</span><h1>{{ enquiry.full_name }}</h1><p>{{ enquiry.reference }} · Received {{ enquiry.created_at|date:"d M Y, H:i" }}</p></div>
+    <div class="en-heading-actions"><span class="en-status status-{{ enquiry.status }}">{{ enquiry.get_status_display }}</span><a class="cms-btn cms-btn-secondary" href="{% url 'cms_enquiries:list' %}">← All enquiries</a></div>
+</section>
+<div class="en-detail-grid">
+    <div class="en-detail-main">
+        <section class="cms-panel">
+            <header class="cms-panel-heading"><div><span class="en-section-label">CUSTOMER PROFILE</span><h2>Contact information</h2><p>Information supplied by the customer.</p></div><div class="en-customer-avatar">{{ enquiry.full_name|slice:":1"|upper }}</div></header>
+            <div class="en-panel-body">
+                <dl class="en-customer-grid">
+                    <div><dt>Full name</dt><dd>{{ enquiry.full_name }}</dd></div>
+                    <div><dt>Phone number</dt><dd>{{ enquiry.phone }}</dd></div>
+                    <div><dt>Email address</dt><dd>{{ enquiry.email }}</dd></div>
+                    <div><dt>Postcode</dt><dd>{{ enquiry.postcode|upper }}</dd></div>
+                </dl>
+                <div class="en-contact-actions">
+                    {% if contact_links.telephone %}<a class="en-contact-button" href="{{ contact_links.telephone }}">Call customer</a>{% endif %}
+                    <a class="en-contact-button" href="mailto:{{ enquiry.email }}">Send email</a>
+                    {% if contact_links.whatsapp %}<a class="en-contact-button en-contact-whatsapp" href="{{ contact_links.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>{% endif %}
+                </div>
+                <p class="en-help">Contact buttons open your device's communication applications. Record the outcome in the activity notes.</p>
+            </div>
+        </section>
+        <section class="cms-panel">
+            <header class="cms-panel-heading"><div><span class="en-section-label">ORIGINAL REQUEST</span><h2>Service requirements</h2><p>Details submitted through the website.</p></div></header>
+            <div class="en-panel-body">
+                <div class="en-service-card"><span>Requested service</span><strong>{{ enquiry.get_service_display }}</strong></div>
+                <div class="en-original-message"><h3>Customer message</h3><div class="en-message-text">{{ enquiry.message|default:"No additional message was provided."|linebreaksbr }}</div></div>
+                <div class="en-original-meta"><div><span>Received</span><strong>{{ enquiry.created_at|date:"d F Y, H:i" }}</strong></div><div><span>Privacy acknowledgement</span><strong>{% if enquiry.privacy_acknowledged_at %}{{ enquiry.privacy_acknowledged_at|date:"d M Y, H:i" }}{% else %}Not recorded{% endif %}</strong></div></div>
+            </div>
+        </section>
+        <section class="cms-panel">
+            <header class="cms-panel-heading"><div><span class="en-section-label">PRIVATE ATTACHMENTS</span><h2>Customer photographs</h2><p>Photographs supplied with the enquiry.</p></div><span class="en-count">{{ photos|length }}</span></header>
+            <div class="en-panel-body">
+                {% if photos %}<div class="en-photo-grid">
+                    {% for photo in photos %}<article class="en-photo-card"><a class="en-photo-preview" href="{% url 'media_manager:enquiry_photo' photo.pk %}" target="_blank" rel="noopener noreferrer"><img src="{% url 'media_manager:enquiry_photo' photo.pk %}" alt="Customer photograph {{ forloop.counter }}" loading="lazy"><span class="en-photo-expand" aria-hidden="true">↗</span></a><div class="en-photo-info"><strong title="{{ photo.original_filename }}">{{ photo.original_filename }}</strong><span>{{ photo.width }} × {{ photo.height }} px</span><small>{{ photo.file_size|filesizeformat }}</small></div></article>{% endfor %}
+                </div>{% else %}<div class="en-empty"><h3>No photographs attached</h3><p>The customer did not upload any photographs.</p></div>{% endif %}
+                <div class="en-private-note">Customer photographs are private and are not displayed on the public website.</div>
+            </div>
+        </section>
+        <section class="cms-panel">
+            <header class="cms-panel-heading"><div><span class="en-section-label">ENQUIRY HISTORY</span><h2>Activity timeline</h2><p>Track updates and communication notes.</p></div></header>
+            <div class="en-panel-body"><div class="en-timeline">
+                {% for activity in activity_page %}<article class="en-timeline-item"><div class="en-timeline-marker"></div><div class="en-timeline-content"><div class="en-timeline-heading"><strong>{{ activity.get_action_display }}</strong><time>{{ activity.created_at|date:"d M Y, H:i" }}</time></div><p>{{ activity.description|linebreaksbr }}</p>{% if activity.previous_value or activity.new_value %}<div class="en-activity-change"><span>{{ activity.previous_value|default:"Not set" }}</span><span aria-hidden="true">→</span><strong>{{ activity.new_value|default:"Not set" }}</strong></div>{% endif %}<small>{{ activity.performed_by.username|default:"Workspace activity" }}</small></div></article>{% empty %}<p class="en-help">No management activity has been recorded yet.</p>{% endfor %}
+                {% if not activity_page.has_next %}<article class="en-timeline-item"><div class="en-timeline-marker en-marker-original"></div><div class="en-timeline-content"><div class="en-timeline-heading"><strong>Enquiry received</strong><time>{{ enquiry.created_at|date:"d M Y, H:i" }}</time></div><p>Customer submitted a request through the public website.</p><small>Website submission</small></div></article>{% endif %}
+            </div>
+            {% if activity_page.paginator.num_pages > 1 %}<nav class="en-pagination" aria-label="Activity history pages">{% if activity_page.has_previous %}<a class="cms-btn cms-btn-secondary" href="?activity_page={{ activity_page.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ activity_page.number }} of {{ activity_page.paginator.num_pages }}</span>{% if activity_page.has_next %}<a class="cms-btn cms-btn-secondary" href="?activity_page={{ activity_page.next_page_number }}">Next →</a>{% endif %}</nav>{% endif %}
+            </div>
+        </section>
+    </div>
+    <aside class="en-detail-sidebar">
+        <section class="cms-panel">
+            <header class="cms-panel-heading"><div><span class="en-section-label">MANAGEMENT</span><h2>Manage enquiry</h2><p>Update the customer's progress.</p></div></header>
+            <form method="post" action="{% url 'cms_enquiries:update' enquiry.pk %}" class="en-panel-body">
+                {% csrf_token %}
+                <div class="en-current-status"><span>Current status</span><strong class="en-status status-{{ enquiry.status }}">{{ enquiry.get_status_display }}</strong></div>
+                {{ management_form.non_field_errors }}
+                {% for hidden in management_form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+                {% for field in management_form.visible_fields %}<div class="en-field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>{% endfor %}
+                <button type="submit" class="cms-btn cms-btn-primary en-full-button">Save enquiry updates</button>
+            </form>
+        </section>
+        <section class="cms-panel">
+            <header class="cms-panel-heading"><div><span class="en-section-label">COMMUNICATION</span><h2>Add activity note</h2><p>Record discussions and decisions.</p></div></header>
+            <form method="post" action="{% url 'cms_enquiries:add_note' enquiry.pk %}" class="en-panel-body">
+                {% csrf_token %}{{ note_form.non_field_errors }}
+                {% for hidden in note_form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+                {% for field in note_form.visible_fields %}<div class="en-field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>{% endfor %}
+                <div class="en-private-note">Activity notes are visible only to the business owner and retained in the enquiry history.</div>
+                <button type="submit" class="cms-btn cms-btn-primary en-full-button">Add activity note</button>
+            </form>
+        </section>
+        <section class="cms-panel"><header class="cms-panel-heading"><h2>Enquiry information</h2></header><div class="en-panel-body"><dl class="en-information-list"><div><dt>Reference</dt><dd>{{ enquiry.reference }}</dd></div><div><dt>Last updated</dt><dd>{{ enquiry.updated_at|date:"d M Y, H:i" }}</dd></div><div><dt>Quotation</dt><dd>{% if enquiry.quoted_price != None %}£{{ enquiry.quoted_price|floatformat:2 }}{% else %}Not recorded{% endif %}</dd></div><div><dt>Email notification</dt><dd>{% if enquiry.email_sent %}Marked as sent{% else %}Not recorded as sent{% endif %}</dd></div></dl></div></section>
+        <section class="cms-panel en-danger-panel"><header class="cms-panel-heading"><h2>Delete enquiry</h2></header><div class="en-panel-body"><p class="en-help">Only closed enquiries can be permanently deleted. Review your data retention obligations first.</p>{% if enquiry.status == 'closed' %}<a class="en-danger-button" href="{% url 'cms_enquiries:delete' enquiry.pk %}">Delete enquiry</a>{% else %}<p class="en-help">Close this enquiry before deleting it.</p>{% endif %}</div></section>
+    </aside>
+</div>
+{% endblock %}

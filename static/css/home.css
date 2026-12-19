@@ -347,72 +347,16 @@
 }
 
 
-/* 08. LIGHTWEIGHT ANIMATION
+
+/* ==================================================
+   08. CENTRALISED HERO MOTION
+
+   Entrance animations are managed exclusively
+   by site-polish.js and motion.css.
+
+   Critical hero content remains immediately
+   visible to prioritise initial rendering.
    ================================================== */
-
-@keyframes hero-reveal {
-
-    from {
-
-        opacity: 0;
-
-        transform: translateY(18px);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform: translateY(0);
-
-    }
-
-}
-
-@media (prefers-reduced-motion: no-preference) {
-
-    .hero-badge {
-
-        animation: hero-reveal 650ms ease both;
-
-    }
-
-    .hero-title {
-
-        animation: hero-reveal 750ms ease both;
-
-        animation-delay: 80ms;
-
-    }
-
-    .hero-description {
-
-        animation: hero-reveal 750ms ease both;
-
-        animation-delay: 160ms;
-
-    }
-
-    .hero-actions {
-
-        animation: hero-reveal 750ms ease both;
-
-        animation-delay: 240ms;
-
-    }
-
-    .hero-trust,
-    .hero-location {
-
-        animation: hero-reveal 750ms ease both;
-
-        animation-delay: 320ms;
-
-    }
-
-}
-
 
 /* 09. TABLET RESPONSIVENESS
    ================================================== */

@@ -1,0 +1,750 @@
+{% extends "layouts/cms_base.html" %}
+{% load static %}
+
+{% block title %}Business Settings{% endblock %}
+
+{% block breadcrumb %}Business Settings{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/cms/business-settings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="bs-page">
+
+    <!-- PAGE HEADING -->
+
+    <div class="cms-page-heading">
+        <div>
+            <span class="cms-eyebrow">
+                WORKSPACE CONFIGURATION
+            </span>
+
+            <h1>Business Settings</h1>
+
+            <p>
+                Manage your business information,
+                communication preferences and account security.
+            </p>
+        </div>
+    </div>
+
+    <!-- SETTINGS NAVIGATION -->
+
+    <nav class="bs-tabs" aria-label="Business settings">
+
+        <a href="{% url 'business_settings:index' %}?tab=business"
+           class="bs-tab {% if active_tab == 'business' %}is-active{% endif %}">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+                <rect x="3" y="7" width="18" height="14" rx="2"/>
+                <path d="M8 7V3h8v4M3 12h18M10 12v2h4v-2"/>
+            </svg>
+
+            Business information
+        </a>
+
+        <a href="{% url 'business_settings:index' %}?tab=notifications"
+           class="bs-tab {% if active_tab == 'notifications' %}is-active{% endif %}">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
+
+            Notifications
+        </a>
+
+        <a href="{% url 'business_settings:password' %}"
+           class="bs-tab">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+                <path d="M12 14v3"/>
+            </svg>
+
+            Account security
+        </a>
+
+    </nav>
+
+    {% if active_tab == "business" %}
+
+    <!-- BUSINESS INFORMATION -->
+
+    <form method="post"
+          action="{% url 'business_settings:index' %}?tab=business"
+          class="bs-form">
+
+        {% csrf_token %}
+
+        <input type="hidden" name="section" value="business">
+
+        {% if business_form.non_field_errors %}
+            <div class="bs-errors">
+                {{ business_form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="bs-layout">
+
+            <div class="bs-main">
+
+                <!-- CONTACT INFORMATION -->
+
+                <section class="bs-panel">
+
+                    <div class="bs-panel-heading">
+                        <span class="bs-eyebrow">
+                            CONTACT DETAILS
+                        </span>
+
+                        <h2>Business information</h2>
+
+                        <p>
+                            Update the contact information displayed
+                            across your public website.
+                        </p>
+                    </div>
+
+                    <div class="bs-panel-body">
+
+                        <div class="bs-grid">
+
+                            <div class="bs-field">
+
+                                <label for="{{ business_form.phone.id_for_label }}">
+                                    Business phone number
+                                    <span class="bs-required">*</span>
+                                </label>
+
+                                {{ business_form.phone }}
+                                {{ business_form.phone.errors }}
+
+                                <small>
+                                    Your primary customer contact number.
+                                </small>
+
+                            </div>
+
+                            <div class="bs-field">
+
+                                <label for="{{ business_form.email.id_for_label }}">
+                                    Business email address
+                                    <span class="bs-required">*</span>
+                                </label>
+
+                                {{ business_form.email }}
+                                {{ business_form.email.errors }}
+
+                                <small>
+                                    Public email address for customer enquiries.
+                                </small>
+
+                            </div>
+
+                            <div class="bs-field bs-full">
+
+                                <label for="{{ business_form.whatsapp_number.id_for_label }}">
+                                    WhatsApp number
+                                    <span class="bs-optional">Optional</span>
+                                </label>
+
+                                {{ business_form.whatsapp_number }}
+                                {{ business_form.whatsapp_number.errors }}
+
+                                <small>
+                                    Leave empty to hide WhatsApp contact
+                                    options on the public website.
+                                </small>
+
+                            </div>
+
+                            <div class="bs-field bs-full">
+
+                                <label for="{{ business_form.address.id_for_label }}">
+                                    Business address
+                                    <span class="bs-required">*</span>
+                                </label>
+
+                                {{ business_form.address }}
+                                {{ business_form.address.errors }}
+
+                                <small>
+                                    The company address displayed on
+                                    your public website.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- SOCIAL MEDIA -->
+
+                <section class="bs-panel">
+
+                    <div class="bs-panel-heading">
+
+                        <span class="bs-eyebrow">
+                            ONLINE PRESENCE
+                        </span>
+
+                        <h2>Social media accounts</h2>
+
+                        <p>
+                            Connect your business profiles with
+                            your public website.
+                        </p>
+
+                    </div>
+
+                    <div class="bs-panel-body">
+
+                        <div class="bs-notice">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.7">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 11v6M12 7h.01"/>
+                            </svg>
+
+                            <p>
+                                Social media accounts are optional.
+                                Leave both fields empty for any platform
+                                you do not currently use.
+                            </p>
+
+                        </div>
+
+                        <!-- INSTAGRAM -->
+
+                        <div class="bs-social-card">
+
+                            <div class="bs-social-heading">
+
+                                <div class="bs-social-icon bs-instagram">
+
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.8">
+
+                                        <rect x="3" y="3" width="18"
+                                              height="18" rx="5"/>
+
+                                        <circle cx="12" cy="12" r="4"/>
+                                        <path d="M17.5 6.5h.01"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <div class="bs-social-title">
+                                    <h3>Instagram</h3>
+                                    <p>Connect your Instagram profile.</p>
+                                </div>
+
+                                {% if settings.instagram_handle and settings.instagram_url %}
+
+                                    <span class="bs-status bs-configured">
+                                        Configured
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="bs-status">
+                                        Not configured
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="bs-grid">
+
+                                <div class="bs-field">
+
+                                    <label for="{{ business_form.instagram_handle.id_for_label }}">
+                                        Instagram handle
+                                    </label>
+
+                                    {{ business_form.instagram_handle }}
+                                    {{ business_form.instagram_handle.errors }}
+
+                                </div>
+
+                                <div class="bs-field">
+
+                                    <label for="{{ business_form.instagram_url.id_for_label }}">
+                                        Instagram profile URL
+                                    </label>
+
+                                    {{ business_form.instagram_url }}
+                                    {{ business_form.instagram_url.errors }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- FACEBOOK -->
+
+                        <div class="bs-social-card">
+
+                            <div class="bs-social-heading">
+
+                                <div class="bs-social-icon bs-facebook">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="currentColor">
+
+                                        <path d="M14 21v-8h3l.5-4H14V7c0-1 .4-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8z"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <div class="bs-social-title">
+                                    <h3>Facebook</h3>
+                                    <p>Connect your Facebook business page.</p>
+                                </div>
+
+                                {% if settings.facebook_handle and settings.facebook_url %}
+
+                                    <span class="bs-status bs-configured">
+                                        Configured
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="bs-status">
+                                        Not configured
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="bs-grid">
+
+                                <div class="bs-field">
+
+                                    <label for="{{ business_form.facebook_handle.id_for_label }}">
+                                        Facebook name or handle
+                                    </label>
+
+                                    {{ business_form.facebook_handle }}
+                                    {{ business_form.facebook_handle.errors }}
+
+                                </div>
+
+                                <div class="bs-field">
+
+                                    <label for="{{ business_form.facebook_url.id_for_label }}">
+                                        Facebook profile URL
+                                    </label>
+
+                                    {{ business_form.facebook_url }}
+                                    {{ business_form.facebook_url.errors }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- TIKTOK -->
+
+                        <div class="bs-social-card">
+
+                            <div class="bs-social-heading">
+
+                                <div class="bs-social-icon bs-tiktok">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="currentColor">
+
+                                        <path d="M16 3h-3v13a3 3 0 1 1-3-3h1v-3h-1a6 6 0 1 0 6 6V9a8 8 0 0 0 5 2V8a5 5 0 0 1-5-5z"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <div class="bs-social-title">
+                                    <h3>TikTok</h3>
+                                    <p>Connect your TikTok profile.</p>
+                                </div>
+
+                                {% if settings.tiktok_handle and settings.tiktok_url %}
+
+                                    <span class="bs-status bs-configured">
+                                        Configured
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="bs-status">
+                                        Not configured
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="bs-grid">
+
+                                <div class="bs-field">
+
+                                    <label for="{{ business_form.tiktok_handle.id_for_label }}">
+                                        TikTok handle
+                                    </label>
+
+                                    {{ business_form.tiktok_handle }}
+                                    {{ business_form.tiktok_handle.errors }}
+
+                                </div>
+
+                                <div class="bs-field">
+
+                                    <label for="{{ business_form.tiktok_url.id_for_label }}">
+                                        TikTok profile URL
+                                    </label>
+
+                                    {{ business_form.tiktok_url }}
+                                    {{ business_form.tiktok_url.errors }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- SAVE ACTIONS -->
+
+                <div class="bs-save-bar">
+
+                    <div>
+                        <strong>Save your changes</strong>
+
+                        <p>
+                            Saved information will be used
+                            throughout your public website.
+                        </p>
+                    </div>
+
+                    <div class="bs-actions">
+
+                        <a href="{% url 'business_settings:index' %}"
+                           class="bs-btn bs-btn-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit"
+                                class="bs-btn bs-btn-primary">
+                            Save business settings
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SIDEBAR INFORMATION -->
+
+            <aside class="bs-aside">
+
+                <section class="bs-panel">
+
+                    <div class="bs-panel-heading">
+                        <span class="bs-eyebrow">
+                            BUSINESS PROFILE
+                        </span>
+
+                        <h2>Company identity</h2>
+                    </div>
+
+                    <div class="bs-panel-body">
+
+                        <div class="bs-company-brand">
+                            JET <span>&amp;</span> RINSE
+                        </div>
+
+                        <div class="bs-info-row">
+                            <span>Company name</span>
+                            <strong>Jet &amp; Rinse Ltd</strong>
+                        </div>
+
+                        <div class="bs-info-row">
+                            <span>Company registration</span>
+                            <strong>17596630</strong>
+                        </div>
+
+                        <div class="bs-info-row">
+                            <span>Last updated</span>
+
+                            <strong>
+                                {{ settings.updated_at|date:"d M Y, H:i" }}
+                            </strong>
+                        </div>
+
+                        <p class="bs-muted">
+                            Company identity is managed separately
+                            from editable contact information.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <section class="bs-panel">
+
+                    <div class="bs-panel-heading">
+                        <span class="bs-eyebrow">
+                            PUBLIC WEBSITE
+                        </span>
+
+                        <h2>Website information</h2>
+                    </div>
+
+                    <div class="bs-panel-body">
+
+                        <p class="bs-muted">
+                            Business information is shared across
+                            the website. Unconfigured social media
+                            accounts will remain hidden.
+                        </p>
+
+                        <a href="{% url 'core:home' %}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="bs-btn bs-btn-secondary bs-btn-block">
+
+                            View public website
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </form>
+
+    {% elif active_tab == "notifications" %}
+
+    <!-- NOTIFICATION SETTINGS -->
+
+    <form method="post"
+          action="{% url 'business_settings:index' %}?tab=notifications"
+          class="bs-form">
+
+        {% csrf_token %}
+
+        <input type="hidden" name="section" value="notifications">
+
+        {% if notification_form.non_field_errors %}
+            <div class="bs-errors">
+                {{ notification_form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="bs-layout">
+
+            <div class="bs-main">
+
+                <section class="bs-panel">
+
+                    <div class="bs-panel-heading">
+
+                        <span class="bs-eyebrow">
+                            COMMUNICATION PREFERENCES
+                        </span>
+
+                        <h2>Email notifications</h2>
+
+                        <p>
+                            Manage automated email communications
+                            for customer enquiries.
+                        </p>
+
+                    </div>
+
+                    <div class="bs-panel-body">
+
+                        <!-- OWNER NOTIFICATIONS -->
+
+                        <div class="bs-notification-card">
+
+                            <div class="bs-notification-row">
+
+                                <div>
+                                    <h3>
+                                        Notify owner when a new enquiry arrives
+                                    </h3>
+
+                                    <p>
+                                        Receive an email containing customer
+                                        details and the enquiry reference.
+                                    </p>
+                                </div>
+
+                                <label class="bs-switch">
+
+                                    {{ notification_form.notify_owner }}
+
+                                    <span class="bs-switch-track"></span>
+
+                                    <span class="bs-sr-only">
+                                        Enable owner notifications
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            {{ notification_form.notify_owner.errors }}
+
+                            <div class="bs-field">
+
+                                <label for="{{ notification_form.notification_email.id_for_label }}">
+                                    Notification recipient email
+                                </label>
+
+                                {{ notification_form.notification_email }}
+
+                                {{ notification_form.notification_email.errors }}
+
+                                <small>
+                                    New enquiry notifications will be sent
+                                    to this address when email delivery
+                                    is configured.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <!-- CUSTOMER ACKNOWLEDGEMENT -->
+
+                        <div class="bs-notification-card">
+
+                            <div class="bs-notification-row">
+
+                                <div>
+
+                                    <h3>
+                                        Send acknowledgement to customers
+                                    </h3>
+
+                                    <p>
+                                        Automatically acknowledge that
+                                        the customer's quote request
+                                        has been received.
+                                    </p>
+
+                                </div>
+
+                                <label class="bs-switch">
+
+                                    {{ notification_form.acknowledge_customer }}
+
+                                    <span class="bs-switch-track"></span>
+
+                                    <span class="bs-sr-only">
+                                        Enable customer acknowledgement
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            {{ notification_form.acknowledge_customer.errors }}
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <div class="bs-save-bar">
+
+                    <div>
+                        <strong>Notification preferences</strong>
+
+                        <p>
+                            Manage which automated emails
+                            should be sent.
+                        </p>
+                    </div>
+
+                    <button type="submit"
+                            class="bs-btn bs-btn-primary">
+
+                        Save notification preferences
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <aside class="bs-aside">
+
+                <section class="bs-panel">
+
+                    <div class="bs-panel-heading">
+                        <span class="bs-eyebrow">
+                            EMAIL SERVICE
+                        </span>
+
+                        <h2>Delivery configuration</h2>
+                    </div>
+
+                    <div class="bs-panel-body">
+
+                        <span class="bs-status bs-pending">
+                            Configuration pending
+                        </span>
+
+                        <p class="bs-muted">
+                            Email delivery is managed securely
+                            by your website administrator.
+                        </p>
+
+                        <p class="bs-muted">
+                            Customer enquiries are stored in the
+                            system independently of email delivery.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </form>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

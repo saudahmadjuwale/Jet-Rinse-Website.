@@ -1,170 +1,310 @@
-
 {% extends "layouts/base.html" %}
 {% load static %}
 
-
 {% block title %}
-Our Work | Exterior Cleaning Gallery | Jet &amp; Rinse
+    Our Work | Exterior Cleaning Gallery | Jet &amp; Rinse
 {% endblock %}
-
 
 {% block meta_description %}
-Explore exterior cleaning projects from Jet &amp; Rinse, covering roofs, driveways, patios, render and gutters across Hertfordshire, Essex and London.
+    Explore exterior cleaning projects from Jet &amp; Rinse, including roofs, driveways, patios, render and gutters.
 {% endblock %}
 
+{% block body_class %}jr-work-page{% endblock %}
 
 {% block extra_css %}
 
-    <link
-        rel="stylesheet"
-        href="{% static 'css/portfolio.css' %}"
-    >
+    <link rel="stylesheet"
+          href="{% static 'css/portfolio.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/inner-pages.css' %}">
 
 {% endblock %}
-
 
 {% block content %}
 
 
-<!-- PAGE HERO -->
+<!-- ==================================================
+     PORTFOLIO HERO
+     ================================================== -->
 
-<section class="section-dark work-page-hero">
+<section
+    class="section-dark jr-inner-hero jr-work-hero"
+    data-jr-motion-section
+    data-jr-kind="hero"
+>
 
     <div class="container">
 
-        <nav
-            class="work-breadcrumb"
-            aria-label="Breadcrumb"
-        >
+        <nav class="jr-inner-breadcrumb"
+             aria-label="Breadcrumb">
 
             <a href="{% url 'core:home' %}">
-
                 Home
-
             </a>
 
             <span aria-hidden="true">/</span>
 
             <span aria-current="page">
-
                 Our Work
-
             </span>
 
         </nav>
 
+        <div class="jr-work-hero-layout">
 
-        <span class="eyebrow">
+            <div class="jr-work-hero-content">
 
-            The Jet &amp; Rinse collection
+                <span class="eyebrow">
+                    The Jet &amp; Rinse collection
+                </span>
 
-        </span>
+                <h1 class="jr-inner-title">
+
+                    Every clean.
+
+                    <span class="text-gradient-light">
+                        A fresh start.
+                    </span>
+
+                </h1>
+
+                <p class="jr-inner-description">
+
+                    From rooftops to outdoor spaces,
+                    explore our exterior cleaning projects
+                    and see the difference for yourself.
+
+                </p>
+
+                <div class="button-group">
+
+                    <a href="#work-gallery"
+                       class="btn btn-primary">
+
+                        Explore our projects
+
+                        <span aria-hidden="true">↓</span>
+
+                    </a>
+
+                    <a
+                        href="{% url 'core:home' %}#quote"
+                        class="btn btn-outline"
+                    >
+
+                        Get a free quote
+
+                    </a>
+
+                </div>
+
+            </div>
 
 
-        <h1 class="heading-display">
+            <!-- HERO INFORMATION PANEL -->
 
-            Every clean.
+            <div class="jr-work-hero-panel" data-jr-box>
 
-            <br>
+                <!-- FULL SIZE BACKGROUND IMAGE -->
 
-            <span class="text-gradient-light">
+                <img
+                    class="jr-work-panel-image"
+                    src="{% static 'images/services/driveway-patio-cleaning-large.webp' %}"
+                    alt="Exterior driveway cleaning"
+                    width="960"
+                    height="640"
+                    fetchpriority="high"
+                >
 
-                A fresh start.
+                <!-- GRADIENT OVERLAY -->
 
-            </span>
+                <div class="jr-work-panel-overlay"
+                    aria-hidden="true">
+                </div>
 
-        </h1>
 
+                <!-- OVERLAPPING CONTENT -->
 
-        <p class="section-description">
+                <div class="jr-work-hero-panel-content">
 
-            From rooftops to outdoor spaces,
-            explore exterior cleaning and
-            the difference it can make.
+                    <span class="jr-work-panel-label">
+                        The difference is in the details
+                    </span>
 
-        </p>
+                    <h2>
+
+                        Real projects.
+
+                        <span>
+                            Real results.
+                        </span>
+
+                    </h2>
+
+                    <p>
+
+                        Discover our completed work through
+                        project photographs, before-and-after
+                        comparisons and available videos.
+
+                    </p>
+
+                    <div class="jr-work-panel-divider"></div>
+
+                    <div class="jr-work-panel-location">
+
+                        <span class="jr-inner-dot"></span>
+
+                        Hertfordshire · Essex · London
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
 </section>
 
 
-<!-- GALLERY -->
+<!-- ==================================================
+     PROJECT GALLERY
+     ================================================== -->
 
 <section
-    class="section work-gallery-section"
+    class="jr-work-collection"
     id="work-gallery"
-    aria-label="Work gallery"
+    aria-labelledby="jr-work-gallery-title"
+    data-jr-motion-section
+    data-jr-kind="work"
 >
 
     <div class="container">
 
 
-        <!-- FILTERS -->
+        <!-- SECTION HEADING -->
 
-        <nav
-            class="work-filters"
-            aria-label="Filter projects by service"
-        >
+        <div class="jr-work-collection-heading">
 
-            <a
-                href="{% url 'portfolio:work_list' %}#work-gallery"
-                class="work-filter{% if not selected_category %} is-active{% endif %}"
+            <div>
 
-                {% if not selected_category %}
-                    aria-current="true"
-                {% endif %}
-            >
+                <span class="eyebrow">
+                    Explore the collection
+                </span>
 
-                All work
-
-            </a>
-
-
-            {% for category in categories %}
-
-                <a
-                    href="{% url 'portfolio:work_list' %}?service={{ category.slug }}#work-gallery"
-
-                    class="work-filter{% if selected_category == category.slug %} is-active{% endif %}"
-
-                    {% if selected_category == category.slug %}
-                        aria-current="true"
-                    {% endif %}
+                <h2
+                    id="jr-work-gallery-title"
+                    class="jr-inner-heading"
                 >
 
-                    {{ category.name }}
+                    See the
 
-                </a>
+                    <span class="text-gradient">
+                        difference.
+                    </span>
 
-            {% endfor %}
-
-        </nav>
-
-
-        <!-- GALLERY RESULTS -->
-
-        {% if work_posts %}
-
-            <div class="work-results">
+                </h2>
 
                 <p>
-                    Showing {{ work_posts|length }}
-                    preview{{ work_posts|length|pluralize }}
+
+                    Browse our completed projects
+                    by the service you're interested in.
+
                 </p>
 
             </div>
 
+            <div class="jr-work-project-count">
 
-            <p class="work-demo-notice">
+                <strong>
+                    {{ work_posts|length|stringformat:"02d" }}
+                </strong>
 
-                Development preview — illustrative
-                photographs, not completed client projects.
+                <span>
+                    Project{{ work_posts|length|pluralize }}
+                </span>
 
-            </p>
+            </div>
+
+        </div>
 
 
-            <div class="work-grid">
+        <!-- SERVICE FILTER PANEL -->
+
+        <div class="jr-work-filter-panel"
+             data-jr-box>
+
+            <div class="jr-work-filter-heading">
+
+                <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+
+                    <path d="M4 7h16M7 12h10M10 17h4"/>
+
+                </svg>
+
+                <span>
+                    Filter by service
+                </span>
+
+            </div>
+
+            <nav
+                class="work-filters jr-work-filters"
+                aria-label="Filter projects by service"
+            >
+
+                <a
+                    href="{% url 'portfolio:work_list' %}#work-gallery"
+                    class="work-filter{% if not selected_category %} is-active{% endif %}"
+                    {% if not selected_category %}
+                        aria-current="true"
+                    {% endif %}
+                >
+
+                    All work
+
+                </a>
+
+                {% for category in categories %}
+
+                    <a
+                        href="{% url 'portfolio:work_list' %}?service={{ category.slug }}#work-gallery"
+                        class="work-filter{% if selected_category == category.slug %} is-active{% endif %}"
+                        {% if selected_category == category.slug %}
+                            aria-current="true"
+                        {% endif %}
+                    >
+
+                        {{ category.name }}
+
+                    </a>
+
+                {% endfor %}
+
+            </nav>
+
+        </div>
+
+
+        <!-- PROJECT CARDS -->
+
+        {% if work_posts %}
+
+            <div class="work-grid jr-work-results">
 
                 {% for post in work_posts %}
 
@@ -174,70 +314,90 @@ Explore exterior cleaning projects from Jet &amp; Rinse, covering roofs, drivewa
 
             </div>
 
-
         {% else %}
 
-            <div class="work-empty-state">
 
-                <div class="work-empty-icon">
+            <!-- EMPTY STATE -->
+
+            <div class="jr-work-empty"
+                 data-jr-box>
+
+                <div class="jr-work-empty-icon">
 
                     <svg
-                        width="36"
-                        height="36"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.5"
+                        stroke-width="1.6"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
                     >
 
-                        <rect
-                            x="3"
-                            y="3"
-                            width="18"
-                            height="18"
-                            rx="3"
-                        />
+                        <rect x="3" y="3"
+                              width="18" height="18"
+                              rx="3"/>
 
-                        <circle
-                            cx="8.5"
-                            cy="8.5"
-                            r="1.5"
-                        />
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
 
-                        <path d="m21 15-5-5L5 21"/>
+                        <path d="m3 17 5-5 4 4 5-6 4 5"/>
 
                     </svg>
 
                 </div>
 
+                <span class="eyebrow">
+                    Our growing collection
+                </span>
 
-                <h2>
-
-                    More work coming soon.
-
-                </h2>
-
+                <h3>
+                    More fresh starts to come.
+                </h3>
 
                 <p>
 
-                    There are no projects to display
-                    in this category yet. Explore
-                    our other services in the meantime.
+                    {% if selected_category %}
+
+                        There are no published projects
+                        for this service at the moment.
+                        Explore our other work or get
+                        in touch for a free quotation.
+
+                    {% else %}
+
+                        Our project collection is currently
+                        empty. Get in touch to discuss
+                        your exterior cleaning requirements.
+
+                    {% endif %}
 
                 </p>
 
+                <div class="button-group">
 
-                <a
-                    href="{% url 'core:home' %}#services"
-                    class="btn btn-primary"
-                >
+                    {% if selected_category %}
 
-                    Explore our services
+                        <a
+                            href="{% url 'portfolio:work_list' %}#work-gallery"
+                            class="btn btn-primary"
+                        >
 
-                </a>
+                            View all projects
+
+                        </a>
+
+                    {% endif %}
+
+                    <a
+                        href="{% url 'core:home' %}#quote"
+                        class="btn btn-outline"
+                    >
+
+                        Get a free quote ↗
+
+                    </a>
+
+                </div>
 
             </div>
 
@@ -247,5 +407,87 @@ Explore exterior cleaning projects from Jet &amp; Rinse, covering roofs, drivewa
 
 </section>
 
+
+<!-- ==================================================
+     FINAL CALL TO ACTION
+     ================================================== -->
+
+<section
+    class="jr-inner-final-section jr-work-final-section"
+    data-jr-motion-section
+    data-jr-kind="other"
+>
+
+    <div class="container">
+
+        <div class="jr-inner-final-cta"
+             data-jr-box>
+
+            <div>
+
+                <span class="eyebrow">
+                    Your property could be next
+                </span>
+
+                <h2>
+
+                    Inspired by our work?
+
+                </h2>
+
+                <p>
+
+                    Give your own property a fresh start.
+                    Tell us what needs attention and
+                    receive your free, tailored quote.
+
+                </p>
+
+            </div>
+
+            <div class="jr-work-final-actions">
+
+                <a
+                    href="{% url 'core:home' %}#quote"
+                    class="btn btn-primary"
+                >
+
+                    Get a free quote
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+                {% if business.whatsapp_url %}
+
+                    <a
+                        href="{{ business.whatsapp_url }}"
+                        class="btn btn-outline"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+
+                        Let's have a chat
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% block extra_js %}
+
+    {{ block.super }}
+
+    <script
+        src="{% static 'js/work-filters.js' %}"
+        defer
+    ></script>
+
+{% endblock %}
 
 {% endblock %}

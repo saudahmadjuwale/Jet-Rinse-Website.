@@ -1,0 +1,200 @@
+{% extends "layouts/cms_base.html" %}
+{% load static %}
+
+{% block title %}Portfolio{% endblock %}
+{% block breadcrumb %}Our Work{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/cms/portfolio.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="cms-page-heading">
+
+    <div>
+        <span class="cms-eyebrow">WEBSITE CONTENT</span>
+        <h1>Our Work</h1>
+        <p>Manage and publish your completed projects.</p>
+    </div>
+
+    <a href="{% url 'cms_portfolio:create' %}"
+       class="cms-btn cms-btn-primary">
+        + Create post
+    </a>
+
+</section>
+
+<div class="pf-summary">
+
+    <div class="pf-summary-card">
+        <span>Total posts</span>
+        <strong>{{ total_posts }}</strong>
+    </div>
+
+    <div class="pf-summary-card">
+        <span>Published</span>
+        <strong>{{ published_posts }}</strong>
+    </div>
+
+    <div class="pf-summary-card">
+        <span>Drafts</span>
+        <strong>{{ draft_posts }}</strong>
+    </div>
+
+</div>
+
+<nav class="pf-filters" aria-label="Filter posts">
+
+    <a href="{% url 'cms_portfolio:list' %}"
+       class="{% if not selected_status %}is-active{% endif %}">
+        All posts
+    </a>
+
+    <a href="?status=published"
+       class="{% if selected_status == 'published' %}is-active{% endif %}">
+        Published
+    </a>
+
+    <a href="?status=draft"
+       class="{% if selected_status == 'draft' %}is-active{% endif %}">
+        Drafts
+    </a>
+
+</nav>
+
+{% if posts %}
+
+    <div class="pf-grid">
+
+        {% for post in posts %}
+
+            <article class="pf-card">
+
+                <div class="pf-card-media">
+
+                    {% with cover=post.cover_media %}
+
+                        {% if cover %}
+
+                            {% if cover.media_type == 'image' %}
+
+                                <img
+                                    src="{% url 'portfolio:serve_media' cover.pk %}"
+                                    alt="{{ post.title }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <video
+                                    src="{% url 'portfolio:serve_media' cover.pk %}"
+                                    preload="metadata"
+                                    muted
+                                    playsinline
+                                ></video>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <span>No media uploaded</span>
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                    <span class="pf-status {{ post.status }}">
+                        {{ post.get_status_display }}
+                    </span>
+
+                    <span class="pf-media-count">
+                        {{ post.media_count }}
+                        file{{ post.media_count|pluralize }}
+                    </span>
+
+                </div>
+
+                <div class="pf-card-content">
+
+                    <span class="pf-category">
+                        {{ post.get_category_display }}
+                    </span>
+
+                    <h2>{{ post.title }}</h2>
+
+                    <p>{{ post.caption|truncatechars:130 }}</p>
+
+                    <small>
+                        Updated {{ post.updated_at|date:"d M Y" }}
+                    </small>
+
+                    <div class="pf-card-actions">
+
+                        <a class="cms-btn cms-btn-secondary"
+                           href="{% url 'cms_portfolio:edit' post.pk %}">
+                            Edit
+                        </a>
+
+                        {% if post.status == 'published' %}
+
+                            <a class="cms-btn cms-btn-secondary"
+                               href="{% url 'portfolio:work_detail' post.pk %}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                View ↗
+                            </a>
+
+                            <form method="post"
+                                  action="{% url 'cms_portfolio:unpublish' post.pk %}">
+                                {% csrf_token %}
+
+                                <button class="cms-btn cms-btn-secondary">
+                                    Unpublish
+                                </button>
+                            </form>
+
+                        {% endif %}
+
+                        <a class="pf-delete-link"
+                           href="{% url 'cms_portfolio:delete' post.pk %}">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <section class="cms-panel">
+
+        <div class="cms-empty-state">
+
+            <h3>No posts to display.</h3>
+
+            <p>
+                Create a project to start building
+                your business portfolio.
+            </p>
+
+            <a class="cms-btn cms-btn-primary"
+               style="margin-top:20px"
+               href="{% url 'cms_portfolio:create' %}">
+                + Create post
+            </a>
+
+        </div>
+
+    </section>
+
+{% endif %}
+
+{% endblock %}

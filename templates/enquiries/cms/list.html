@@ -1,0 +1,520 @@
+{% extends "layouts/cms_base.html" %}
+{% load static %}
+
+{% block title %}Enquiries{% endblock %}
+
+{% block breadcrumb %}Enquiries{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cms/enquiries.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+<!-- PAGE HEADING -->
+
+<section class="cms-page-heading">
+
+    <div>
+
+        <span class="cms-eyebrow">
+            CUSTOMER MANAGEMENT
+        </span>
+
+        <h1>Enquiries</h1>
+
+        <p>
+            Manage customer requests, quotations
+            and business opportunities.
+        </p>
+
+    </div>
+
+    <a href="{% url 'cms_enquiries:list' %}"
+       class="cms-btn cms-btn-secondary">
+
+        Refresh enquiries
+
+    </a>
+
+</section>
+
+
+<!-- ENQUIRY STATISTICS -->
+
+<section class="en-stat-grid">
+
+    <a href="{% url 'cms_enquiries:list' %}"
+       class="en-stat-card">
+
+        <span>Total enquiries</span>
+
+        <strong>{{ statistics.total }}</strong>
+
+        <small>All customer requests</small>
+
+    </a>
+
+
+    <a href="?status=new"
+       class="en-stat-card">
+
+        <span>New enquiries</span>
+
+        <strong class="en-text-blue">
+            {{ statistics.new }}
+        </strong>
+
+        <small>Awaiting initial contact</small>
+
+    </a>
+
+
+    <a href="?status=quoted"
+       class="en-stat-card">
+
+        <span>Quoted</span>
+
+        <strong class="en-text-amber">
+            {{ statistics.quoted }}
+        </strong>
+
+        <small>Quotation provided</small>
+
+    </a>
+
+
+    <a href="?status=booked"
+       class="en-stat-card">
+
+        <span>Booked</span>
+
+        <strong class="en-text-purple">
+            {{ statistics.booked }}
+        </strong>
+
+        <small>Accepted quotations</small>
+
+    </a>
+
+</section>
+
+
+<!-- QUICK STATUS FILTERS -->
+
+<nav class="en-status-filters"
+     aria-label="Filter by enquiry status">
+
+    <a href="{% url 'cms_enquiries:list' %}"
+       class="{% if not filter_form.status.value %}is-active{% endif %}">
+
+        All enquiries
+
+        <span>{{ statistics.total }}</span>
+
+    </a>
+
+    <a href="?status=new"
+       class="{% if filter_form.status.value == 'new' %}is-active{% endif %}">
+
+        New
+
+        <span>{{ statistics.new }}</span>
+
+    </a>
+
+    <a href="?status=contacted"
+       class="{% if filter_form.status.value == 'contacted' %}is-active{% endif %}">
+
+        Contacted
+
+        <span>{{ statistics.contacted }}</span>
+
+    </a>
+
+    <a href="?status=quoted"
+       class="{% if filter_form.status.value == 'quoted' %}is-active{% endif %}">
+
+        Quoted
+
+        <span>{{ statistics.quoted }}</span>
+
+    </a>
+
+    <a href="?status=booked"
+       class="{% if filter_form.status.value == 'booked' %}is-active{% endif %}">
+
+        Booked
+
+        <span>{{ statistics.booked }}</span>
+
+    </a>
+
+    <a href="?status=completed"
+       class="{% if filter_form.status.value == 'completed' %}is-active{% endif %}">
+
+        Completed
+
+        <span>{{ statistics.completed }}</span>
+
+    </a>
+
+    <a href="?status=closed"
+       class="{% if filter_form.status.value == 'closed' %}is-active{% endif %}">
+
+        Closed
+
+        <span>{{ statistics.closed }}</span>
+
+    </a>
+
+</nav>
+
+
+<!-- SEARCH AND FILTERS -->
+
+<section class="cms-panel en-filter-panel">
+
+    <header class="cms-panel-heading">
+
+        <div>
+
+            <h2>Find enquiries</h2>
+
+            <p>
+                Search and narrow down your customer requests.
+            </p>
+
+        </div>
+
+    </header>
+
+    <form method="get" class="en-filter-grid">
+
+        {% if filter_form.errors %}
+
+            <div class="en-form-errors en-full-width">
+
+                {{ filter_form.errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        {% for field in filter_form %}
+
+            <div class="en-field{% if field.name == 'q' %} en-search-field{% endif %}">
+
+                {{ field.label_tag }}
+
+                {{ field }}
+
+            </div>
+
+        {% endfor %}
+
+
+        <div class="en-filter-actions">
+
+            <button type="submit"
+                    class="cms-btn cms-btn-primary">
+
+                Apply filters
+
+            </button>
+
+            <a href="{% url 'cms_enquiries:list' %}"
+               class="cms-btn cms-btn-secondary">
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- ENQUIRIES TABLE -->
+
+<section class="cms-panel en-list-panel">
+
+    <header class="cms-panel-heading">
+
+        <div>
+
+            <h2>Customer enquiries</h2>
+
+            <p>
+                {{ result_count }}
+                matching enquir{{ result_count|pluralize:"y,ies" }}
+            </p>
+
+        </div>
+
+        <span class="en-result-label">
+
+            {{ result_count }} results
+
+        </span>
+
+    </header>
+
+
+    {% if page_obj.object_list %}
+
+        <div class="en-table-wrapper">
+
+            <table class="en-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Customer</th>
+
+                        <th>Requested service</th>
+
+                        <th>Status</th>
+
+                        <th>Quotation</th>
+
+                        <th>Received</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for enquiry in page_obj %}
+
+                        <tr>
+
+                            <td>
+
+                                <div class="en-customer">
+
+                                    <span class="en-avatar">
+
+                                        {{ enquiry.full_name|slice:":1"|upper }}
+
+                                    </span>
+
+                                    <div class="en-customer-info">
+
+                                        <a href="{% url 'cms_enquiries:detail' enquiry.pk %}"
+                                           class="en-customer-name">
+
+                                            {{ enquiry.full_name }}
+
+                                        </a>
+
+                                        <small>
+                                            {{ enquiry.reference }}
+                                        </small>
+
+                                        <small>
+                                            {{ enquiry.postcode }}
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                <strong class="en-table-service">
+
+                                    {{ enquiry.get_service_display }}
+
+                                </strong>
+
+                                <small class="en-table-subtext">
+
+                                    {{ enquiry.photo_count }}
+                                    photo{{ enquiry.photo_count|pluralize }}
+
+                                </small>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="en-status status-{{ enquiry.status }}">
+
+                                    {{ enquiry.get_status_display }}
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                {% if enquiry.quoted_price is not None %}
+
+                                    <strong>
+                                        £{{ enquiry.quoted_price|floatformat:2 }}
+                                    </strong>
+
+                                {% else %}
+
+                                    <span class="en-muted">
+                                        Not quoted
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ enquiry.created_at|date:"d M Y" }}
+
+                                <small class="en-table-subtext">
+
+                                    {{ enquiry.created_at|date:"H:i" }}
+
+                                </small>
+
+                            </td>
+
+
+                            <td>
+
+                                <a
+                                    href="{% url 'cms_enquiries:detail' enquiry.pk %}"
+                                    class="en-view-link"
+                                >
+
+                                    View enquiry ↗
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAGINATION -->
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <nav class="en-pagination"
+                 aria-label="Enquiry pages">
+
+                {% if page_obj.has_previous %}
+
+                    <a
+                        href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+                        class="cms-btn cms-btn-secondary"
+                    >
+
+                        ← Previous
+
+                    </a>
+
+                {% endif %}
+
+                <span>
+
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+
+                </span>
+
+                {% if page_obj.has_next %}
+
+                    <a
+                        href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+                        class="cms-btn cms-btn-secondary"
+                    >
+
+                        Next →
+
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+
+    {% else %}
+
+
+        <div class="en-empty-state">
+
+            <div class="en-empty-icon">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                    <rect x="3" y="5"
+                          width="18" height="14"
+                          rx="2"/>
+
+                    <path d="m3 6 9 7 9-7"/>
+
+                </svg>
+
+            </div>
+
+            <h3>No matching enquiries.</h3>
+
+            <p>
+
+                Customer quote requests will appear here
+                when submitted through your public website.
+
+                Try changing your search or filters.
+
+            </p>
+
+            <a href="{% url 'cms_enquiries:list' %}"
+               class="cms-btn cms-btn-secondary">
+
+                Clear filters
+
+            </a>
+
+        </div>
+
+
+    {% endif %}
+
+</section>
+
+
+<div class="en-privacy-note">
+
+    <strong>Private customer workspace.</strong>
+
+    Customer contact information, photographs,
+    quotations and internal notes are accessible
+    only to authorised business owners.
+
+</div>
+
+
+{% endblock %}

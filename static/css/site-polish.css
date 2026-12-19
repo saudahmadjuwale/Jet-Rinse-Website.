@@ -1667,3 +1667,18 @@ body.homepage [data-jr-kind="quote"] {
    global image height overrides or competing
    button hover transformations here.
    ================================================== */
+/* FAQ CONTACT ICON FIX */
+
+.jr-faq-contact .jr-faq-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.jr-faq-contact .jr-faq-phone svg {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    max-width: 20px;
+    flex-shrink: 0;
+}

@@ -1,0 +1,267 @@
+<div
+    class="jr-video-player"
+    data-video-player
+    aria-label="{{ title }} project video"
+>
+
+    <!-- VIDEO SCREEN -->
+
+    <div class="jr-video-screen">
+
+        <video
+            class="jr-video-element"
+            data-video-element
+            controls
+            preload="metadata"
+            playsinline
+            aria-label="{{ title }} project video"
+        >
+
+            <source
+                src="{% url 'portfolio:serve_media' media.pk %}"
+            >
+
+            Your browser does not support video playback.
+
+        </video>
+
+
+        <!-- BRANDING -->
+
+        <div
+            class="jr-video-brand"
+            data-video-brand
+            aria-hidden="true"
+            hidden
+        >
+
+            <span class="jr-video-brand-name">
+
+                JET <span>&amp;</span> RINSE
+
+            </span>
+
+            <span class="jr-video-film-label">
+
+                PROJECT FILM
+
+            </span>
+
+        </div>
+
+
+        <!-- CENTRAL PLAY BUTTON -->
+
+        <button
+            type="button"
+            class="jr-video-big-play"
+            data-video-big-play
+            aria-label="Play video"
+            hidden
+        >
+
+            <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+            >
+
+                <path d="M8 5v14l11-7z"/>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+
+    <!-- CUSTOM CONTROL BAR -->
+
+    <div
+        class="jr-video-controls"
+        data-video-controls
+        hidden
+    >
+
+        <!-- SEEK BAR -->
+
+        <input
+            type="range"
+            class="jr-video-progress"
+            data-video-progress
+            min="0"
+            max="1000"
+            value="0"
+            step="1"
+            aria-label="Video playback position"
+            disabled
+        >
+
+
+        <div class="jr-video-control-row">
+
+            <!-- PLAY / PAUSE -->
+
+            <button
+                type="button"
+                class="jr-video-button"
+                data-video-toggle
+                aria-label="Play video"
+            >
+
+                <svg
+                    class="jr-video-play-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+
+                    <path d="M8 5v14l11-7z"/>
+
+                </svg>
+
+                <svg
+                    class="jr-video-pause-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+
+                    <rect x="6" y="5"
+                          width="4" height="14"/>
+
+                    <rect x="14" y="5"
+                          width="4" height="14"/>
+
+                </svg>
+
+            </button>
+
+
+            <!-- VOLUME -->
+
+            <button
+                type="button"
+                class="jr-video-button"
+                data-video-mute
+                aria-label="Mute video"
+            >
+
+                <svg
+                    class="jr-video-volume-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+
+                    <path d="M3 9v6h4l5 4V5L7 9z"/>
+
+                    <path d="M16 9a4 4 0 0 1 0 6"/>
+
+                    <path d="M18 5a9 9 0 0 1 0 14"/>
+
+                </svg>
+
+                <svg
+                    class="jr-video-muted-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+
+                    <path d="M3 9v6h4l5 4V5L7 9z"/>
+
+                    <path d="m16 9 6 6M22 9l-6 6"/>
+
+                </svg>
+
+            </button>
+
+
+            <!-- PLAYBACK TIME -->
+
+            <div class="jr-video-time">
+
+                <span data-video-current>0:00</span>
+
+                <span class="jr-video-time-divider">
+                    /
+                </span>
+
+                <span data-video-duration>0:00</span>
+
+            </div>
+
+
+            <div class="jr-video-spacer"></div>
+
+
+            <!-- PLAYBACK SPEED -->
+
+            <button
+                type="button"
+                class="jr-video-button jr-video-speed"
+                data-video-speed
+                aria-label="Playback speed: 1 times"
+                title="Change playback speed"
+            >
+
+                1×
+
+            </button>
+
+
+            <!-- FULLSCREEN -->
+
+            <button
+                type="button"
+                class="jr-video-button"
+                data-video-fullscreen
+                aria-label="Enter fullscreen"
+                title="Fullscreen"
+            >
+
+                <svg
+                    class="jr-video-expand-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+
+                    <path d="M8 3H3v5"/>
+
+                    <path d="M16 3h5v5"/>
+
+                    <path d="M3 16v5h5"/>
+
+                    <path d="M21 16v5h-5"/>
+
+                </svg>
+
+                <svg
+                    class="jr-video-collapse-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+
+                    <path d="M3 8h5V3"/>
+
+                    <path d="M16 3v5h5"/>
+
+                    <path d="M8 21v-5H3"/>
+
+                    <path d="M21 16h-5v5"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- PLAYBACK STATUS -->
+
+    <p
+        class="jr-video-status"
+        data-video-status
+        role="status"
+        hidden
+    ></p>
+
+</div>

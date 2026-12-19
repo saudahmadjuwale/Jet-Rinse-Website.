@@ -1,43 +1,8 @@
-
-{% load static %}
-
 <article class="work-card">
 
     <div class="work-card-image">
 
-        {% with image_path="images/our-work/"|add:post.image %}
-
-            <img
-                src="{% static image_path|add:'-small.webp' %}"
-
-                srcset="
-                    {% static image_path|add:'-small.webp' %} 480w,
-                    {% static image_path|add:'-large.webp' %} 960w
-                "
-
-                sizes="
-                    (max-width: 600px) 100vw,
-                    (max-width: 900px) 50vw,
-                    370px
-                "
-
-                alt="{{ post.alt }}"
-
-                width="960"
-                height="640"
-
-                loading="lazy"
-                decoding="async"
-            >
-
-        {% endwith %}
-
-
-        <span class="work-service-label">
-
-            {{ post.service }}
-
-        </span>
+        {% include "components/project_gallery.html" with slides=post.slides title=post.title only %}
 
     </div>
 
@@ -48,10 +13,15 @@
 
             <span class="work-meta-dot"></span>
 
-            Illustrative preview
+            Completed project
 
         </div>
 
+        <span class="jr-project-category">
+
+            {{ post.service }}
+
+        </span>
 
         <h3 class="heading-card">
 
@@ -59,13 +29,11 @@
 
         </h3>
 
-
         <p class="work-caption">
 
-            {{ post.caption }}
+            {{ post.caption|truncatechars:180 }}
 
         </p>
-
 
         <div class="work-card-footer">
 
@@ -82,6 +50,7 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                 >
+
                     <rect
                         x="3"
                         y="3"
@@ -90,22 +59,27 @@
                         rx="3"
                     />
 
-                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <circle
+                        cx="8.5"
+                        cy="8.5"
+                        r="1.5"
+                    />
 
                     <path d="m21 15-5-5L5 21"/>
 
                 </svg>
 
-                Photo preview
+                {{ post.media_count }}
+                media file{{ post.media_count|pluralize }}
 
             </div>
 
             <a
                 class="work-card-link"
-                href="{% url 'core:service_detail' post.category %}"
+                href="{% url 'portfolio:work_detail' post.id %}"
             >
 
-                View service
+                View project
 
                 <span aria-hidden="true">↗</span>
 
